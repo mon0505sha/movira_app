@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5f5382b] - 2026-12-24 14:43:30 IST
+
+- **Progression**: `5c83e6e` --> `a9d2a38` --> `5f5382b`
+- **Old Commit Hash**: `5c83e6e`
+- **New Commit Hash**: `5f5382b`
+- **Timestamp (IST)**: `2026-12-24 14:43:30 IST`
+- **Commit Message**: `feat(home): add dashboard with search, featured carousel, filters and grid/list views`
+
+### Progression Summary
+Expanded `flutter-ui/models/folk_dance.dart` and `ui-prototype/index.html` to 12 curated folk dances across India and the world with `country`, `state`, `region`, `category`, `shortDescription`, and `isFeatured` metadata.
+Redesigned `flutter-ui/screens/home_screen.dart` and the prototype Home screen with personalized time-of-day greetings, live search bar with clear button, and a swipeable Featured carousel.
+Added cascading filters by Country, State, Region, and Dance Category plus quick category chips, Reset counter, and smooth Grid/List view toggles with `Explore More →` links on every card.
+Updated `flutter-ui/widgets/movira_widgets.dart` and `flutter-ui/main.dart` to wire user greeting state and Guest Mode prompts cleanly (5 files, +1,366 / -299 lines).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-24__14-12-43.log` (0 B) is the newest log file in the session folder; the prior active logs are `13-01-14` (492 B) and `12-00-00` (3,520 B).
+No new text was appended to `14-12-43.log` after this dashboard edit request, consistent with the previous log files staying untouched and untracked per `.gitignore`.
+Raw keylog contents are intentionally omitted to avoid exposing personal typing or credentials.
+
+---
+
 ## [5c83e6e] - 2026-12-24 14:35:00 IST
 
 - **Progression**: `3ddc247` --> `5c83e6e`
