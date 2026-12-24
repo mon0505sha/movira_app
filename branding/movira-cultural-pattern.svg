@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480" role="img" aria-label="Movira Cultural Pattern Tile">
+  <rect width="240" height="240" fill="#22083D"/>
+  <!-- Seamless repeating folk lotus & wave geometry -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle violet scalloped arcs -->
+    <g stroke="#7C3AED" stroke-opacity="0.32" stroke-width="1.6">
+      <path d="M0 120 Q60 60 120 120 T240 120"/>
+      <path d="M0 0 Q60 60 120 0 T240 0"/>
+      <path d="M0 240 Q60 180 120 240 T240 240"/>
+      <path d="M120 0 Q60 60 120 120 T120 240"/>
+      <path d="M0 0 Q60 60 0 120 T0 240"/>
+      <path d="M240 0 Q180 60 240 120 T240 240"/>
+    </g>
+    <!-- Gold heritage diamonds & petals -->
+    <g stroke="#E8B949" stroke-opacity="0.45" stroke-width="1.4">
+      <polygon points="120,42 138,60 120,78 102,60"/>
+      <polygon points="120,162 138,180 120,198 102,180"/>
+      <polygon points="60,102 78,120 60,138 42,120"/>
+      <polygon points="180,102 198,120 180,138 162,120"/>
+      <circle cx="120" cy="120" r="18"/>
+    </g>
+    <!-- Tiny luminous dots -->
+    <g fill="#FDE68A" fill-opacity="0.6">
+      <circle cx="120" cy="60" r="2.8"/>
+      <circle cx="120" cy="180" r="2.8"/>
+      <circle cx="60" cy="120" r="2.8"/>
+      <circle cx="180" cy="120" r="2.8"/>
+      <circle cx="120" cy="120" r="3.5"/>
+      <circle cx="0" cy="0" r="2.5"/>
+      <circle cx="240" cy="0" r="2.5"/>
+      <circle cx="0" cy="240" r="2.5"/>
+      <circle cx="240" cy="240" r="2.5"/>
+    </g>
+  </g>
+</svg>

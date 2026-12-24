@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOVIRA — Interactive Android Mobile App UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple-deep: #22083d;
+      --purple-mid: #3b0764;
+      --violet-main: #6d28d9;
+      --violet-bright: #8b5cf6;
+      --lavender-soft: #f5f2ff;
+      --lavender-border: #ebe4ff;
+      --gold: #e8b949;
+      --gold-soft: #fef6dc;
+      --ink: #1e0b36;
+      --muted: #6c5a82;
+      --white: #ffffff;
+      --surface: #faf8ff;
+      --grad-hero: linear-gradient(135deg, #250645 0%, #5b21b6 54%, #7c3aed 100%);
+      --grad-accent: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%);
+      --grad-gold: linear-gradient(135deg, #fde68a 0%, #e8b949 100%);
+      --shadow-card: 0 10px 30px -10px rgba(76, 29, 149, 0.14), 0 2px 8px -2px rgba(34, 8, 61, 0.05);
+      --shadow-float: 0 16px 38px -12px rgba(46, 8, 84, 0.30);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --phone-w: 390px;
+      --phone-h: 812px;
+      --font-display: 'Cinzel', Georgia, 'Palatino Linotype', serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(139, 92, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(232, 185, 73, 0.14), transparent 34%),
+        linear-gradient(180deg, #f8f5ff 0%, #f1ecfc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .studio-layout {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 32px;
+      width: 100%;
+      max-width: 1060px;
+    }
+
+    /* Desktop Showcase Sidebar */
+    .studio-panel {
+      width: 290px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(109, 40, 217, 0.12);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 24px;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .studio-brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--grad-hero);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px -6px rgba(109, 40, 217, 0.45);
+    }
+    .studio-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      letter-spacing: 0.12em;
+      color: var(--purple-deep);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .studio-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .panel-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+    .screen-list {
+      display: grid;
+      gap: 6px;
+    }
+    .screen-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font: 600 13px var(--font-sans);
+      padding: 9px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .screen-btn:hover { background: var(--lavender-soft); color: var(--violet-main); }
+    .screen-btn.active {
+      background: var(--grad-accent);
+      color: var(--white);
+      box-shadow: 0 8px 18px -8px rgba(109, 40, 217, 0.55);
+    }
+    .size-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .size-pill {
+      border: 1px solid var(--lavender-border);
+      background: var(--white);
+      color: var(--muted);
+      font: 700 12px var(--font-sans);
+      padding: 8px 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .size-pill.active {
+      background: var(--purple-deep);
+      color: var(--gold);
+      border-color: var(--purple-deep);
+    }
+    .palette-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .swatch {
+      flex: 1;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid rgba(34, 8, 61, 0.08);
+    }
+
+    /* Android Phone Frame */
+    .phone-frame {
+      width: var(--phone-w);
+      height: var(--phone-h);
+      border-radius: 46px;
+      background: #140524;
+      padding: 10px;
+      box-shadow:
+        0 34px 80px -20px rgba(34, 8, 61, 0.42),
+        0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+        0 0 0 2px rgba(76, 29, 149, 0.16);
+      position: relative;
+      transition: width 0.35s var(--ease), height 0.35s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--white);
+      border-radius: 36px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle Android Status Bar */
+    .android-status {
+      height: 30px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      position: relative;
+      z-index: 40;
+      flex-shrink: 0;
+      transition: color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .android-status.light-ink { color: #ffffff; background: transparent; position: absolute; left: 0; right: 0; top: 0; }
+    .android-status.dark-ink { color: var(--purple-deep); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); }
+    .camera-punch {
+      width: 10px; height: 10px;
+      background: #140524;
+      border-radius: 50%;
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      top: 10px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.18);
+    }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+
+    /* Screen Container */
+    .screens-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .screen {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      pointer-events: none;
+      transition: opacity 0.34s var(--ease), transform 0.38s var(--ease);
+      background: var(--white);
+    }
+    .screen::-webkit-scrollbar { display: none; }
+    .screen.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    .screen-pad { padding: 14px 18px 104px; }
+    .screen-pad-tight { padding: 14px 18px 34px; }
+
+    /* Reusable Components */
+    .display-font { font-family: var(--font-display); }
+    .btn-primary {
+      border: none;
+      border-radius: 16px;
+      background: var(--grad-accent);
+      color: var(--white);
+      font: 700 14px var(--font-sans);
+      padding: 14px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 24px -10px rgba(109, 40, 217, 0.55);
+      transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-ghost {
+      border: 1px solid var(--lavender-border);
+      background: var(--white);
+      color: var(--purple-deep);
+      font: 700 13px var(--font-sans);
+      padding: 11px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--lavender-border);
+      background: var(--white);
+      color: var(--purple-deep);
+      display: grid; place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+    }
+    .icon-btn.glass {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      backdrop-filter: blur(12px);
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.saved { color: #e8b949; }
+
+    /* Splash Screen */
+    .splash-bg {
+      background: radial-gradient(circle at 50% 34%, #6d28d9 0%, #3b0764 46%, #18042c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 36px 28px;
+      overflow: hidden;
+    }
+    .mandala-spin {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      opacity: 0.16;
+      animation: slowSpin 38s linear infinite;
+      pointer-events: none;
+    }
+    .splash-logo-wrap {
+      position: relative;
+      z-index: 2;
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+    .splash-wordmark {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      margin: 18px 0 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .splash-tagline {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 255, 0.84);
+      position: relative;
+      z-index: 2;
+      margin: 0;
+    }
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 0;
+      position: relative;
+      z-index: 2;
+    }
+    .gold-divider span.line { width: 42px; height: 1px; background: linear-gradient(90deg, transparent, #e8b949); }
+    .gold-divider span.line.r { background: linear-gradient(90deg, #e8b949, transparent); }
+    .gold-divider span.gem { width: 7px; height: 7px; background: #e8b949; transform: rotate(45deg); }
+    .splash-cta {
+      position: absolute;
+      bottom: 44px;
+      left: 28px;
+      right: 28px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .splash-progress {
+      width: 124px;
+      height: 3px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .splash-progress > div {
+      width: 45%;
+      height: 100%;
+      background: var(--grad-gold);
+      border-radius: 99px;
+      animation: shimmerBar 2s ease-in-out infinite;
+    }
+
+    /* Onboarding Carousel */
+    .onboard-wrap {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 0 26px;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .onboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 20px 12px;
+    }
+    .onboard-viewport {
+      flex: 1;
+      overflow: hidden;
+      width: 100%;
+      touch-action: pan-y;
+    }
+    .onboard-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .onboard-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0 20px;
+    }
+    .onboard-art {
+      flex: 1;
+      min-height: 332px;
+      border-radius: 32px;
+      background: var(--grad-hero);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.48s var(--ease), opacity 0.36s var(--ease);
+    }
+    .onboard-slide:not(.is-current) .onboard-art { transform: scale(0.92); opacity: 0.72; }
+    .onboard-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 76% 18%, rgba(232,185,73,0.28), transparent 44%);
+      pointer-events: none;
+    }
+    .onboard-eyebrow {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.26);
+      backdrop-filter: blur(8px);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .onboard-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 18px;
+    }
+    .onboard-pill {
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      color: var(--violet-main);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .onboard-footer { padding: 0 20px; }
+    .onboard-dots {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .onboard-dot {
+      height: 7px;
+      width: 7px;
+      border-radius: 99px;
+      background: #e2d8f8;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.28s var(--ease);
+    }
+    .onboard-dot.active { width: 28px; background: var(--violet-main); }
+
+    /* Enhanced Splash Animations */
+    .splash-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: #fde68a;
+      opacity: 0.35;
+      animation: driftUp var(--d, 6s) ease-in-out infinite var(--delay, 0s);
+    }
+    .splash-official-logo {
+      width: 176px;
+      height: 176px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 0 58px rgba(139, 92, 246, 0.52);
+      mask-image: radial-gradient(circle, #000 58%, transparent 98%);
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 98%);
+    }
+    .splash-bg.active .anim-logo { animation: logoReveal 1.05s cubic-bezier(0.22,1,0.36,1) both, floatGentle 4.2s ease-in-out 1.1s infinite; }
+    .splash-bg.active .anim-word { animation: textRise 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+    .splash-bg.active .anim-div { animation: divGrow 0.7s cubic-bezier(0.22,1,0.36,1) 0.58s both; }
+    .splash-bg.active .anim-tag { animation: textRise 0.8s cubic-bezier(0.22,1,0.36,1) 0.72s both; }
+    @keyframes logoReveal { from { opacity: 0; transform: scale(0.74) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes textRise { from { opacity: 0; transform: translateY(14px); letter-spacing: 0.24em; } to { opacity: 1; transform: translateY(0); } }
+    @keyframes divGrow { from { opacity: 0; transform: scaleX(0.2); } to { opacity: 1; transform: scaleX(1); } }
+    @keyframes driftUp { 0%, 100% { transform: translateY(0); opacity: 0.2; } 50% { transform: translateY(-20px); opacity: 0.75; } }
+
+    /* Home Screen */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: #8a5a00;
+      border: 1px solid rgba(232, 185, 73, 0.35);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero-card {
+      border-radius: 28px;
+      background: var(--grad-hero);
+      color: var(--white);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease);
+    }
+    .hero-card:active { transform: scale(0.985); }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-art {
+      position: absolute;
+      right: -12px;
+      bottom: -14px;
+      width: 158px;
+      height: 170px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 64%; }
+    .hero-cta {
+      margin-top: 14px;
+      border: none;
+      background: var(--white);
+      color: var(--purple-deep);
+      font: 800 13px var(--font-sans);
+      padding: 10px 16px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,0.35);
+    }
+
+    .chip-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin: 0 -18px 18px;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--lavender-border);
+      background: var(--white);
+      color: var(--muted);
+      font: 700 12px var(--font-sans);
+      padding: 8px 15px;
+      border-radius: 99px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .chip.active {
+      background: var(--purple-deep);
+      color: var(--white);
+      border-color: var(--purple-deep);
+      box-shadow: 0 8px 16px -8px rgba(34,8,61,0.5);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 12px;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--purple-deep);
+    }
+    .section-link {
+      border: none;
+      background: none;
+      color: var(--violet-main);
+      font: 700 12px var(--font-sans);
+      cursor: pointer;
+    }
+
+    /* Continue Learning Card */
+    .continue-card {
+      background: var(--surface);
+      border: 1px solid var(--lavender-border);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -12px rgba(76, 29, 149, 0.16);
+      transition: transform 0.2s var(--ease);
+    }
+    .continue-card:active { transform: scale(0.985); }
+
+    /* Dance Cards */
+    .dance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .dance-card {
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .dance-card:hover { transform: translateY(-2px); }
+    .dance-card:active { transform: scale(0.97); }
+    .dance-thumb {
+      height: 124px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .dance-save-mini {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .dance-save-mini.saved { background: #fff; color: #d99b18; animation: popHeart 0.28s var(--ease); }
+    .dance-level-tag {
+      position: absolute;
+      left: 9px;
+      bottom: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.92);
+      color: var(--purple-deep);
+    }
+    .dance-meta {
+      padding: 11px 12px 13px;
+    }
+    .dance-meta h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--purple-deep);
+    }
+    .dance-meta p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Search Input */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--lavender-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px -8px rgba(76, 29, 149, 0.14);
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font: 600 14px var(--font-sans);
+      color: var(--ink);
+    }
+    .search-box input::placeholder { color: #9c8db3; font-weight: 500; }
+
+    /* Culture Mosaic */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .region-tile {
+      border-radius: 20px;
+      padding: 14px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      transition: transform 0.2s var(--ease);
+    }
+    .region-tile:active { transform: scale(0.97); }
+    .region-tile strong { font-size: 14px; font-weight: 800; position: relative; z-index: 2; }
+    .region-tile span { font-size: 12px; opacity: 0.85; position: relative; z-index: 2; }
+
+    /* List Row Cards */
+    .dance-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px;
+      border-radius: 20px;
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      box-shadow: 0 6px 18px -12px rgba(76, 29, 149, 0.15);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease);
+    }
+    .dance-row:active { transform: scale(0.985); }
+    .dance-row-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Detail Screen */
+    .detail-hero {
+      height: 290px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .detail-topbar {
+      position: absolute;
+      top: 40px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 5;
+    }
+    .detail-sheet {
+      margin-top: -32px;
+      border-radius: 32px 32px 0 0;
+      background: var(--white);
+      padding: 22px 18px 104px;
+      position: relative;
+      z-index: 4;
+      min-height: 520px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--lavender-border);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 14px; font-weight: 800; color: var(--purple-deep); }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--lavender-soft);
+      padding: 4px;
+      border-radius: 15px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: 700 13px var(--font-sans);
+      padding: 9px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--purple-deep);
+      box-shadow: 0 4px 12px -6px rgba(76, 29, 149, 0.28);
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--lavender-border);
+      background: var(--white);
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: #8a5a00;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-num.done { background: var(--grad-accent); color: #fff; }
+    .sticky-cta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 18px 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 34%);
+      z-index: 25;
+      pointer-events: none;
+    }
+    .sticky-cta button { width: 100%; pointer-events: auto; }
+
+    /* Practice Player */
+    .practice-stage {
+      min-height: 100%;
+      background: linear-gradient(180deg, #1b0530 0%, #4c1d95 52%, #2b0952 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 40px 18px 28px;
+    }
+    .beat-arena {
+      flex: 1;
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: 10px 0 18px;
+    }
+    .pulse-ring {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 185, 73, 0.45);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .pulse-ring.outer {
+      width: 270px;
+      height: 270px;
+      border-color: rgba(196, 181, 253, 0.30);
+    }
+    .beat-arena.playing .pulse-ring {
+      animation: beatPulse var(--beat-dur, 0.6s) ease-out infinite;
+    }
+    .beat-arena.playing .pulse-ring.outer {
+      animation: beatPulse var(--beat-dur, 0.6s) ease-out infinite 0.12s;
+    }
+    .beat-core {
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, rgba(167,139,250,0.42), rgba(59,7,100,0.88));
+      border: 2px solid rgba(255,255,255,0.22);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 46px rgba(139, 92, 246, 0.48);
+      position: relative;
+      z-index: 2;
+    }
+    .practice-sheet {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 22px 44px -18px rgba(0,0,0,0.45);
+    }
+    .speed-row {
+      display: flex;
+      gap: 7px;
+      margin: 12px 0 14px;
+    }
+    .speed-pill {
+      flex: 1;
+      border: 1px solid var(--lavender-border);
+      background: var(--surface);
+      color: var(--muted);
+      font: 700 12px var(--font-sans);
+      padding: 7px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .speed-pill.active {
+      background: var(--purple-deep);
+      color: var(--gold);
+      border-color: var(--purple-deep);
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .play-fab {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      border: none;
+      background: var(--grad-accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 14px 26px -10px rgba(109, 40, 217, 0.65);
+    }
+
+    /* Profile Header */
+    .profile-hero {
+      background: var(--grad-hero);
+      color: #fff;
+      padding: 20px 18px 34px;
+      border-radius: 0 0 32px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #fde68a, #e8b949);
+      padding: 3px;
+      margin: 0 auto 12px;
+      box-shadow: 0 14px 28px -10px rgba(0,0,0,0.45);
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      background: #3b0764;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: #fff;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: -22px 18px 18px;
+      position: relative;
+      z-index: 3;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-card strong { display: block; font-size: 18px; font-weight: 800; color: var(--purple-deep); }
+    .kpi-card span { font-size: 12px; color: var(--muted); }
+
+    .chart-card {
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+    .badge-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .badge-card {
+      background: var(--surface);
+      border: 1px solid var(--lavender-border);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      margin: 0 auto 7px;
+      display: grid;
+      place-items: center;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      border-radius: 16px;
+      margin-bottom: 8px;
+    }
+    .toggle {
+      width: 46px;
+      height: 26px;
+      border-radius: 99px;
+      background: #dfd6f3;
+      border: none;
+      padding: 3px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.24s var(--ease);
+    }
+    .toggle::after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      transition: transform 0.24s var(--ease);
+    }
+    .toggle.on { background: var(--grad-accent); }
+    .toggle.on::after { transform: translateX(20px); }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav-wrap {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 35;
+      transition: transform 0.3s var(--ease), opacity 0.25s var(--ease);
+    }
+    .bottom-nav-wrap.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(109, 40, 217, 0.14);
+      border-radius: 26px;
+      padding: 7px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 18px 40px -12px rgba(34, 8, 61, 0.26);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 19px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font: 700 12px var(--font-sans);
+      cursor: pointer;
+      transition: all 0.24s var(--ease);
+    }
+    .nav-btn.active {
+      background: var(--grad-accent);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -8px rgba(109, 40, 217, 0.6);
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      left: 50%;
+      top: 44px;
+      transform: translate(-50%, -20px);
+      background: var(--purple-deep);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 99px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: all 0.26s var(--ease);
+      white-space: nowrap;
+      border: 1px solid rgba(232,185,73,0.4);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes slowSpin { from { transform: translate(-50%, -56%) rotate(0deg); } to { transform: translate(-50%, -56%) rotate(360deg); } }
+    @keyframes floatGentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes shimmerBar { 0% { transform: translateX(-80%); } 100% { transform: translateX(240%); } }
+    @keyframes beatPulse {
+      0% { transform: scale(0.92); opacity: 0.78; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    @keyframes popHeart { 0% { transform: scale(0.75); } 50% { transform: scale(1.22); } 100% { transform: scale(1); } }
+    @keyframes authShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* Authentication System */
+    .auth-header {
+      background: var(--grad-hero);
+      color: var(--white);
+      padding: 40px 20px 24px;
+      border-radius: 0 0 32px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-header::after {
+      content: '';
+      position: absolute;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      right: -50px; top: -50px;
+      background: radial-gradient(circle, rgba(232,185,73,0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .auth-body { padding: 18px 20px 30px; }
+    .auth-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--lavender-soft);
+      padding: 4px;
+      border-radius: 15px;
+      margin-bottom: 14px;
+    }
+    .auth-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: 800 13px var(--font-sans);
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .auth-seg button.active {
+      background: var(--white);
+      color: var(--purple-deep);
+      box-shadow: 0 4px 12px -6px rgba(76, 29, 149, 0.26);
+    }
+    .auth-alert {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .auth-alert.show { display: flex; }
+    .auth-alert.error {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      animation: authShake 0.34s ease;
+    }
+    .auth-alert.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+    }
+    .auth-field { margin-bottom: 12px; }
+    .auth-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      margin-bottom: 5px;
+    }
+    .auth-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface);
+      border: 1.5px solid var(--lavender-border);
+      border-radius: 15px;
+      padding: 10px 12px;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .auth-input-wrap:focus-within {
+      border-color: var(--violet-main);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+      background: var(--white);
+    }
+    .auth-input-wrap.invalid {
+      border-color: #e11d48;
+      background: #fff8f9;
+    }
+    .auth-input-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font: 600 13.5px var(--font-sans);
+      color: var(--ink);
+    }
+    .auth-input-wrap input::placeholder { color: #9f90b7; font-weight: 500; }
+    .auth-eye {
+      border: none;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .auth-err-msg {
+      display: none;
+      margin: 4px 0 0 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e11d48;
+    }
+    .auth-err-msg.show { display: block; }
+    .strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .strength-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--lavender-border);
+      transition: background 0.25s ease;
+    }
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .otp-box {
+      height: 52px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--lavender-border);
+      background: var(--surface);
+      text-align: center;
+      font: 800 20px var(--font-sans);
+      color: var(--purple-deep);
+      outline: none;
+      transition: all 0.2s var(--ease);
+    }
+    .otp-box:focus {
+      border-color: var(--violet-main);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--lavender-border);
+    }
+    .google-btn {
+      width: 100%;
+      border: 1.5px solid var(--lavender-border);
+      background: var(--white);
+      color: var(--purple-deep);
+      border-radius: 15px;
+      padding: 12px 14px;
+      font: 800 13.5px var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .google-btn:hover { background: var(--surface); }
+    .google-btn:active { transform: scale(0.98); }
+    .guest-link-btn {
+      width: 100%;
+      border: none;
+      background: none;
+      color: var(--violet-main);
+      font: 700 12.5px var(--font-sans);
+      padding: 12px 8px 4px;
+      cursor: pointer;
+    }
+    .auth-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-check input { accent-color: var(--violet-main); width: 15px; height: 15px; }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 5, 36, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 55;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 24px 48px -12px rgba(20, 5, 36, 0.45);
+      animation: logoReveal 0.28s var(--ease);
+    }
+    .google-acct-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px;
+      border-radius: 15px;
+      border: 1px solid var(--lavender-border);
+      background: var(--surface);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .google-acct-row:hover { background: var(--lavender-soft); border-color: var(--violet-bright); }
+    .guest-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f5f2ff, #fef6dc);
+      border: 1px solid rgba(232, 185, 73, 0.45);
+      margin-bottom: 14px;
+    }
+
+    /* Real Android Phone Responsive Mode */
+    @media (max-width: 780px) {
+      .studio-panel { display: none; }
+      body { padding: 0; background: var(--white); align-items: stretch; }
+      .studio-layout { max-width: 100%; }
+      .phone-frame {
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        background: var(--white);
+      }
+      .phone-screen { border-radius: 0; }
+      .camera-punch { display: none; }
+      .android-status { height: max(18px, env(safe-area-inset-top)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-layout">
+    <!-- Desktop Prototype Controls -->
+    <aside class="studio-panel" aria-label="Prototype Controls">
+      <div class="studio-brand">
+        <div class="studio-brand-badge">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <path d="M18 44 C14 34 18 22 28 17" stroke="#E8B949" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="33" cy="18" r="5" fill="#fff"/>
+            <path d="M31 24 C36 25 41 21 46 15 C42 25 36 29 31 31 C28 33 26 29 22 30 C19 31 16 33 15 34 C19 26 25 23 31 24Z" fill="#fff"/>
+            <path d="M27 32 C20 35 16 42 18 48 C25 50 38 45 43 37 C44 33 38 30 33 33Z" fill="#E8B949"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="studio-title">MOVIRA</h1>
+          <p class="studio-sub">Android App UI Prototype</p>
+        </div>
+      </div>
+
+      <div class="panel-label">Jump to Screen</div>
+      <div class="screen-list" id="screenSwitcher"></div>
+
+      <div class="panel-label">Android Viewport Width</div>
+      <div class="size-pills">
+        <button class="size-pill" data-w="360px" data-h="760px">360px</button>
+        <button class="size-pill active" data-w="390px" data-h="812px">390px</button>
+        <button class="size-pill" data-w="412px" data-h="844px">412px</button>
+      </div>
+
+      <div class="panel-label">Theme Palette</div>
+      <div class="palette-row">
+        <div class="swatch" style="background:#22083D" title="Deep Purple #22083D"></div>
+        <div class="swatch" style="background:#6D28D9" title="Imperial Violet #6D28D9"></div>
+        <div class="swatch" style="background:#8B5CF6" title="Bright Violet #8B5CF6"></div>
+        <div class="swatch" style="background:#E8B949" title="Heritage Gold #E8B949"></div>
+        <div class="swatch" style="background:#FFFFFF" title="Pure White #FFFFFF"></div>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:12px 0 0; line-height:1.5;">
+        Tap cards, save hearts, filter regions, open dance steps, and test the live BPM practice player.
+      </p>
+    </aside>
+
+    <!-- Android Device Frame -->
+    <div class="phone-frame" id="phoneFrame">
+      <div class="phone-screen">
+        <div class="camera-punch"></div>
+        <div class="toast" id="toast"></div>
+
+        <!-- Status Bar -->
+        <div class="android-status light-ink" id="statusBar">
+          <span>9:41</span>
+          <div class="status-icons">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h3v-3H2v3zm5 0h3v-6H7v6zm5 0h3V9h-3v9zm5 0h3V6h-3v12z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18l3.5-3.5a5 5 0 00-7 0L12 18zm0-9a9 9 0 00-6.36 2.64l1.41 1.41a7 7 0 019.9 0l1.41-1.41A9 9 0 0012 9z"/></svg>
+            <svg width="18" height="12" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="2" width="18" height="10" rx="2"/><rect x="3" y="4" width="12" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M22 5v4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="screens-viewport">
+          <!-- 1. SPLASH -->
+          <section class="screen splash-bg active" id="screen-splash" aria-label="Splash Screen">
+            <div class="splash-particles" aria-hidden="true">
+              <span class="sparkle-dot" style="left:14%;top:22%;width:5px;height:5px;--d:5.6s;--delay:0s;"></span>
+              <span class="sparkle-dot" style="left:82%;top:18%;width:6px;height:6px;--d:6.8s;--delay:0.8s;"></span>
+              <span class="sparkle-dot" style="left:20%;top:70%;width:4px;height:4px;--d:6.2s;--delay:1.2s;"></span>
+              <span class="sparkle-dot" style="left:76%;top:64%;width:5px;height:5px;--d:5.4s;--delay:0.4s;"></span>
+              <span class="sparkle-dot" style="left:88%;top:42%;width:4px;height:4px;--d:7s;--delay:1.6s;"></span>
+              <span class="sparkle-dot" style="left:10%;top:48%;width:4px;height:4px;--d:6.4s;--delay:2s;"></span>
+            </div>
+            <svg class="mandala-spin" viewBox="0 0 200 200" fill="none" stroke="#E8B949" stroke-width="0.9">
+              <circle cx="100" cy="100" r="88" stroke-dasharray="4 6"/>
+              <circle cx="100" cy="100" r="70"/>
+              <circle cx="100" cy="100" r="52" stroke-dasharray="2 5"/>
+              <path d="M100 8 C116 34 116 54 100 72 C84 54 84 34 100 8Z"/>
+              <path d="M100 192 C116 166 116 146 100 128 C84 146 84 166 100 192Z"/>
+              <path d="M8 100 C34 84 54 84 72 100 C54 116 34 116 8 100Z"/>
+              <path d="M192 100 C166 84 146 84 128 100 C146 116 166 116 192 100Z"/>
+            </svg>
+            <div class="splash-logo-wrap anim-logo" id="splashLogoWrap">
+              <img class="splash-official-logo" src="../branding/images/movira-primary-logo.png" alt="MOVIRA Official Logo" onerror="this.style.display='none'; document.getElementById('splashFallbackSvg').style.display='block';" />
+              <svg id="splashFallbackSvg" style="display:none;" width="144" height="144" viewBox="0 0 180 180" fill="none">
+                <path d="M46 122 C36 92 48 56 80 42 C96 35 112 37 124 44" stroke="#E8B949" stroke-width="4" stroke-linecap="round"/>
+                <path d="M122 28 L124.5 34.5 L131 37 L124.5 39.5 L122 46 L119.5 39.5 L113 37 L119.5 34.5 Z" fill="#FDE68A"/>
+                <path d="M82 82 C68 89 48 106 47 126 C46 141 62 149 82 145 C107 140 129 121 132 99 C133 87 123 79 111 85 C102 89 94 94 86 95Z" fill="#E8B949"/>
+                <path d="M48 134 C66 156 107 158 131 132 C138 124 142 115 143 107 C135 121 123 134 104 141 C83 149 62 147 48 134Z" fill="#FFFFFF"/>
+                <circle cx="94" cy="50" r="9" fill="#FFFFFF"/>
+                <path d="M91 61 C95 61 100 64 106 61 C113 57 119 49 125 42 C127 39 131 42 128 46 C121 57 113 67 101 71 C95 73 93 78 92 84 C91 91 86 95 81 92 C78 90 79 82 81 76 C82 70 77 67 69 68 C61 70 55 74 49 80 C46 83 42 79 45 75 C52 66 63 60 75 59 C81 59 87 61 91 61Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <h2 class="splash-wordmark anim-word">MOVIRA</h2>
+            <div class="gold-divider anim-div"><span class="line"></span><span class="gem"></span><span class="line r"></span></div>
+            <p class="splash-tagline anim-tag" style="margin-top:14px; letter-spacing:0.14em; font-size:12px;">Discover · Learn · Experience Culture</p>
+            <div class="splash-cta">
+              <button class="btn-primary" style="width:100%; background:#ffffff; color:#22083d;" onclick="goScreen('onboarding')">Explore Movira</button>
+              <div class="splash-progress"><div></div></div>
+              <button class="section-link" style="color:rgba(255,255,255,0.72);" onclick="replaySplash()">↻ Replay Animation</button>
+            </div>
+          </section>
+
+          <!-- 2. ONBOARDING -->
+          <section class="screen" id="screen-onboarding" aria-label="Onboarding">
+            <div class="onboard-wrap">
+              <div class="onboard-header">
+                <span class="display-font" style="font-size:15px; letter-spacing:0.14em; color:var(--purple-deep); font-weight:700;">MOVIRA</span>
+                <button class="section-link" id="onboardSkip" onclick="goScreen('auth')">Skip</button>
+              </div>
+              <div class="onboard-viewport" id="onboardViewport">
+                <div class="onboard-track" id="onboardTrack"></div>
+              </div>
+              <div class="onboard-footer">
+                <div class="onboard-dots" id="onboardDots">
+                  <button class="onboard-dot active" aria-label="Slide 1" onclick="setOnboard(0)"></button>
+                  <button class="onboard-dot" aria-label="Slide 2" onclick="setOnboard(1)"></button>
+                  <button class="onboard-dot" aria-label="Slide 3" onclick="setOnboard(2)"></button>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button class="btn-ghost" id="onboardBack" onclick="stepOnboard(-1)" style="display:none;">Back</button>
+                  <button class="btn-primary" id="onboardNext" style="flex:1;" onclick="stepOnboard(1)">Next →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2B. AUTHENTICATION -->
+          <section class="screen" id="screen-auth" aria-label="Authentication">
+            <div class="auth-header">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; position:relative; z-index:2;">
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+                    <path d="M18 44 C14 34 18 22 28 17" stroke="#E8B949" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="33" cy="18" r="5" fill="#fff"/>
+                    <path d="M31 24 C36 25 41 21 46 15 C42 25 36 29 31 31 C28 33 26 29 22 30 C19 31 16 33 15 34 C19 26 25 23 31 24Z" fill="#fff"/>
+                    <path d="M27 32 C20 35 16 42 18 48 C25 50 38 45 43 37 C44 33 38 30 33 33Z" fill="#E8B949"/>
+                  </svg>
+                  <span class="display-font" style="font-size:16px; letter-spacing:0.16em; font-weight:700;">MOVIRA</span>
+                </div>
+                <button onclick="enterAsGuest()" style="border:1px solid rgba(253,230,138,0.45); background:rgba(255,255,255,0.12); color:#fde68a; border-radius:99px; padding:5px 12px; font:700 12px var(--font-sans); cursor:pointer;">Explore as Guest</button>
+              </div>
+              <h2 id="authTitle" class="display-font" style="margin:0; font-size:24px; position:relative; z-index:2;">Welcome Back</h2>
+              <p id="authSub" style="margin:4px 0 0; font-size:12.5px; color:rgba(245,242,255,0.88); position:relative; z-index:2;">Sign in to save dances, track streaks &amp; unlock full lessons.</p>
+            </div>
+            <div class="auth-body">
+              <div class="auth-seg" id="authSeg">
+                <button id="authTabLogin" class="active" onclick="setAuthMode('login')">Sign In</button>
+                <button id="authTabSignup" onclick="setAuthMode('signup')">Sign Up</button>
+              </div>
+
+              <div id="authAlert" class="auth-alert" role="alert">
+                <span id="authAlertIcon">!</span>
+                <span id="authAlertText"></span>
+              </div>
+
+              <!-- Full Name (Sign Up) -->
+              <div class="auth-field" id="fieldName" style="display:none;">
+                <label class="auth-label" for="authName">Full Name</label>
+                <div class="auth-input-wrap" id="wrapName">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+                  <input id="authName" type="text" placeholder="Aria Kapoor" />
+                </div>
+                <p class="auth-err-msg" id="errName"></p>
+              </div>
+
+              <!-- Email (Login / Sign Up / Forgot) -->
+              <div class="auth-field" id="fieldEmail">
+                <label class="auth-label" for="authEmail">Email Address</label>
+                <div class="auth-input-wrap" id="wrapEmail">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>
+                  <input id="authEmail" type="email" placeholder="aria@movira.app" />
+                </div>
+                <p class="auth-err-msg" id="errEmail"></p>
+              </div>
+
+              <!-- Password (Login / Sign Up / Reset) -->
+              <div class="auth-field" id="fieldPass">
+                <label class="auth-label" id="labelPass" for="authPass">Password</label>
+                <div class="auth-input-wrap" id="wrapPass">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                  <input id="authPass" type="password" placeholder="Minimum 8 characters" oninput="updateStrengthMeter()" />
+                  <button type="button" class="auth-eye" onclick="togglePassVisibility('authPass', this)" aria-label="Toggle password visibility">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <p class="auth-err-msg" id="errPass"></p>
+                <div id="strengthWrap" style="display:none;">
+                  <div class="strength-bars">
+                    <div class="strength-bar" id="sb1"></div>
+                    <div class="strength-bar" id="sb2"></div>
+                    <div class="strength-bar" id="sb3"></div>
+                    <div class="strength-bar" id="sb4"></div>
+                  </div>
+                  <div id="strengthLabel" style="font-size:11.5px; font-weight:700; margin-top:4px; color:var(--muted);"></div>
+                </div>
+              </div>
+
+              <!-- Confirm Password (Sign Up / Reset) -->
+              <div class="auth-field" id="fieldConfirm" style="display:none;">
+                <label class="auth-label" for="authConfirm">Confirm Password</label>
+                <div class="auth-input-wrap" id="wrapConfirm">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <input id="authConfirm" type="password" placeholder="Re-enter password" />
+                  <button type="button" class="auth-eye" onclick="togglePassVisibility('authConfirm', this)" aria-label="Toggle confirm password visibility">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <p class="auth-err-msg" id="errConfirm"></p>
+              </div>
+
+              <!-- Remember / Forgot Row -->
+              <div id="rowLoginMeta" style="display:flex; align-items:center; justify-content:space-between; margin:4px 0 14px;">
+                <label class="auth-check"><input type="checkbox" id="chkRemember" checked /> Remember me</label>
+                <button class="section-link" type="button" onclick="setAuthMode('forgot')">Forgot Password?</button>
+              </div>
+
+              <!-- Terms Row -->
+              <div id="rowTerms" style="display:none; margin:4px 0 14px;">
+                <label class="auth-check"><input type="checkbox" id="chkTerms" checked /> I agree to Movira Terms &amp; Privacy Policy</label>
+              </div>
+
+              <!-- OTP Section -->
+              <div id="fieldOtp" style="display:none;">
+                <div class="otp-row" id="otpRow">
+                  <input class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 1" />
+                  <input class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 2" />
+                  <input class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 3" />
+                  <input class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 4" />
+                  <input class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 5" />
+                  <input class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 6" />
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:12px;">
+                  <span style="color:var(--muted); font-weight:700;">Demo code: <strong style="color:var(--purple-deep);">123456</strong></span>
+                  <button type="button" id="resendOtpBtn" class="section-link" onclick="resendOtpCode()">Resend OTP</button>
+                </div>
+              </div>
+
+              <button id="authSubmitBtn" class="btn-primary" style="width:100%;" onclick="submitAuthForm()">Sign In</button>
+
+              <div id="authSocialWrap">
+                <div class="auth-divider">or continue with</div>
+                <button type="button" class="google-btn" onclick="openGoogleModal()">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/>
+                  </svg>
+                  Continue with Google
+                </button>
+                <button type="button" class="guest-link-btn" onclick="enterAsGuest()">Explore basic content without an account →</button>
+              </div>
+
+              <button type="button" id="authBackLogin" class="guest-link-btn" style="display:none;" onclick="setAuthMode('login')">← Back to Sign In</button>
+            </div>
+          </section>
+
+          <!-- 3. HOME -->
+          <section class="screen" id="screen-home" aria-label="Home">
+            <div class="screen-pad">
+              <div id="homeGuestBanner" class="guest-banner" style="display:none;">
+                <div style="font-size:12px; color:var(--purple-deep); line-height:1.35;"><strong>Guest Mode</strong> · Basic access enabled. Sign in to save dances &amp; track streaks.</div>
+                <button class="btn-primary" style="padding:7px 12px; font-size:12px; border-radius:12px; white-space:nowrap;" onclick="openAuthScreen('login')">Sign In</button>
+              </div>
+              <div class="top-bar">
+                <div>
+                  <p style="margin:0; font-size:12px; color:var(--muted); font-weight:600;">Good morning</p>
+                  <h2 style="margin:2px 0 0; font-size:21px; font-weight:800; color:var(--purple-deep);">Namaste, Aria</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="streak-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8B949"><path d="M12 2c.6 4.2 5 6.3 5 11a5 5 0 01-10 0c0-2.5 1.4-4.7 2.8-6.4.4 1.6 1.5 2.4 2.2 2.4-1.3-2-.7-4.8 0-7z"/></svg>
+                    7d
+                  </div>
+                  <button class="icon-btn" aria-label="Notifications" onclick="showToast('Daily Garba reminder set for 6:30 PM')">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Hero Featured Banner -->
+              <div class="hero-card" onclick="openDance('garba')">
+                <div class="hero-content">
+                  <span class="hero-badge">★ Featured Dance</span>
+                  <h3 class="display-font" style="margin:12px 0 6px; font-size:22px; line-height:1.18;">Garba Circle</h3>
+                  <p style="margin:0; font-size:12px; color:rgba(245,242,255,0.88); line-height:1.45;">Gujarat, India · 128 BPM · 8 joyful folk steps</p>
+                  <button class="hero-cta" onclick="event.stopPropagation(); openDance('garba')">
+                    Explore Dance
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+                <div class="hero-art" id="heroArt"></div>
+              </div>
+
+              <!-- Region Filter Chips -->
+              <div class="chip-strip" id="homeChips"></div>
+
+              <!-- Continue Learning -->
+              <div class="section-head">
+                <h3>Continue Learning</h3>
+                <button class="section-link" onclick="openPractice('garba')">Resume</button>
+              </div>
+              <div class="continue-card" onclick="openPractice('garba')">
+                <svg width="56" height="56" viewBox="0 0 56 56" style="flex-shrink:0;">
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="#EDE9FE" stroke-width="5"/>
+                  <circle id="continueRing" cx="28" cy="28" r="23" fill="none" stroke="#6D28D9" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="58" transform="rotate(-90 28 28)"/>
+                  <text id="continuePct" x="28" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#22083D">60%</text>
+                </svg>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:12px; color:var(--violet-main); font-weight:700;">South Asian Classics</div>
+                  <div style="font-size:15px; font-weight:800; color:var(--purple-deep); margin:2px 0;">Garba · Three-Clap Turn</div>
+                  <div style="font-size:12px; color:var(--muted);" id="continueSubtitle">Step 3 of 5 · 12 min left</div>
+                </div>
+                <div style="width:36px; height:36px; border-radius:12px; background:var(--grad-accent); color:#fff; display:grid; place-items:center;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+
+              <!-- Trending Folk Dances -->
+              <div class="section-head">
+                <h3>Trending Traditions</h3>
+                <button class="section-link" onclick="goScreen('discover')">See all</button>
+              </div>
+              <div class="dance-grid" id="homeGrid"></div>
+            </div>
+          </section>
+
+          <!-- 4. DISCOVER -->
+          <section class="screen" id="screen-discover" aria-label="Discover">
+            <div class="screen-pad">
+              <h2 class="display-font" style="margin:2px 0 4px; font-size:23px; color:var(--purple-deep);">Discover</h2>
+              <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Explore authentic folk dances across cultures</p>
+
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="searchInput" type="search" placeholder="Search Garba, Flamenco, Japan…" oninput="renderDiscover()" />
+              </div>
+
+              <div class="chip-strip" id="levelChips"></div>
+
+              <div class="section-head">
+                <h3>Cultural Regions</h3>
+                <button class="section-link" onclick="clearRegionFilter()">Reset</button>
+              </div>
+              <div class="region-grid" id="regionGrid"></div>
+
+              <div class="section-head">
+                <h3 id="discoverCountLabel">All Folk Dances</h3>
+              </div>
+              <div id="discoverList"></div>
+            </div>
+          </section>
+
+          <!-- 5. DANCE DETAIL -->
+          <section class="screen" id="screen-detail" aria-label="Dance Detail">
+            <div class="detail-hero" id="detailHero">
+              <div class="detail-topbar">
+                <button class="icon-btn glass" onclick="goBack()" aria-label="Back">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="icon-btn glass" id="detailSaveBtn" onclick="toggleSave(currentDanceId)" aria-label="Save dance">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+                </button>
+              </div>
+              <div id="detailArt" style="transform:scale(1.18) translateY(8px);"></div>
+            </div>
+            <div class="detail-sheet">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span id="detailRegionTag" style="font-size:12px; font-weight:800; color:var(--violet-main); background:var(--lavender-soft); padding:5px 11px; border-radius:99px;"></span>
+                <span id="detailRating" style="font-size:12px; font-weight:800; color:#8a5a00; background:var(--gold-soft); padding:5px 10px; border-radius:99px;"></span>
+              </div>
+              <h2 id="detailTitle" class="display-font" style="margin:12px 0 4px; font-size:26px; color:var(--purple-deep);"></h2>
+              <p id="detailSubtitle" style="margin:0; font-size:13px; color:var(--muted);"></p>
+
+              <div class="stat-row">
+                <div class="stat-box"><strong id="detailDuration"></strong><span>Duration</span></div>
+                <div class="stat-box"><strong id="detailBpm"></strong><span>Tempo</span></div>
+                <div class="stat-box"><strong id="detailLevel"></strong><span>Level</span></div>
+              </div>
+
+              <div class="tab-bar">
+                <button class="tab-btn active" data-tab="story" onclick="setDetailTab('story')">Story</button>
+                <button class="tab-btn" data-tab="steps" onclick="setDetailTab('steps')">Steps</button>
+                <button class="tab-btn" data-tab="attire" onclick="setDetailTab('attire')">Music</button>
+              </div>
+              <div id="detailTabBody"></div>
+            </div>
+            <div class="sticky-cta">
+              <button class="btn-primary" onclick="openPractice(currentDanceId)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                Start Guided Practice
+              </button>
+            </div>
+          </section>
+
+          <!-- 6. PRACTICE PLAYER -->
+          <section class="screen" id="screen-practice" aria-label="Practice Player">
+            <div class="practice-stage">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <button class="icon-btn glass" onclick="exitPractice()" aria-label="Close">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div style="text-align:center;">
+                  <div style="font-size:12px; color:#fde68a; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Guided Studio</div>
+                  <div id="practiceTitle" class="display-font" style="font-size:16px; font-weight:700;"></div>
+                </div>
+                <div style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22); border-radius:12px; padding:6px 10px; font-size:12px; font-weight:800;" id="practiceBpmBadge"></div>
+              </div>
+
+              <div class="beat-arena" id="beatArena">
+                <div class="pulse-ring outer"></div>
+                <div class="pulse-ring"></div>
+                <div class="beat-core" id="practiceArt"></div>
+                <div id="beatCounter" style="position:absolute; bottom:10px; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:#fde68a; font-weight:800;">Tap Play to Feel Beat</div>
+              </div>
+
+              <div class="practice-sheet">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span id="practiceStepBadge" style="font-size:12px; font-weight:800; color:var(--violet-main);"></span>
+                  <span id="practiceTimer" style="font-size:12px; font-weight:700; color:var(--muted);">00:00</span>
+                </div>
+                <h3 id="practiceStepTitle" style="margin:0 0 5px; font-size:17px; font-weight:800; color:var(--purple-deep);"></h3>
+                <p id="practiceStepDesc" style="margin:0; font-size:13px; line-height:1.48; color:var(--muted);"></p>
+
+                <div class="speed-row">
+                  <button class="speed-pill" data-speed="0.5" onclick="setSpeed(0.5)">0.5× Slow</button>
+                  <button class="speed-pill" data-speed="0.75" onclick="setSpeed(0.75)">0.75× Learn</button>
+                  <button class="speed-pill active" data-speed="1" onclick="setSpeed(1)">1× Live</button>
+                </div>
+
+                <div style="height:6px; background:var(--lavender-soft); border-radius:99px; overflow:hidden; margin-bottom:14px;">
+                  <div id="practiceProgressBar" style="height:100%; width:30%; background:var(--grad-accent); border-radius:99px; transition:width 0.35s var(--ease);"></div>
+                </div>
+
+                <div class="player-controls">
+                  <button class="icon-btn" onclick="changeStep(-1)" aria-label="Previous step">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6l-8.5 6L18 18V6zM6 6h2v12H6V6z"/></svg>
+                  </button>
+                  <button class="play-fab" id="playBtn" onclick="togglePlay()" aria-label="Play or pause">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </button>
+                  <button class="icon-btn" onclick="changeStep(1)" aria-label="Next step">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6l8.5 6L6 18V6zm10 0h2v12h-2V6z"/></svg>
+                  </button>
+                </div>
+
+                <button class="btn-ghost" id="completeStepBtn" style="width:100%;" onclick="completeCurrentStep()">Mark Step Mastered</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. SAVED -->
+          <section class="screen" id="screen-saved" aria-label="Saved">
+            <div class="screen-pad">
+              <h2 class="display-font" style="margin:2px 0 4px; font-size:23px; color:var(--purple-deep);">Collection</h2>
+              <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">Your bookmarked dances and curated paths</p>
+              <div class="tab-bar" style="grid-template-columns:1fr 1fr;">
+                <button class="tab-btn active" id="savedTabDances" onclick="setSavedTab('dances')">Saved Dances</button>
+                <button class="tab-btn" id="savedTabPaths" onclick="setSavedTab('paths')">Learning Paths</button>
+              </div>
+              <div id="savedBody"></div>
+            </div>
+          </section>
+
+          <!-- 8. PROFILE -->
+          <section class="screen" id="screen-profile" aria-label="Profile">
+            <div style="padding-bottom:104px;">
+              <div class="profile-hero">
+                <div class="avatar-ring"><div class="avatar-inner" id="profileAvatar">A</div></div>
+                <h2 class="display-font" id="profileName" style="margin:0; font-size:21px; letter-spacing:0.06em;">Aria Kapoor</h2>
+                <p id="profileMeta" style="margin:4px 0 0; font-size:12px; color:#fde68a; font-weight:700;">Heritage Explorer · Level 4</p>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-card"><strong id="kpiMinutes">142</strong><span>Minutes</span></div>
+                <div class="kpi-card"><strong id="kpiSteps">14</strong><span>Steps Done</span></div>
+                <div class="kpi-card"><strong>7</strong><span>Day Streak</span></div>
+              </div>
+              <div style="padding:0 18px;">
+                <div class="chart-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <strong style="font-size:14px; color:var(--purple-deep);">Weekly Rhythm</strong>
+                    <span style="font-size:12px; color:var(--violet-main); font-weight:700;">Peak: Sat · 34 min</span>
+                  </div>
+                  <svg viewBox="0 0 320 112" width="100%" aria-label="Weekly Practice Chart">
+                    <defs>
+                      <linearGradient id="barV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+                      <linearGradient id="barG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#E8B949"/></linearGradient>
+                    </defs>
+                    <g font-size="12" fill="#6c5a82" text-anchor="middle" font-weight="600">
+                      <rect x="14" y="48" width="24" height="40" rx="8" fill="url(#barV)" opacity="0.72"/><text x="26" y="106">M</text>
+                      <rect x="58" y="34" width="24" height="54" rx="8" fill="url(#barV)" opacity="0.82"/><text x="70" y="106">T</text>
+                      <rect x="102" y="54" width="24" height="34" rx="8" fill="url(#barV)" opacity="0.65"/><text x="114" y="106">W</text>
+                      <rect x="146" y="28" width="24" height="60" rx="8" fill="url(#barV)" opacity="0.88"/><text x="158" y="106">T</text>
+                      <rect x="190" y="40" width="24" height="48" rx="8" fill="url(#barV)" opacity="0.8"/><text x="202" y="106">F</text>
+                      <rect x="234" y="12" width="24" height="76" rx="8" fill="url(#barG)"/><text x="246" y="106" fill="#8a5a00" font-weight="800">S</text>
+                      <rect x="278" y="38" width="24" height="50" rx="8" fill="url(#barV)"/><text x="290" y="106">S</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="section-head"><h3>Earned Badges</h3></div>
+                <div class="badge-row">
+                  <div class="badge-card">
+                    <div class="badge-icon" style="background:var(--gold-soft); color:#a16207;">★</div>
+                    <div style="font-size:12px; font-weight:800; color:var(--purple-deep);">First Spin</div>
+                  </div>
+                  <div class="badge-card">
+                    <div class="badge-icon" style="background:var(--lavender-soft); color:var(--violet-main);">◈</div>
+                    <div style="font-size:12px; font-weight:800; color:var(--purple-deep);">3 Cultures</div>
+                  </div>
+                  <div class="badge-card">
+                    <div class="badge-icon" style="background:#f3e8ff; color:#6d28d9;">♪</div>
+                    <div style="font-size:12px; font-weight:800; color:var(--purple-deep);">7d Streak</div>
+                  </div>
+                </div>
+
+                <div class="section-head"><h3>Preferences</h3></div>
+                <div class="setting-row">
+                  <div><strong style="font-size:13px;">Daily Practice Reminder</strong><div style="font-size:12px; color:var(--muted);">6:30 PM gentle chime</div></div>
+                  <button class="toggle on" onclick="this.classList.toggle('on'); showToast('Reminder updated')"></button>
+                </div>
+                <div class="setting-row">
+                  <div><strong style="font-size:13px;">Haptic Beat Pulse</strong><div style="font-size:12px; color:var(--muted);">Feel tempo on Android</div></div>
+                  <button class="toggle on" onclick="this.classList.toggle('on'); showToast('Haptic beat updated')"></button>
+                </div>
+                <div class="setting-row">
+                  <div><strong style="font-size:13px;">Offline Lesson Pack</strong><div style="font-size:12px; color:var(--muted);">Preload saved folk steps</div></div>
+                  <button class="toggle" onclick="this.classList.toggle('on'); showToast('Offline sync toggled')"></button>
+                </div>
+                <div id="profileAuthCard" style="margin-top:12px;"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Google Sign-In Picker Modal -->
+        <div class="modal-backdrop" id="googleModal" onclick="if(event.target===this) closeModal('googleModal')">
+          <div class="modal-sheet">
+            <h3 class="display-font" style="margin:0 0 4px; font-size:18px; color:var(--purple-deep);">Choose a Google account</h3>
+            <p style="margin:0 0 14px; font-size:12px; color:var(--muted);">Simulated Google OAuth for prototype preview</p>
+            <div class="google-acct-row" onclick="selectGoogleAccount('Aria Kapoor', 'aria.kapoor@gmail.com')">
+              <div style="width:38px;height:38px;border-radius:12px;background:var(--grad-accent);color:#fff;display:grid;place-items:center;font-weight:800;">A</div>
+              <div><strong style="font-size:13px; color:var(--purple-deep); display:block;">Aria Kapoor</strong><span style="font-size:12px; color:var(--muted);">aria.kapoor@gmail.com</span></div>
+            </div>
+            <div class="google-acct-row" onclick="selectGoogleAccount('Maya Rao', 'maya.dance@gmail.com')">
+              <div style="width:38px;height:38px;border-radius:12px;background:var(--grad-gold);color:#22083d;display:grid;place-items:center;font-weight:800;">M</div>
+              <div><strong style="font-size:13px; color:var(--purple-deep); display:block;">Maya Rao</strong><span style="font-size:12px; color:var(--muted);">maya.dance@gmail.com</span></div>
+            </div>
+            <button class="btn-ghost" style="width:100%; margin-top:6px;" onclick="closeModal('googleModal')">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Guest Sign-In Prompt Modal -->
+        <div class="modal-backdrop" id="guestModal" onclick="if(event.target===this) closeModal('guestModal')">
+          <div class="modal-sheet" style="text-align:center;">
+            <h3 class="display-font" style="margin:0 0 6px; font-size:19px; color:var(--purple-deep);" id="guestModalTitle">Create a Free Account</h3>
+            <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted); line-height:1.5;">Basic dance stories are always free to browse as a guest. Sign in to save bookmarks, earn streaks &amp; sync your progress.</p>
+            <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="closeModal('guestModal'); openAuthScreen('signup')">Sign Up / Sign In</button>
+            <button class="btn-ghost" style="width:100%;" onclick="closeModal('guestModal')">Keep Exploring as Guest</button>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Navigation Bar -->
+        <div class="bottom-nav-wrap hidden" id="bottomNavWrap">
+          <nav class="bottom-nav" aria-label="Primary Navigation">
+            <button class="nav-btn active" data-nav="home" onclick="goScreen('home')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+              <span>Home</span>
+            </button>
+            <button class="nav-btn" data-nav="discover" onclick="goScreen('discover')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2 6.4-6.4 2 2-6.4 6.4-2z"/></svg>
+              <span>Discover</span>
+            </button>
+            <button class="nav-btn" data-nav="saved" onclick="goScreen('saved')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+              <span>Saved</span>
+            </button>
+            <button class="nav-btn" data-nav="profile" onclick="goScreen('profile')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              <span>Profile</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARTWORKS = {
+      lotus: (accent = '#E8B949') => `
+        <svg viewBox="0 0 140 140" width="122" height="122" fill="none">
+          <circle cx="70" cy="70" r="56" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1.6"/>
+          <path d="M26 98 C20 72 32 42 58 32" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M62 64 C44 74 34 90 36 106 C50 118 88 112 102 90 C106 80 96 68 82 74Z" fill="${accent}"/>
+          <path d="M46 102 C60 88 80 86 92 92 C78 106 58 110 46 102Z" fill="rgba(46,8,84,0.45)"/>
+          <circle cx="74" cy="36" r="8" fill="#fff"/>
+          <path d="M71 46 C77 48 86 44 96 32 C92 46 82 56 72 59 C67 60 66 68 64 74 C60 76 58 64 56 58 C50 56 42 60 36 66 C42 54 55 46 71 46Z" fill="#fff"/>
+          <circle cx="101" cy="24" r="3" fill="#FDE68A"/>
+        </svg>`,
+      fan: (accent = '#FDE68A') => `
+        <svg viewBox="0 0 140 140" width="122" height="122" fill="none">
+          <path d="M70 86 L24 44 A60 60 0 01116 44 Z" fill="rgba(255,255,255,0.14)" stroke="${accent}" stroke-width="2"/>
+          <path d="M70 86 L40 34 M70 86 L70 26 M70 86 L100 34" stroke="rgba(255,255,255,0.34)" stroke-width="1.4"/>
+          <circle cx="70" cy="54" r="8" fill="#fff"/>
+          <path d="M68 64 C74 66 84 62 92 50 C88 64 79 74 70 76 C64 78 60 92 56 102 C50 96 54 80 56 74 C49 74 44 76 38 80 C44 68 56 62 68 64Z" fill="#fff"/>
+          <path d="M40 94 C54 114 90 118 106 96 C92 104 68 104 40 94Z" fill="${accent}"/>
+        </svg>`,
+      drum: (accent = '#E8B949') => `
+        <svg viewBox="0 0 140 140" width="122" height="122" fill="none">
+          <circle cx="70" cy="72" r="50" stroke="rgba(255,255,255,0.18)" stroke-width="1.6"/>
+          <path d="M36 96 L52 60 L88 60 L104 96" stroke="${accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 96 L96 96 M40 82 L100 82" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
+          <circle cx="70" cy="34" r="8" fill="#fff"/>
+          <path d="M68 44 C78 44 90 36 98 28 C96 42 84 54 74 56 C78 64 86 72 90 80 L76 80 L68 66 L58 80 L48 76 C54 66 60 58 62 52 C54 50 44 54 36 60 C40 48 54 42 68 44Z" fill="#fff"/>
+          <circle cx="70" cy="108" r="4" fill="${accent}"/>
+        </svg>`,
+      wave: (accent = '#FDE68A') => `
+        <svg viewBox="0 0 140 140" width="122" height="122" fill="none">
+          <path d="M18 96 Q44 74 70 96 T122 96" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+          <path d="M18 110 Q44 88 70 110 T122 110" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="70" cy="38" r="22" fill="rgba(253,230,138,0.22)"/>
+          <circle cx="70" cy="40" r="8" fill="#fff"/>
+          <path d="M66 50 C76 52 92 46 104 42 C96 54 84 62 72 64 C66 74 62 84 58 92 L48 88 C52 78 56 68 58 62 C48 60 38 64 30 68 C38 56 50 50 66 50Z" fill="#fff"/>
+          <path d="M98 44 Q112 52 114 70" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    const DANCES = [
+      {
+        id: 'garba',
+        name: 'Garba',
+        region: 'India',
+        origin: 'Gujarat, India',
+        level: 'Beginner',
+        duration: '18 min',
+        bpm: 128,
+        rating: '4.9',
+        art: 'lotus',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #6D28D9 60%, #8B5CF6 100%)',
+        story: 'Garba is a radiant circle dance performed around a sacred lamp during Navratri, symbolizing the rhythm of cosmic energy, community harmony, and joyful devotion.',
+        music: 'Driven by the resonant dhol and crisp hand claps in an infectious 6-beat cycle. Traditional attire features mirrored chaniya cholis that shimmer with every turn.',
+        steps: [
+          { title: 'Soft Grounded Sway', desc: 'Step right-to-left keeping knees relaxed and spine lifted along the circle line.' },
+          { title: 'Double Clap Arc', desc: 'Sweep both palms from hip level up to chest height, clapping twice on beats 2 and 3.' },
+          { title: 'Three-Clap Turn', desc: 'Pivot gracefully over your left shoulder on beat 4 while releasing your hands outward.' },
+          { title: 'Lotus Wrist Flourish', desc: 'Circle your wrists softly as arms open wide, keeping gaze poised forward.' },
+          { title: 'Circle Sync Finale', desc: 'Rejoin the tempo with four energized traveling steps to close the 8-beat phrase.' }
+        ]
+      },
+      {
+        id: 'flamenco',
+        name: 'Flamenco',
+        region: 'Spain',
+        origin: 'Andalusia, Spain',
+        level: 'Intermediate',
+        duration: '24 min',
+        bpm: 112,
+        rating: '4.8',
+        art: 'fan',
+        grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #A78BFA 100%)',
+        story: 'Born from Andalusian crossroads of Romani, Moorish, and Spanish traditions, Flamenco blends passionate posture, poetic hand curves, and percussive footwork.',
+        music: 'Anchored by the 12-beat compás, acoustic guitar rasgueado, and crisp palmas hand claps. Flowing ruffled dresses accentuate dramatic hip and torso lines.',
+        steps: [
+          { title: 'Noble Posture Set', desc: 'Lift the sternum tall, soften shoulders, and frame your collarbone with raised elbows.' },
+          { title: 'Floreo Wrist Spiral', desc: 'Rotate wrists inward and outward, fingers cascading sequentially like unfolding petals.' },
+          { title: 'Golpe Accent Step', desc: 'Strike flat foot gently on beats 1 and 4 while keeping knees subtly cushioned.' },
+          { title: 'Shoulder Frame Turn', desc: 'Pivot cleanly using a focused head spot as arms sweep gracefully overhead.' }
+        ]
+      },
+      {
+        id: 'bhangra',
+        name: 'Bhangra',
+        region: 'India',
+        origin: 'Punjab, India',
+        level: 'Beginner',
+        duration: '15 min',
+        bpm: 142,
+        rating: '4.9',
+        art: 'drum',
+        grad: 'linear-gradient(135deg, #2E1065 0%, #5B21B6 58%, #9333EA 100%)',
+        story: 'Originally celebrating the spring harvest in Punjab, Bhangra radiates unmistakable joy through bouncing shoulders, soaring arms, and celebratory group energy.',
+        music: 'Powered by the unmistakable dhol heartbeat and high-spirited folk melodies. Vibrant turbans, dupattas, and bright vests move like waves across the floor.',
+        steps: [
+          { title: 'Shoulder Bounce Groove', desc: 'Pulse both shoulders lightly upward on every beat with a smiling, lifted chest.' },
+          { title: 'Harvest Arm Reach', desc: 'Extend arms skyward diagonally, fingers wide and palms energized.' },
+          { title: 'Punjab Side Kick', desc: 'Alternate soft heel taps and playful knee lifts synced to the dhol bass.' },
+          { title: 'Spin & Celebrate', desc: 'Add a buoyant quarter-turn clap sequence to finish each musical bar.' }
+        ]
+      },
+      {
+        id: 'kpanlogo',
+        name: 'Kpanlogo',
+        region: 'Africa',
+        origin: 'Accra, Ghana',
+        level: 'Intermediate',
+        duration: '20 min',
+        bpm: 124,
+        rating: '4.8',
+        art: 'drum',
+        grad: 'linear-gradient(135deg, #22083D 0%, #6D28D9 62%, #C084FC 100%)',
+        story: 'A vibrant urban folk dance rooted in Ga heritage in Ghana, Kpanlogo fuses grounded West African hip polyrhythms with expressive community storytelling.',
+        music: 'Interlocking bell patterns guide three talking drums in syncopated layers. Colorful woven kente trims accentuate sweeping shoulder isolations.',
+        steps: [
+          { title: 'Grounded Earth Stance', desc: 'Widen stance with knees bent low and weight evenly balanced over mid-foot.' },
+          { title: 'Bell Rhythm Step', desc: 'Step side-touch in sync with the high metallic bell pulse.' },
+          { title: 'Ribcage Ripple', desc: 'Let movement travel smoothly from hips through mid-back to relaxed shoulders.' },
+          { title: 'Call & Response Jump', desc: 'Answer the drum break with two light forward hops and open-arm pose.' }
+        ]
+      },
+      {
+        id: 'bonodori',
+        name: 'Bon Odori',
+        region: 'Japan',
+        origin: 'Kyoto, Japan',
+        level: 'Beginner',
+        duration: '14 min',
+        bpm: 96,
+        rating: '4.9',
+        art: 'wave',
+        grad: 'linear-gradient(135deg, #312E81 0%, #6D28D9 60%, #A78BFA 100%)',
+        story: 'Danced beneath glowing lanterns during summer Obon festivals, Bon Odori honors ancestors through serene, flowing gestures inspired by waves, moon, and breeze.',
+        music: 'Taiko drums keep a calm steady heartbeat while bamboo flutes weave nostalgic summer melodies. Dancers wear breezy cotton yukatas tied with wide obis.',
+        steps: [
+          { title: 'Lantern Push Step', desc: 'Slide right foot gently forward as palms trace a soft crescent at shoulder height.' },
+          { title: 'Harvest Wave', desc: 'Sweep both wrists smoothly downward like brushing tall golden stalks.' },
+          { title: 'Moonlight Clap', desc: 'Draw hands together softly before gazing upward past your right palm.' },
+          { title: 'Peaceful Circle Glide', desc: 'Keep heels low and transitions fluid as the lantern ring turns together.' }
+        ]
+      },
+      {
+        id: 'folklorico',
+        name: 'Folklórico',
+        region: 'Mexico',
+        origin: 'Jalisco, Mexico',
+        level: 'Advanced',
+        duration: '26 min',
+        bpm: 132,
+        rating: '4.9',
+        art: 'fan',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #86198F 45%, #7C3AED 100%)',
+        story: 'Ballet Folklórico bursts onto the stage with painted ribbon skirts forming radiant flowers in motion, echoed by crisp rhythmic heel strikes.',
+        music: 'Accompanied by spirited mariachi violins, trumpets, and vihuelas. Long pleated skirts flare into breathtaking symmetrical arcs with each faldeo sweep.',
+        steps: [
+          { title: 'Ribbon Skirt Lift', desc: 'Hold skirt hem cleanly at shoulder width, elbows slightly rounded forward.' },
+          { title: 'Zapateado Triad', desc: 'Articulate heel, flat, heel cleanly beneath your center of gravity.' },
+          { title: 'Figure-Eight Faldeo', desc: 'Draw opposing figure-eights in front and side planes so the hem billows cleanly.' },
+          { title: 'Mariachi Finale Arc', desc: 'Pair crisp stamps with a tall arched chest and vibrant diagonal skirt lift.' }
+        ]
+      }
+    ];
+
+    const REGIONS = [
+      { name: 'India', count: '24 dances', grad: 'linear-gradient(135deg,#3B0764,#6D28D9)' },
+      { name: 'Spain', count: '12 dances', grad: 'linear-gradient(135deg,#4C1D95,#7C3AED)' },
+      { name: 'Africa', count: '19 dances', grad: 'linear-gradient(135deg,#2E1065,#9333EA)' },
+      { name: 'Japan', count: '11 dances', grad: 'linear-gradient(135deg,#312E81,#6D28D9)' },
+      { name: 'Mexico', count: '14 dances', grad: 'linear-gradient(135deg,#581C87,#8B5CF6)' },
+      { name: 'All', count: '80+ traditions', grad: 'linear-gradient(135deg,#22083D,#5B21B6)' }
+    ];
+
+    const ONBOARD_SLIDES = [
+      {
+        eyebrow: '01 · DISCOVER',
+        title: 'Discover Folk Dances',
+        desc: 'Browse vibrant folk dances across India, Spain, Africa, Japan, and Latin America with illustrated previews, tempos, and regional guides.',
+        pills: ['80+ Folk Styles', 'World Regions', 'Smart Search'],
+        grad: 'linear-gradient(145deg,#250645 0%,#6D28D9 56%,#8B5CF6 100%)',
+        art: `<svg viewBox="0 0 240 240" width="220" height="220" fill="none">
+          <circle cx="120" cy="120" r="88" stroke="#E8B949" stroke-opacity="0.28" stroke-dasharray="5 7" stroke-width="1.5"/>
+          <circle cx="120" cy="120" r="64" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <path d="M120 26 L124 38 L136 42 L124 46 L120 58 L116 46 L104 42 L116 38 Z" fill="#FDE68A"/>
+          <circle cx="120" cy="76" r="12" fill="#FFFFFF"/>
+          <path d="M116 92 C126 93 140 84 156 68 C150 92 134 108 118 112 C110 114 108 126 104 138 C98 140 94 122 92 112 C82 108 70 116 60 124 C68 104 92 90 116 92Z" fill="#FFFFFF"/>
+          <path d="M100 122 C74 136 58 160 62 182 C88 200 148 190 172 154 C178 136 160 118 138 128 C124 134 112 132 100 122Z" fill="#E8B949"/>
+          <path d="M78 172 C98 152 128 148 148 156 C126 178 96 184 78 172Z" fill="#3B0764" fill-opacity="0.55"/>
+          <circle cx="62" cy="78" r="5" fill="#FDE68A"/>
+          <circle cx="184" cy="96" r="4" fill="#FFFFFF" fill-opacity="0.8"/>
+          <path d="M174 58 v18 a4 4 0 1 1 -3 -3.8 v-10 l9 -2 v12 a4 4 0 1 1 -3 -3.8 v-12 Z" fill="#FDE68A"/>
+        </svg>`
+      },
+      {
+        eyebrow: '02 · LEARN',
+        title: 'Learn Their History',
+        desc: 'Uncover authentic origins, stories, and symbolism behind every gesture, then master each step with slow-motion rhythm coaching.',
+        pills: ['Origin Stories', 'Step Breakdown', 'Live BPM Studio'],
+        grad: 'linear-gradient(145deg,#3B0764 0%,#5B21B6 56%,#9333EA 100%)',
+        art: `<svg viewBox="0 0 240 240" width="220" height="220" fill="none">
+          <circle cx="120" cy="116" r="82" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+          <path d="M40 162 Q80 140 120 158 Q160 140 200 162 L200 186 Q160 164 120 182 Q80 164 40 186 Z" fill="#FFFFFF" fill-opacity="0.94"/>
+          <path d="M120 158 L120 182" stroke="#6D28D9" stroke-width="2.5"/>
+          <path d="M56 154 Q88 138 118 152" stroke="#E8B949" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M184 154 Q152 138 122 152" stroke="#E8B949" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="120" cy="64" r="11" fill="#FFFFFF"/>
+          <path d="M116 78 C126 79 138 72 150 58 C144 80 132 94 118 98 C110 100 106 112 102 122 C96 124 94 108 92 98 C84 96 74 102 66 110 C74 92 94 76 116 78Z" fill="#FFFFFF"/>
+          <path d="M84 114 C98 138 142 142 162 116 C142 126 114 126 84 114Z" fill="#E8B949"/>
+          <path d="M120 30 C128 42 128 50 120 52 C112 50 112 42 120 30Z" fill="#FDE68A"/>
+          <circle cx="120" cy="198" r="3.5" fill="#FDE68A"/>
+          <path d="M76 198 H110 M130 198 H164" stroke="#E8B949" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        eyebrow: '03 · EXPERIENCE',
+        title: 'Explore Cultural Traditions',
+        desc: 'Immerse yourself in festival music, traditional attire, and joyful customs from around the globe while building daily practice streaks.',
+        pills: ['Festival Music', 'Traditional Attire', 'Daily Streaks'],
+        grad: 'linear-gradient(145deg,#1F0638 0%,#6D28D9 54%,#A78BFA 100%)',
+        art: `<svg viewBox="0 0 240 240" width="220" height="220" fill="none">
+          <circle cx="120" cy="120" r="78" fill="rgba(255,255,255,0.08)" stroke="#E8B949" stroke-width="2"/>
+          <ellipse cx="120" cy="120" rx="78" ry="30" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+          <ellipse cx="120" cy="120" rx="34" ry="78" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+          <path d="M120 50 C142 78 142 104 120 124 C98 104 98 78 120 50Z" fill="#FDE68A" fill-opacity="0.92"/>
+          <path d="M74 148 Q120 108 166 148 Q120 178 74 148Z" fill="#FFFFFF" fill-opacity="0.92"/>
+          <path d="M120 124 C132 138 148 146 164 146" stroke="#6D28D9" stroke-width="2"/>
+          <path d="M120 124 C108 138 92 146 76 146" stroke="#6D28D9" stroke-width="2"/>
+          <circle cx="52" cy="84" r="10" fill="#E8B949" fill-opacity="0.88"/>
+          <circle cx="188" cy="84" r="10" fill="#FFFFFF" fill-opacity="0.88"/>
+          <circle cx="56" cy="166" r="6" fill="#FDE68A"/>
+          <circle cx="184" cy="166" r="6" fill="#FDE68A"/>
+        </svg>`
+      }
+    ];
+
+    const SCREEN_META = [
+      { id: 'splash', label: '01 · Splash Screen' },
+      { id: 'onboarding', label: '02 · Onboarding' },
+      { id: 'auth', label: '03 · Login / Auth' },
+      { id: 'home', label: '04 · Home Feed' },
+      { id: 'discover', label: '05 · Discover' },
+      { id: 'detail', label: '06 · Dance Detail' },
+      { id: 'practice', label: '07 · Practice Studio' },
+      { id: 'saved', label: '08 · Saved Collection' },
+      { id: 'profile', label: '09 · Dancer Profile' }
+    ];
+
+    let state = {
+      screen: 'splash',
+      prevScreen: 'home',
+      onboardIndex: 0,
+      homeRegion: 'All',
+      discoverLevel: 'All',
+      discoverRegion: 'All',
+      saved: new Set(['garba', 'flamenco']),
+      completedSteps: { garba: new Set([0, 1, 2]) },
+      currentDanceId: 'garba',
+      detailTab: 'story',
+      savedTab: 'dances',
+      practiceStep: 0,
+      isPlaying: false,
+      speed: 1,
+      timerSec: 0,
+      beatNum: 0,
+      totalMinutes: 142,
+      authMode: 'login',
+      otpPurpose: 'signup',
+      otpResendSec: 0,
+      user: { name: 'Guest Explorer', email: '', provider: 'guest', authenticated: false }
+    };
+
+    let currentDanceId = 'garba';
+    let beatInterval = null;
+    let clockInterval = null;
+    let otpTimer = null;
+
+    const EYE_OPEN = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const EYE_OFF = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.1 10.1 0 0112 19c-6 0-10-7-10-7a18.5 18.5 0 015.06-5.94M9.9 4.24A9.1 9.1 0 0112 4c6 0 10 7 10 7a18.5 18.5 0 01-2.16 3.19M1 1l22 22"/></svg>`;
+
+    function openAuthScreen(mode = 'login') { setAuthMode(mode); goScreen('auth'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openGoogleModal() { document.getElementById('googleModal').classList.add('open'); }
+    function openGuestPrompt(reason) {
+      document.getElementById('guestModalTitle').textContent = 'Sign in to ' + reason;
+      document.getElementById('guestModal').classList.add('open');
+    }
+
+    function clearAuthErrors() {
+      const a = document.getElementById('authAlert');
+      a.className = 'auth-alert';
+      ['Name', 'Email', 'Pass', 'Confirm'].forEach(k => {
+        document.getElementById('wrap' + k).classList.remove('invalid');
+        const e = document.getElementById('err' + k);
+        e.textContent = ''; e.classList.remove('show');
+      });
+    }
+    function showAuthAlert(msg, type = 'error') {
+      const a = document.getElementById('authAlert');
+      document.getElementById('authAlertIcon').textContent = type === 'error' ? '⚠' : '✓';
+      document.getElementById('authAlertText').textContent = msg;
+      a.className = 'auth-alert show ' + type;
+    }
+    function setFieldErr(key, msg) {
+      document.getElementById('wrap' + key).classList.add('invalid');
+      const e = document.getElementById('err' + key);
+      e.textContent = msg; e.classList.add('show');
+    }
+    function togglePassVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.innerHTML = show ? EYE_OFF : EYE_OPEN;
+    }
+    function updateStrengthMeter() {
+      const v = document.getElementById('authPass').value;
+      const wrap = document.getElementById('strengthWrap');
+      if (state.authMode === 'login' || !v) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const colors = ['', '#e11d48', '#d97706', '#7c3aed', '#059669'];
+      const labels = ['', 'Weak — add caps & numbers', 'Fair — almost strong', 'Good password', 'Strong & secure'];
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('sb' + i).style.background = i <= score ? colors[score] : 'var(--lavender-border)';
+      }
+      const lbl = document.getElementById('strengthLabel');
+      lbl.textContent = labels[score] || '';
+      lbl.style.color = colors[score] || 'var(--muted)';
+    }
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      clearAuthErrors();
+      const show = (id, cond, disp = 'block') => { document.getElementById(id).style.display = cond ? disp : 'none'; };
+      show('authSeg', mode === 'login' || mode === 'signup', 'grid');
+      show('fieldName', mode === 'signup');
+      show('fieldEmail', mode !== 'otp' && mode !== 'reset');
+      show('fieldPass', mode === 'login' || mode === 'signup' || mode === 'reset');
+      show('fieldConfirm', mode === 'signup' || mode === 'reset');
+      show('rowLoginMeta', mode === 'login', 'flex');
+      show('rowTerms', mode === 'signup');
+      show('fieldOtp', mode === 'otp');
+      show('authSocialWrap', mode === 'login' || mode === 'signup');
+      show('authBackLogin', mode !== 'login' && mode !== 'signup');
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('labelPass').textContent = mode === 'reset' ? 'New Password' : 'Password';
+
+      const copy = {
+        login: ['Welcome Back', 'Sign in to save dances, track streaks & unlock full lessons.', 'Sign In'],
+        signup: ['Create Your Account', 'Begin your journey through folk dances around the world.', 'Create Account & Verify'],
+        forgot: ['Reset Password', 'Enter your registered email to receive a 6-digit OTP code.', 'Send OTP Code'],
+        otp: ['Verify OTP Code', `Enter the 6-digit code sent to ${document.getElementById('authEmail').value.trim() || 'your email'}.`, 'Verify & Continue'],
+        reset: ['New Password', 'Choose a strong password to protect your account.', 'Update Password']
+      }[mode];
+      document.getElementById('authTitle').textContent = copy[0];
+      document.getElementById('authSub').textContent = copy[1];
+      document.getElementById('authSubmitBtn').textContent = copy[2];
+      updateStrengthMeter();
+    }
+    function startOtpCountdown() {
+      clearInterval(otpTimer);
+      state.otpResendSec = 30;
+      const btn = document.getElementById('resendOtpBtn');
+      const tick = () => {
+        if (state.otpResendSec <= 0) {
+          clearInterval(otpTimer);
+          btn.disabled = false; btn.textContent = 'Resend OTP'; btn.style.opacity = '1';
+        } else {
+          btn.disabled = true; btn.textContent = `Resend in ${state.otpResendSec}s`; btn.style.opacity = '0.5';
+          state.otpResendSec--;
+        }
+      };
+      tick();
+      otpTimer = setInterval(tick, 1000);
+    }
+    function resendOtpCode() {
+      if (state.otpResendSec > 0) return;
+      startOtpCountdown();
+      showAuthAlert('A fresh OTP has been sent! Use demo code 123456.', 'success');
+    }
+    function validEmail(e) { return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(e); }
+    function submitAuthForm() {
+      clearAuthErrors();
+      const mode = state.authMode;
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const pass = document.getElementById('authPass').value;
+      const confirm = document.getElementById('authConfirm').value;
+
+      if (mode === 'login') {
+        let bad = false;
+        if (!validEmail(email)) { setFieldErr('Email', 'Enter a valid email address (e.g. aria@movira.app).'); bad = true; }
+        if (pass.length < 8) { setFieldErr('Pass', 'Password must be at least 8 characters.'); bad = true; }
+        if (bad) return showAuthAlert('Please fix the highlighted fields to sign in.');
+        const derived = email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        state.user = { name: derived, email, provider: 'email', authenticated: true };
+        showToast('Welcome back, ' + derived + '!');
+        goScreen('home');
+      } else if (mode === 'signup') {
+        let bad = false;
+        if (name.length < 2) { setFieldErr('Name', 'Enter your full name (min 2 characters).'); bad = true; }
+        if (!validEmail(email)) { setFieldErr('Email', 'Enter a valid email address.'); bad = true; }
+        if (pass.length < 8 || !/[A-Z]/.test(pass) || !/[0-9]/.test(pass)) {
+          setFieldErr('Pass', 'Use 8+ chars with an uppercase letter and number.'); bad = true;
+        }
+        if (confirm !== pass || !confirm) { setFieldErr('Confirm', 'Passwords do not match.'); bad = true; }
+        if (!document.getElementById('chkTerms').checked) {
+          return showAuthAlert('Please accept the Terms & Privacy Policy to continue.');
+        }
+        if (bad) return showAuthAlert('Please complete all fields accurately.');
+        state.otpPurpose = 'signup';
+        setAuthMode('otp');
+        startOtpCountdown();
+        showAuthAlert('Verification OTP sent to ' + email + ' (demo: 123456).', 'success');
+      } else if (mode === 'forgot') {
+        if (!validEmail(email)) {
+          setFieldErr('Email', 'Enter the email linked to your account.');
+          return showAuthAlert('Please enter a valid email address.');
+        }
+        state.otpPurpose = 'reset';
+        setAuthMode('otp');
+        startOtpCountdown();
+        showAuthAlert('Password reset OTP sent! Use demo code 123456.', 'success');
+      } else if (mode === 'otp') {
+        const code = [...document.querySelectorAll('.otp-box')].map(b => b.value).join('');
+        if (code.length !== 6) return showAuthAlert('Please enter all 6 digits of your OTP code.');
+        if (code !== '123456') return showAuthAlert('Invalid code. Please try demo code 123456.');
+        if (state.otpPurpose === 'signup') {
+          state.user = { name: name || 'New Explorer', email, provider: 'email', authenticated: true };
+          showToast('Account verified! Welcome to Movira');
+          goScreen('home');
+        } else {
+          setAuthMode('reset');
+          document.getElementById('authPass').value = '';
+          document.getElementById('authConfirm').value = '';
+          showAuthAlert('Code verified! Choose a new strong password.', 'success');
+        }
+      } else if (mode === 'reset') {
+        let bad = false;
+        if (pass.length < 8 || !/[A-Z]/.test(pass) || !/[0-9]/.test(pass)) {
+          setFieldErr('Pass', 'Use 8+ chars with an uppercase letter and number.'); bad = true;
+        }
+        if (confirm !== pass) { setFieldErr('Confirm', 'Passwords do not match.'); bad = true; }
+        if (bad) return showAuthAlert('Please choose a valid matching password.');
+        setAuthMode('login');
+        showAuthAlert('Password updated successfully! Sign in below.', 'success');
+      }
+    }
+    function selectGoogleAccount(name, email) {
+      closeModal('googleModal');
+      state.user = { name, email, provider: 'google', authenticated: true };
+      showToast('Signed in with Google as ' + name);
+      goScreen('home');
+    }
+    function enterAsGuest() {
+      state.user = { name: 'Guest Explorer', email: '', provider: 'guest', authenticated: false };
+      showToast('Exploring Movira as Guest');
+      goScreen('home');
+    }
+    function signOutUser() {
+      state.user = { name: 'Guest Explorer', email: '', provider: 'guest', authenticated: false };
+      showToast('Signed out');
+      openAuthScreen('login');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function goScreen(id) {
+      if (id !== state.screen && ['home', 'discover', 'saved', 'profile'].includes(state.screen)) {
+        state.prevScreen = state.screen;
+      }
+      if (state.screen === 'practice' && id !== 'practice') stopPractice();
+      state.screen = id;
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + id);
+      if (target) target.classList.add('active');
+
+      const statusBar = document.getElementById('statusBar');
+      const lightInk = ['splash', 'auth', 'detail', 'practice', 'profile'].includes(id);
+      statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
+
+      const navWrap = document.getElementById('bottomNavWrap');
+      const showNav = ['home', 'discover', 'saved', 'profile'].includes(id);
+      navWrap.classList.toggle('hidden', !showNav);
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
+      document.querySelectorAll('.screen-btn').forEach(b => b.classList.toggle('active', b.dataset.screen === id));
+
+      if (id === 'home') renderHome();
+      if (id === 'discover') renderDiscover();
+      if (id === 'saved') renderSaved();
+      if (id === 'profile') renderProfile();
+    }
+
+    function goBack() { goScreen(state.prevScreen || 'home'); }
+    function exitPractice() { stopPractice(); goScreen('detail'); }
+
+    function renderSwitcher() {
+      const el = document.getElementById('screenSwitcher');
+      el.innerHTML = SCREEN_META.map(m =>
+        `<button class="screen-btn ${m.id === state.screen ? 'active' : ''}" data-screen="${m.id}" onclick="${m.id === 'detail' ? "openDance('garba')" : m.id === 'practice' ? "openPractice('garba')" : `goScreen('${m.id}')`}">
+          <span>${m.label}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>`
+      ).join('');
+    }
+
+    function replaySplash() {
+      const s = document.getElementById('screen-splash');
+      s.classList.remove('active');
+      void s.offsetWidth;
+      s.classList.add('active');
+    }
+
+    function renderOnboard() {
+      const track = document.getElementById('onboardTrack');
+      if (!track.children.length) {
+        track.innerHTML = ONBOARD_SLIDES.map((s, i) => `
+          <div class="onboard-slide ${i === state.onboardIndex ? 'is-current' : ''}">
+            <div class="onboard-art" style="background:${s.grad};">
+              <span class="onboard-eyebrow">${s.eyebrow}</span>
+              <div style="position:relative; z-index:2;">${s.art}</div>
+            </div>
+            <h2 class="display-font" style="margin:0 0 8px; font-size:24px; line-height:1.22; color:var(--purple-deep);">${s.title}</h2>
+            <p style="margin:0 0 14px; font-size:13.5px; line-height:1.58; color:var(--muted);">${s.desc}</p>
+            <div class="onboard-pills">${s.pills.map(p => `<span class="onboard-pill">${p}</span>`).join('')}</div>
+          </div>
+        `).join('');
+        // Touch / swipe gestures for Android
+        let startX = 0;
+        const vp = document.getElementById('onboardViewport');
+        vp.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+        vp.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 42) stepOnboard(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      track.style.transform = `translateX(-${state.onboardIndex * 100}%)`;
+      document.querySelectorAll('.onboard-slide').forEach((sl, i) => sl.classList.toggle('is-current', i === state.onboardIndex));
+      document.querySelectorAll('.onboard-dot').forEach((d, i) => d.classList.toggle('active', i === state.onboardIndex));
+      const isLast = state.onboardIndex === ONBOARD_SLIDES.length - 1;
+      document.getElementById('onboardBack').style.display = state.onboardIndex > 0 ? 'inline-flex' : 'none';
+      document.getElementById('onboardSkip').style.visibility = isLast ? 'hidden' : 'visible';
+      document.getElementById('onboardNext').textContent = isLast ? 'Get Started ✨' : 'Next →';
+    }
+    function setOnboard(idx) {
+      state.onboardIndex = Math.max(0, Math.min(ONBOARD_SLIDES.length - 1, idx));
+      renderOnboard();
+    }
+    function stepOnboard(dir) {
+      if (state.onboardIndex + dir >= ONBOARD_SLIDES.length) { openAuthScreen('login'); return; }
+      setOnboard(state.onboardIndex + dir);
+    }
+
+    function renderHome() {
+      document.getElementById('homeGuestBanner').style.display = state.user.authenticated ? 'none' : 'flex';
+      document.getElementById('heroArt').innerHTML = ARTWORKS.lotus('#FDE68A');
+      const regions = ['All', 'India', 'Spain', 'Africa', 'Japan', 'Mexico'];
+      document.getElementById('homeChips').innerHTML = regions.map(r =>
+        `<button class="chip ${state.homeRegion === r ? 'active' : ''}" onclick="state.homeRegion='${r}'; renderHome();">${r}</button>`
+      ).join('');
+
+      const doneSet = state.completedSteps.garba || new Set();
+      const garbaSteps = DANCES[0].steps.length;
+      const pct = Math.round((doneSet.size / garbaSteps) * 100);
+      document.getElementById('continuePct').textContent = pct + '%';
+      document.getElementById('continueRing').setAttribute('stroke-dashoffset', String(144.5 * (1 - pct / 100)));
+      document.getElementById('continueSubtitle').textContent = `${doneSet.size} of ${garbaSteps} steps mastered`;
+
+      const filtered = state.homeRegion === 'All' ? DANCES.slice(0, 4) : DANCES.filter(d => d.region === state.homeRegion);
+      document.getElementById('homeGrid').innerHTML = filtered.map(d => `
+        <article class="dance-card" onclick="openDance('${d.id}')">
+          <div class="dance-thumb" style="background:${d.grad};">
+            <div style="transform:scale(0.84);">${ARTWORKS[d.art]('#FDE68A')}</div>
+            <button class="dance-save-mini ${state.saved.has(d.id) ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Save">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="${state.saved.has(d.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+            </button>
+            <span class="dance-level-tag">${d.level}</span>
+          </div>
+          <div class="dance-meta">
+            <h4>${d.name}</h4>
+            <p>${d.region} · ${d.duration}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDiscover() {
+      const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
+      document.getElementById('levelChips').innerHTML = levels.map(l =>
+        `<button class="chip ${state.discoverLevel === l ? 'active' : ''}" onclick="state.discoverLevel='${l}'; renderDiscover();">${l}</button>`
+      ).join('');
+
+      document.getElementById('regionGrid').innerHTML = REGIONS.map(r =>
+        `<button class="region-tile" style="background:${r.grad}; outline:${state.discoverRegion === r.name && r.name !== 'All' ? '3px solid #E8B949' : 'none'};" onclick="state.discoverRegion='${r.name}'; renderDiscover();">
+          <strong>${r.name}</strong><span>${r.count}</span>
+        </button>`
+      ).join('');
+
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const list = DANCES.filter(d => {
+        const matchQ = !q || d.name.toLowerCase().includes(q) || d.origin.toLowerCase().includes(q) || d.region.toLowerCase().includes(q);
+        const matchL = state.discoverLevel === 'All' || d.level === state.discoverLevel;
+        const matchR = state.discoverRegion === 'All' || d.region === state.discoverRegion;
+        return matchQ && matchL && matchR;
+      });
+      document.getElementById('discoverCountLabel').textContent = `${list.length} Folk Dance${list.length === 1 ? '' : 's'}`;
+      document.getElementById('discoverList').innerHTML = list.length ? list.map(d => `
+        <div class="dance-row" onclick="openDance('${d.id}')">
+          <div class="dance-row-thumb" style="background:${d.grad};"><div style="transform:scale(0.5);">${ARTWORKS[d.art]('#FDE68A')}</div></div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:15px; font-weight:800; color:var(--purple-deep);">${d.name}</div>
+            <div style="font-size:12px; color:var(--muted); margin:2px 0;">${d.origin} · ${d.bpm} BPM</div>
+            <div style="font-size:12px; font-weight:700; color:var(--violet-main);">${d.level} · ${d.duration}</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      `).join('') : `<p style="text-align:center; color:var(--muted); padding:28px 0; font-size:13px;">No folk dances match that filter.</p>`;
+    }
+
+    function clearRegionFilter() {
+      state.discoverRegion = 'All';
+      state.discoverLevel = 'All';
+      document.getElementById('searchInput').value = '';
+      renderDiscover();
+    }
+
+    function toggleSave(id) {
+      if (!state.user.authenticated) { openGuestPrompt('save dances'); return; }
+      if (state.saved.has(id)) {
+        state.saved.delete(id);
+        showToast('Removed from Saved');
+      } else {
+        state.saved.add(id);
+        showToast('Saved to Collection');
+      }
+      renderHome();
+      renderSaved();
+      updateDetailSaveBtn();
+    }
+
+    function updateDetailSaveBtn() {
+      const btn = document.getElementById('detailSaveBtn');
+      const isSaved = state.saved.has(currentDanceId);
+      btn.classList.toggle('saved', isSaved);
+      btn.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>`;
+    }
+
+    function openDance(id) {
+      currentDanceId = id;
+      state.currentDanceId = id;
+      const d = DANCES.find(x => x.id === id) || DANCES[0];
+      document.getElementById('detailHero').style.background = d.grad;
+      document.getElementById('detailArt').innerHTML = ARTWORKS[d.art]('#FDE68A');
+      document.getElementById('detailRegionTag').textContent = d.origin;
+      document.getElementById('detailRating').textContent = `★ ${d.rating}`;
+      document.getElementById('detailTitle').textContent = d.name;
+      document.getElementById('detailSubtitle').textContent = `Traditional Folk Dance · ${d.steps.length} guided movements`;
+      document.getElementById('detailDuration').textContent = d.duration;
+      document.getElementById('detailBpm').textContent = d.bpm + ' BPM';
+      document.getElementById('detailLevel').textContent = d.level;
+      updateDetailSaveBtn();
+      setDetailTab(state.detailTab || 'story');
+      goScreen('detail');
+    }
+
+    function setDetailTab(tab) {
+      state.detailTab = tab;
+      document.querySelectorAll('#screen-detail .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      const done = state.completedSteps[d.id] || new Set();
+      const body = document.getElementById('detailTabBody');
+      if (tab === 'story') {
+        body.innerHTML = `<p style="font-size:14px; line-height:1.68; color:#3c2a56; margin:0 0 14px;">${d.story}</p>
+          <div style="background:var(--lavender-soft); border-radius:18px; padding:14px; border:1px solid var(--lavender-border);">
+            <strong style="font-size:12px; color:var(--violet-main); text-transform:uppercase; letter-spacing:0.06em;">Cultural Highlight</strong>
+            <p style="margin:6px 0 0; font-size:13px; color:var(--ink); line-height:1.5;">Focus on relaxed grace and joyful expression—every folk tradition celebrates community connection first.</p>
+          </div>`;
+      } else if (tab === 'steps') {
+        body.innerHTML = d.steps.map((st, idx) => `
+          <div class="step-item" onclick="openPractice('${d.id}', ${idx})">
+            <div class="step-num ${done.has(idx) ? 'done' : ''}">${done.has(idx) ? '✓' : idx + 1}</div>
+            <div style="flex:1;">
+              <strong style="font-size:14px; color:var(--purple-deep);">${st.title}</strong>
+              <p style="margin:3px 0 0; font-size:12px; color:var(--muted); line-height:1.45;">${st.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        body.innerHTML = `<p style="font-size:14px; line-height:1.68; color:#3c2a56; margin:0;">${d.music}</p>`;
+      }
+    }
+
+    function openPractice(id, stepIdx = 0) {
+      currentDanceId = id;
+      state.currentDanceId = id;
+      state.practiceStep = stepIdx;
+      state.timerSec = 0;
+      const d = DANCES.find(x => x.id === id) || DANCES[0];
+      document.getElementById('practiceTitle').textContent = d.name;
+      document.getElementById('practiceArt').innerHTML = ARTWORKS[d.art]('#FDE68A');
+      document.getElementById('practiceBpmBadge').textContent = Math.round(d.bpm * state.speed) + ' BPM';
+      renderPracticeStep();
+      goScreen('practice');
+    }
+
+    function renderPracticeStep() {
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      const st = d.steps[state.practiceStep];
+      const done = state.completedSteps[d.id] || new Set();
+      document.getElementById('practiceStepBadge').textContent = `Step ${state.practiceStep + 1} of ${d.steps.length}`;
+      document.getElementById('practiceStepTitle').textContent = st.title;
+      document.getElementById('practiceStepDesc').textContent = st.desc;
+      document.getElementById('practiceProgressBar').style.width = `${Math.round(((state.practiceStep + 1) / d.steps.length) * 100)}%`;
+      document.getElementById('completeStepBtn').textContent = done.has(state.practiceStep) ? '✓ Step Mastered' : 'Mark Step Mastered';
+      document.getElementById('beatArena').style.setProperty('--beat-dur', (60 / (d.bpm * state.speed)).toFixed(3) + 's');
+    }
+
+    function setSpeed(s) {
+      state.speed = s;
+      document.querySelectorAll('.speed-pill').forEach(p => p.classList.toggle('active', Number(p.dataset.speed) === s));
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      document.getElementById('practiceBpmBadge').textContent = Math.round(d.bpm * s) + ' BPM';
+      renderPracticeStep();
+      if (state.isPlaying) { stopPractice(); togglePlay(); }
+    }
+
+    function changeStep(dir) {
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      state.practiceStep = (state.practiceStep + dir + d.steps.length) % d.steps.length;
+      renderPracticeStep();
+    }
+
+    function togglePlay() {
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      if (state.isPlaying) { stopPractice(); return; }
+      state.isPlaying = true;
+      document.getElementById('beatArena').classList.add('playing');
+      document.getElementById('playBtn').innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+      const ms = Math.round((60 / (d.bpm * state.speed)) * 1000);
+      beatInterval = setInterval(() => {
+        state.beatNum = (state.beatNum % 8) + 1;
+        document.getElementById('beatCounter').textContent = `Beat ${state.beatNum} · Follow Tempo`;
+      }, ms);
+      clockInterval = setInterval(() => {
+        state.timerSec++;
+        const m = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+        const sec = String(state.timerSec % 60).padStart(2, '0');
+        document.getElementById('practiceTimer').textContent = `${m}:${sec}`;
+      }, 1000);
+    }
+
+    function stopPractice() {
+      state.isPlaying = false;
+      clearInterval(beatInterval);
+      clearInterval(clockInterval);
+      document.getElementById('beatArena').classList.remove('playing');
+      document.getElementById('playBtn').innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+      document.getElementById('beatCounter').textContent = 'Paused · Tap Play';
+    }
+
+    function completeCurrentStep() {
+      if (!state.completedSteps[currentDanceId]) state.completedSteps[currentDanceId] = new Set();
+      state.completedSteps[currentDanceId].add(state.practiceStep);
+      state.totalMinutes += 3;
+      showToast('Step mastered! +3 min added');
+      renderPracticeStep();
+    }
+
+    function setSavedTab(tab) {
+      state.savedTab = tab;
+      document.getElementById('savedTabDances').classList.toggle('active', tab === 'dances');
+      document.getElementById('savedTabPaths').classList.toggle('active', tab === 'paths');
+      renderSaved();
+    }
+
+    function renderSaved() {
+      const body = document.getElementById('savedBody');
+      if (!state.user.authenticated) {
+        body.innerHTML = `<div class="chart-card" style="text-align:center; padding:32px 20px;">
+          <h3 class="display-font" style="margin:0 0 6px; font-size:18px; color:var(--purple-deep);">Save Your Favorites</h3>
+          <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted); line-height:1.5;">You're browsing as a guest. Sign in or create a free account to bookmark folk dances and unlock learning paths.</p>
+          <button class="btn-primary" style="width:100%;" onclick="openAuthScreen('signup')">Sign In / Create Account</button>
+        </div>`;
+        return;
+      }
+      if (state.savedTab === 'dances') {
+        const list = DANCES.filter(d => state.saved.has(d.id));
+        body.innerHTML = list.length ? list.map(d => `
+          <div class="dance-row" onclick="openDance('${d.id}')">
+            <div class="dance-row-thumb" style="background:${d.grad};"><div style="transform:scale(0.5);">${ARTWORKS[d.art]('#FDE68A')}</div></div>
+            <div style="flex:1;">
+              <div style="font-size:15px; font-weight:800; color:var(--purple-deep);">${d.name}</div>
+              <div style="font-size:12px; color:var(--muted);">${d.origin} · ${d.duration}</div>
+            </div>
+            <button class="icon-btn saved" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Remove">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+            </button>
+          </div>
+        `).join('') : `<div style="text-align:center; padding:44px 20px; color:var(--muted);">
+          <p style="font-size:14px; font-weight:700; color:var(--purple-deep); margin:0 0 6px;">No saved dances yet</p>
+          <p style="font-size:12px; margin:0 0 16px;">Bookmark any dance to keep it ready here.</p>
+          <button class="btn-primary" onclick="goScreen('discover')">Explore Dances</button>
+        </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="chart-card" style="cursor:pointer;" onclick="openDance('garba')">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <strong style="color:var(--purple-deep);">South Asian Classics</strong>
+              <span style="font-size:12px; font-weight:800; color:var(--violet-main);">60%</span>
+            </div>
+            <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Garba · Bhangra · Folk Footwork</p>
+            <div style="height:8px; background:var(--lavender-soft); border-radius:99px; overflow:hidden;"><div style="width:60%; height:100%; background:var(--grad-accent); border-radius:99px;"></div></div>
+          </div>
+          <div class="chart-card" style="cursor:pointer;" onclick="openDance('flamenco')">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <strong style="color:var(--purple-deep);">World Festival Energy</strong>
+              <span style="font-size:12px; font-weight:800; color:var(--violet-main);">25%</span>
+            </div>
+            <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Flamenco · Kpanlogo · Folklórico</p>
+            <div style="height:8px; background:var(--lavender-soft); border-radius:99px; overflow:hidden;"><div style="width:25%; height:100%; background:var(--grad-accent); border-radius:99px;"></div></div>
+          </div>`;
+      }
+    }
+
+    function renderProfile() {
+      let totalSteps = 11;
+      Object.values(state.completedSteps).forEach(s => { totalSteps += s.size; });
+      document.getElementById('kpiMinutes').textContent = state.totalMinutes;
+      document.getElementById('kpiSteps').textContent = totalSteps;
+      const u = state.user;
+      document.getElementById('profileAvatar').textContent = u.authenticated ? u.name.charAt(0).toUpperCase() : 'G';
+      document.getElementById('profileName').textContent = u.authenticated ? u.name : 'Guest Explorer';
+      document.getElementById('profileMeta').textContent = u.authenticated
+        ? `${u.email} · ${u.provider === 'google' ? 'Google Account' : 'Email Account'}`
+        : 'Guest Mode · Basic Content Access';
+      document.getElementById('profileAuthCard').innerHTML = u.authenticated
+        ? `<button class="btn-ghost" style="width:100%; color:#be123c; border-color:#fecdd3;" onclick="signOutUser()">Sign Out</button>`
+        : `<button class="btn-primary" style="width:100%;" onclick="openAuthScreen('login')">Sign In / Create Free Account</button>`;
+    }
+
+    // OTP auto-advance & paste support
+    const otpBoxes = [...document.querySelectorAll('.otp-box')];
+    otpBoxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        box.value = box.value.replace(/\D/g, '').slice(0, 1);
+        if (box.value && idx < otpBoxes.length - 1) otpBoxes[idx + 1].focus();
+      });
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) otpBoxes[idx - 1].focus();
+      });
+      box.addEventListener('paste', e => {
+        e.preventDefault();
+        const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+        digits.split('').forEach((d, i) => { if (otpBoxes[i]) otpBoxes[i].value = d; });
+        if (otpBoxes[Math.min(digits.length, 5)]) otpBoxes[Math.min(digits.length, 5)].focus();
+      });
+    });
+
+    // Viewport width switcher
+    document.querySelectorAll('.size-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const frame = document.getElementById('phoneFrame');
+        frame.style.width = btn.dataset.w;
+        frame.style.height = btn.dataset.h;
+      });
+    });
+
+    // Init
+    renderSwitcher();
+    renderOnboard();
+    renderHome();
+    renderDiscover();
+    renderSaved();
+  </script>
+</body>
+</html>

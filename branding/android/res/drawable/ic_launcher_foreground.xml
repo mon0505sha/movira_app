@@ -1,0 +1,90 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:translateX="11.76"
+        android:translateY="10.44"
+        android:scaleX="0.165"
+        android:scaleY="0.165">
+
+        <!-- Outer golden rhythmic arc -->
+        <path
+            android:pathData="M136,336 C108,264 134,166 218,128 C258,110 302,114 334,134"
+            android:fillColor="#00000000"
+            android:strokeWidth="11"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="130"
+                    android:startY="120"
+                    android:endX="334"
+                    android:endY="336">
+                    <item android:color="#FFFDE68A" android:offset="0.0" />
+                    <item android:color="#FFE8B949" android:offset="0.55" />
+                    <item android:color="#FFC49017" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Delicate gold spark above raised hand -->
+        <path
+            android:pathData="M326,98 L331,111 L344,116 L331,121 L326,134 L321,121 L308,116 L321,111 Z"
+            android:fillColor="#FFFDE68A" />
+
+        <!-- Flowing cultural skirt ribbon -->
+        <path
+            android:pathData="M236,238 C206,254 152,292 146,346 C142,384 182,404 232,396 C298,386 356,338 364,282 C368,250 344,228 312,242 C288,252 268,266 248,268 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="150"
+                    android:startY="238"
+                    android:endX="360"
+                    android:endY="396">
+                    <item android:color="#FFFDE68A" android:offset="0.0" />
+                    <item android:color="#FFE8B949" android:offset="0.5" />
+                    <item android:color="#FFC49017" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Cultural petal cutouts -->
+        <path
+            android:pathData="M168,350 C196,314 238,292 288,296 C254,328 216,358 178,368 C166,371 161,360 168,350 Z"
+            android:fillColor="#FF340D5F" />
+        <path
+            android:pathData="M238,368 C231,352 243,336 256,332 C259,348 252,365 238,368 Z"
+            android:fillColor="#FF340D5F" />
+        <path
+            android:pathData="M276,358 C272,342 285,326 299,324 C300,340 291,355 276,358 Z"
+            android:fillColor="#FF340D5F" />
+        <path
+            android:pathData="M312,336 C311,321 325,307 338,307 C337,322 327,334 312,336 Z"
+            android:fillColor="#FF340D5F" />
+
+        <!-- Sweeping white lower accent wave -->
+        <path
+            android:pathData="M150,364 C196,420 302,426 364,360 C382,340 390,318 392,298 C374,334 342,366 294,384 C238,406 186,398 150,364 Z"
+            android:fillColor="#FFFFFFFF" />
+
+        <!-- Dancer head -->
+        <path
+            android:pathData="M244,148 A24,24 0 1,1 292,148 A24,24 0 1,1 244,148 Z"
+            android:fillColor="#FFFFFFFF" />
+
+        <!-- Dancer torso and raised arms -->
+        <path
+            android:pathData="M262,176 C272,176 286,184 300,176 C318,166 332,146 346,128 C352,120 362,128 355,138 C338,166 318,192 286,202 C272,206 266,218 264,232 C261,252 248,264 234,256 C226,250 228,232 232,216 C236,202 224,192 204,196 C184,200 166,212 152,226 C144,234 134,224 142,214 C160,192 188,176 218,174 C234,173 250,176 262,176 Z"
+            android:fillColor="#FFFFFFFF" />
+
+        <!-- Gold crown accent -->
+        <path
+            android:pathData="M244,130 A6,6 0 1,1 256,130 A6,6 0 1,1 244,130 Z"
+            android:fillColor="#FFE8B949" />
+    </group>
+</vector>

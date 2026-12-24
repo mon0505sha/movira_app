@@ -1,0 +1,206 @@
+import 'package:flutter/material.dart';
+import 'models/auth_state.dart';
+import 'models/folk_dance.dart';
+import 'screens/auth_screen.dart';
+import 'screens/dance_detail_screen.dart';
+import 'screens/discover_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/onboarding_screen.dart';
+import 'screens/practice_screen.dart';
+import 'screens/saved_profile_screens.dart';
+import 'screens/splash_screen.dart';
+import 'theme/movira_theme.dart';
+import 'widgets/movira_widgets.dart';
+
+void main() => runApp(const MoviraApp());
+
+enum _EntryStage { splash, onboarding, auth, app }
+
+class MoviraApp extends StatefulWidget {
+  const MoviraApp({super.key});
+
+  @override
+  State<MoviraApp> createState() => _MoviraAppState();
+}
+
+class _MoviraAppState extends State<MoviraApp> {
+  final MoviraAuthController _auth = MoviraAuthController();
+  _EntryStage _stage = _EntryStage.splash;
+
+  @override
+  void dispose() {
+    _auth.dispose();
+    super.dispose();
+  }
+
+  void _openAuth() => setState(() => _stage = _EntryStage.auth);
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'MOVIRA',
+      debugShowCheckedModeBanner: false,
+      theme: MoviraTheme.light(),
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 420),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        child: switch (_stage) {
+          _EntryStage.splash => MoviraSplashScreen(
+              key: const ValueKey('splash'),
+              onFinished: () => setState(() => _stage = _EntryStage.onboarding),
+            ),
+          _EntryStage.onboarding => MoviraOnboardingScreen(
+              key: const ValueKey('onboarding'),
+              onComplete: _openAuth,
+            ),
+          _EntryStage.auth => MoviraAuthScreen(
+              key: const ValueKey('auth'),
+              authController: _auth,
+              onAuthenticated: () => setState(() => _stage = _EntryStage.app),
+              onExploreAsGuest: () => setState(() => _stage = _EntryStage.app),
+            ),
+          _EntryStage.app => MoviraShell(
+              key: const ValueKey('app'),
+              authController: _auth,
+              onRequestAuth: _openAuth,
+            ),
+        },
+      ),
+    );
+  }
+}
+
+class MoviraShell extends StatefulWidget {
+  const MoviraShell({
+    super.key,
+    required this.authController,
+    required this.onRequestAuth,
+  });
+
+  final MoviraAuthController authController;
+  final VoidCallback onRequestAuth;
+
+  @override
+  State<MoviraShell> createState() => _MoviraShellState();
+}
+
+class _MoviraShellState extends State<MoviraShell> {
+  int _tab = 0;
+  final Set<String> _saved = {'garba', 'flamenco'};
+
+  bool _requireAccountFor(String feature) {
+    if (widget.authController.isAuthenticated) return true;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const MoviraEmblem(size: 56),
+            const SizedBox(height: 12),
+            Text(
+              'Sign in to $feature',
+              style: const TextStyle(
+                fontFamily: 'Cinzel',
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: MoviraColors.deepPurple,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'You can keep exploring basic folk dance stories as a guest, or create a free account to sync bookmarks and progress.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: MoviraColors.muted),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  widget.onRequestAuth();
+                },
+                style: FilledButton.styleFrom(
+                  backgroundColor: MoviraColors.imperialViolet,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                child: const Text('Sign In / Create Account'),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Keep Exploring as Guest'),
+            ),
+          ],
+        ),
+      ),
+    );
+    return false;
+  }
+
+  void _toggleSave(String id) {
+    if (!_requireAccountFor('save dances')) return;
+    setState(() {
+      if (!_saved.add(id)) _saved.remove(id);
+    });
+  }
+
+  void _openDetail(FolkDance dance) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraDetailScreen(
+          dance: dance,
+          isSaved: _saved.contains(dance.id),
+          onToggleSave: () => _toggleSave(dance.id),
+          onStartPractice: () => _openPractice(dance),
+        ),
+      ),
+    );
+  }
+
+  void _openPractice(FolkDance dance) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => MoviraPracticeScreen(dance: dance)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      MoviraHomeScreen(
+        savedIds: _saved,
+        onToggleSave: _toggleSave,
+        onOpenDance: _openDetail,
+        onOpenDiscover: () => setState(() => _tab = 1),
+        onOpenPractice: _openPractice,
+      ),
+      MoviraDiscoverScreen(onOpenDance: _openDetail),
+      MoviraSavedScreen(
+        savedIds: _saved,
+        onOpenDance: _openDetail,
+        isGuest: !widget.authController.isAuthenticated,
+        onRequestAuth: widget.onRequestAuth,
+      ),
+      MoviraProfileScreen(
+        authController: widget.authController,
+        onRequestAuth: widget.onRequestAuth,
+      ),
+    ];
+
+    return Scaffold(
+      extendBody: true,
+      body: IndexedStack(index: _tab, children: pages),
+      bottomNavigationBar: MoviraBottomNav(
+        currentIndex: _tab,
+        onTap: (i) => setState(() => _tab = i),
+      ),
+    );
+  }
+}
