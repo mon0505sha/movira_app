@@ -244,6 +244,8 @@ class DanceGridCard extends StatelessWidget {
                 children: [
                   Text(
                     dance.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
@@ -252,10 +254,33 @@ class DanceGridCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${dance.region} · ${dance.duration}',
+                    '${dance.state}, ${dance.country}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: MoviraColors.imperialViolet,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    dance.shortDescription,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      height: 1.3,
                       color: MoviraColors.muted,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Explore More →',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w800,
+                      color: MoviraColors.deepPurple,
                     ),
                   ),
                 ],

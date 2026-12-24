@@ -180,6 +180,9 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenDance: _openDetail,
         onOpenDiscover: () => setState(() => _tab = 1),
         onOpenPractice: _openPractice,
+        userName: widget.authController.user.name,
+        isGuest: !widget.authController.isAuthenticated,
+        onRequestAuth: widget.onRequestAuth,
       ),
       MoviraDiscoverScreen(onOpenDance: _openDetail),
       MoviraSavedScreen(

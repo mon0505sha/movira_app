@@ -1171,6 +1171,127 @@
       0% { transform: scale(0.92); opacity: 0.78; }
       100% { transform: scale(1.24); opacity: 0; }
     }
+    /* Home Dashboard Enhancements */
+    .feat-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -18px 18px;
+      padding: 2px 18px 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .feat-strip::-webkit-scrollbar { display: none; }
+    .feat-card {
+      flex: 0 0 278px;
+      scroll-snap-align: start;
+      border-radius: 26px;
+      padding: 18px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 14px 28px -14px rgba(34, 8, 61, 0.42);
+      transition: transform 0.22s var(--ease);
+    }
+    .feat-card:active { transform: scale(0.98); }
+    .feat-card .hero-art { width: 132px; height: 140px; right: -10px; bottom: -10px; opacity: 0.96; }
+    .filter-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .filter-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid var(--lavender-border);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236D28D9' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+      color: var(--purple-deep);
+      font: 700 12px var(--font-sans);
+      padding: 10px 28px 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .filter-select.active { border-color: var(--violet-main); background-color: var(--lavender-soft); }
+    .view-toggle {
+      display: inline-flex;
+      background: var(--lavender-soft);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 34px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .view-toggle button.active {
+      background: var(--white);
+      color: var(--violet-main);
+      box-shadow: 0 3px 10px -4px rgba(76, 29, 149, 0.28);
+    }
+    .dance-meta p.desc {
+      margin: 4px 0 7px;
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .dance-loc {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--violet-main);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .explore-more-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .home-list-card {
+      display: flex;
+      gap: 12px;
+      padding: 11px;
+      border-radius: 22px;
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease);
+    }
+    .home-list-card:active { transform: scale(0.985); }
+    .home-list-thumb {
+      width: 82px;
+      height: 92px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
     @keyframes popHeart { 0% { transform: scale(0.75); } 50% { transform: scale(1.22); } 100% { transform: scale(1); } }
     @keyframes authShake {
       0%, 100% { transform: translateX(0); }
@@ -1698,17 +1819,17 @@
             </div>
           </section>
 
-          <!-- 3. HOME -->
+          <!-- 3. HOME DASHBOARD -->
           <section class="screen" id="screen-home" aria-label="Home">
             <div class="screen-pad">
               <div id="homeGuestBanner" class="guest-banner" style="display:none;">
                 <div style="font-size:12px; color:var(--purple-deep); line-height:1.35;"><strong>Guest Mode</strong> · Basic access enabled. Sign in to save dances &amp; track streaks.</div>
                 <button class="btn-primary" style="padding:7px 12px; font-size:12px; border-radius:12px; white-space:nowrap;" onclick="openAuthScreen('login')">Sign In</button>
               </div>
-              <div class="top-bar">
+              <div class="top-bar" style="margin-bottom:14px;">
                 <div>
-                  <p style="margin:0; font-size:12px; color:var(--muted); font-weight:600;">Good morning</p>
-                  <h2 style="margin:2px 0 0; font-size:21px; font-weight:800; color:var(--purple-deep);">Namaste, Aria</h2>
+                  <p id="homeGreetingSub" style="margin:0; font-size:12px; color:var(--muted); font-weight:600;">Good morning · Discover Culture</p>
+                  <h2 id="homeGreetingName" class="display-font" style="margin:2px 0 0; font-size:21px; font-weight:700; color:var(--purple-deep);">Namaste, Explorer</h2>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
                   <div class="streak-pill">
@@ -1721,50 +1842,51 @@
                 </div>
               </div>
 
-              <!-- Hero Featured Banner -->
-              <div class="hero-card" onclick="openDance('garba')">
-                <div class="hero-content">
-                  <span class="hero-badge">★ Featured Dance</span>
-                  <h3 class="display-font" style="margin:12px 0 6px; font-size:22px; line-height:1.18;">Garba Circle</h3>
-                  <p style="margin:0; font-size:12px; color:rgba(245,242,255,0.88); line-height:1.45;">Gujarat, India · 128 BPM · 8 joyful folk steps</p>
-                  <button class="hero-cta" onclick="event.stopPropagation(); openDance('garba')">
-                    Explore Dance
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+              <!-- Live Search Bar -->
+              <div class="search-box" style="margin-bottom:16px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="homeSearch" type="search" placeholder="Search dance, country, state or category…" oninput="state.homeQuery=this.value; renderHome();" />
+                <button id="homeSearchClear" style="display:none; border:none; background:none; color:var(--muted); font-weight:800; cursor:pointer;" onclick="state.homeQuery=''; document.getElementById('homeSearch').value=''; renderHome();" aria-label="Clear search">✕</button>
+              </div>
+
+              <!-- Featured Folk Dances Carousel (India & World) -->
+              <div class="section-head">
+                <h3>Featured · India &amp; World</h3>
+                <button class="section-link" onclick="goScreen('discover')">Explore More →</button>
+              </div>
+              <div class="feat-strip" id="homeFeaturedStrip"></div>
+
+              <!-- Organize by Country, State, Region & Category -->
+              <div class="section-head">
+                <h3>Explore &amp; Filter</h3>
+                <button class="section-link" id="homeResetBtn" style="display:none;" onclick="resetHomeFilters()">Reset</button>
+              </div>
+              <div class="filter-grid-2">
+                <select class="filter-select" id="fltCountry" aria-label="Filter by country" onchange="state.homeCountry=this.value; state.homeState='All'; renderHome();"></select>
+                <select class="filter-select" id="fltState" aria-label="Filter by state" onchange="state.homeState=this.value; renderHome();"></select>
+              </div>
+              <div class="filter-grid-2" style="margin-bottom:12px;">
+                <select class="filter-select" id="fltRegion" aria-label="Filter by region" onchange="state.homeRegion=this.value; renderHome();"></select>
+                <select class="filter-select" id="fltCategory" aria-label="Filter by dance category" onchange="state.homeCategory=this.value; renderHome();"></select>
+              </div>
+
+              <!-- Quick Category Chips -->
+              <div class="chip-strip" id="homeCategoryChips" style="margin-bottom:16px;"></div>
+
+              <!-- Results Header + Grid / List Toggle -->
+              <div class="section-head" style="margin-bottom:12px;">
+                <h3 id="homeResultLabel">12 Folk Dances</h3>
+                <div class="view-toggle" role="group" aria-label="Switch layout view">
+                  <button id="btnViewGrid" class="active" onclick="state.homeView='grid'; renderHome();" title="Grid View" aria-label="Grid View">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+                  </button>
+                  <button id="btnViewList" onclick="state.homeView='list'; renderHome();" title="List View" aria-label="List View">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
                   </button>
                 </div>
-                <div class="hero-art" id="heroArt"></div>
               </div>
 
-              <!-- Region Filter Chips -->
-              <div class="chip-strip" id="homeChips"></div>
-
-              <!-- Continue Learning -->
-              <div class="section-head">
-                <h3>Continue Learning</h3>
-                <button class="section-link" onclick="openPractice('garba')">Resume</button>
-              </div>
-              <div class="continue-card" onclick="openPractice('garba')">
-                <svg width="56" height="56" viewBox="0 0 56 56" style="flex-shrink:0;">
-                  <circle cx="28" cy="28" r="23" fill="none" stroke="#EDE9FE" stroke-width="5"/>
-                  <circle id="continueRing" cx="28" cy="28" r="23" fill="none" stroke="#6D28D9" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="58" transform="rotate(-90 28 28)"/>
-                  <text id="continuePct" x="28" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#22083D">60%</text>
-                </svg>
-                <div style="flex:1; min-width:0;">
-                  <div style="font-size:12px; color:var(--violet-main); font-weight:700;">South Asian Classics</div>
-                  <div style="font-size:15px; font-weight:800; color:var(--purple-deep); margin:2px 0;">Garba · Three-Clap Turn</div>
-                  <div style="font-size:12px; color:var(--muted);" id="continueSubtitle">Step 3 of 5 · 12 min left</div>
-                </div>
-                <div style="width:36px; height:36px; border-radius:12px; background:var(--grad-accent); color:#fff; display:grid; place-items:center;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-              </div>
-
-              <!-- Trending Folk Dances -->
-              <div class="section-head">
-                <h3>Trending Traditions</h3>
-                <button class="section-link" onclick="goScreen('discover')">See all</button>
-              </div>
-              <div class="dance-grid" id="homeGrid"></div>
+              <div id="homeResultsContainer"></div>
             </div>
           </section>
 
@@ -2070,15 +2192,9 @@
 
     const DANCES = [
       {
-        id: 'garba',
-        name: 'Garba',
-        region: 'India',
-        origin: 'Gujarat, India',
-        level: 'Beginner',
-        duration: '18 min',
-        bpm: 128,
-        rating: '4.9',
-        art: 'lotus',
+        id: 'garba', name: 'Garba', country: 'India', state: 'Gujarat', region: 'South Asia', category: 'Devotional',
+        origin: 'Gujarat, India', featured: true, level: 'Beginner', duration: '18 min', bpm: 128, rating: '4.9', art: 'lotus',
+        shortDesc: 'Joyful Navratri circle dance with rhythmic claps around a glowing lamp.',
         grad: 'linear-gradient(135deg, #3B0764 0%, #6D28D9 60%, #8B5CF6 100%)',
         story: 'Garba is a radiant circle dance performed around a sacred lamp during Navratri, symbolizing the rhythm of cosmic energy, community harmony, and joyful devotion.',
         music: 'Driven by the resonant dhol and crisp hand claps in an infectious 6-beat cycle. Traditional attire features mirrored chaniya cholis that shimmer with every turn.',
@@ -2091,103 +2207,141 @@
         ]
       },
       {
-        id: 'flamenco',
-        name: 'Flamenco',
-        region: 'Spain',
-        origin: 'Andalusia, Spain',
-        level: 'Intermediate',
-        duration: '24 min',
-        bpm: 112,
-        rating: '4.8',
-        art: 'fan',
-        grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #A78BFA 100%)',
-        story: 'Born from Andalusian crossroads of Romani, Moorish, and Spanish traditions, Flamenco blends passionate posture, poetic hand curves, and percussive footwork.',
-        music: 'Anchored by the 12-beat compás, acoustic guitar rasgueado, and crisp palmas hand claps. Flowing ruffled dresses accentuate dramatic hip and torso lines.',
-        steps: [
-          { title: 'Noble Posture Set', desc: 'Lift the sternum tall, soften shoulders, and frame your collarbone with raised elbows.' },
-          { title: 'Floreo Wrist Spiral', desc: 'Rotate wrists inward and outward, fingers cascading sequentially like unfolding petals.' },
-          { title: 'Golpe Accent Step', desc: 'Strike flat foot gently on beats 1 and 4 while keeping knees subtly cushioned.' },
-          { title: 'Shoulder Frame Turn', desc: 'Pivot cleanly using a focused head spot as arms sweep gracefully overhead.' }
-        ]
-      },
-      {
-        id: 'bhangra',
-        name: 'Bhangra',
-        region: 'India',
-        origin: 'Punjab, India',
-        level: 'Beginner',
-        duration: '15 min',
-        bpm: 142,
-        rating: '4.9',
-        art: 'drum',
+        id: 'bhangra', name: 'Bhangra', country: 'India', state: 'Punjab', region: 'South Asia', category: 'Harvest',
+        origin: 'Punjab, India', featured: true, level: 'Beginner', duration: '15 min', bpm: 142, rating: '4.9', art: 'drum',
+        shortDesc: 'High-energy harvest celebration powered by booming dhol beats and leaps.',
         grad: 'linear-gradient(135deg, #2E1065 0%, #5B21B6 58%, #9333EA 100%)',
         story: 'Originally celebrating the spring harvest in Punjab, Bhangra radiates unmistakable joy through bouncing shoulders, soaring arms, and celebratory group energy.',
-        music: 'Powered by the unmistakable dhol heartbeat and high-spirited folk melodies. Vibrant turbans, dupattas, and bright vests move like waves across the floor.',
+        music: 'Powered by the unmistakable dhol heartbeat and high-spirited folk melodies.',
         steps: [
-          { title: 'Shoulder Bounce Groove', desc: 'Pulse both shoulders lightly upward on every beat with a smiling, lifted chest.' },
-          { title: 'Harvest Arm Reach', desc: 'Extend arms skyward diagonally, fingers wide and palms energized.' },
-          { title: 'Punjab Side Kick', desc: 'Alternate soft heel taps and playful knee lifts synced to the dhol bass.' },
-          { title: 'Spin & Celebrate', desc: 'Add a buoyant quarter-turn clap sequence to finish each musical bar.' }
+          { title: 'Shoulder Bounce Groove', desc: 'Pulse both shoulders lightly upward on every beat.' },
+          { title: 'Harvest Arm Reach', desc: 'Extend arms skyward diagonally with open palms.' },
+          { title: 'Punjab Side Kick', desc: 'Alternate soft heel taps synced to the dhol bass.' },
+          { title: 'Spin & Celebrate', desc: 'Finish each bar with a buoyant clap turn.' }
         ]
       },
       {
-        id: 'kpanlogo',
-        name: 'Kpanlogo',
-        region: 'Africa',
-        origin: 'Accra, Ghana',
-        level: 'Intermediate',
-        duration: '20 min',
-        bpm: 124,
-        rating: '4.8',
-        art: 'drum',
+        id: 'ghoomar', name: 'Ghoomar', country: 'India', state: 'Rajasthan', region: 'South Asia', category: 'Festival',
+        origin: 'Rajasthan, India', featured: true, level: 'Intermediate', duration: '20 min', bpm: 108, rating: '4.8', art: 'lotus',
+        shortDesc: 'Graceful royal pirouettes showcasing swirling embroidered ghagra skirts.',
+        grad: 'linear-gradient(135deg, #4A044E 0%, #7E22CE 58%, #A855F7 100%)',
+        story: 'Originating in the royal courts of Rajasthan, Ghoomar enchants audiences with hypnotic circular turns and delicate hand poise.',
+        music: 'Accompanied by dholak drums, harmonium, and soulful Rajasthani folk ballads.',
+        steps: [
+          { title: 'Skirt Hold Poise', desc: 'Hold skirt sides delicately keeping elbows lifted.' },
+          { title: 'Quarter Turn Drift', desc: 'Rotate smoothly on ball of foot across four beats.' },
+          { title: 'Veil Wrist Wave', desc: 'Trace soft curves near shoulders with relaxed wrists.' }
+        ]
+      },
+      {
+        id: 'bihu', name: 'Bihu', country: 'India', state: 'Assam', region: 'South Asia', category: 'Harvest',
+        origin: 'Assam, India', featured: false, level: 'Beginner', duration: '16 min', bpm: 134, rating: '4.8', art: 'wave',
+        shortDesc: 'Springtime festival dance marked by brisk steps and joyful hand flicks.',
+        grad: 'linear-gradient(135deg, #1E1B4B 0%, #6D28D9 60%, #C084FC 100%)',
+        story: 'Performed during Rongali Bihu in Assam, greeting the New Year with youthful energy and nature songs.',
+        music: 'Pepa buffalo-horn pipe, gogona jaw harp, and brisk dhol rhythms.',
+        steps: [
+          { title: 'Brisk Hip Sway', desc: 'Shift weight rhythmically with light bouncy knees.' },
+          { title: 'Lotus Palm Flick', desc: 'Flick fingertips playfully outward at shoulder height.' },
+          { title: 'Spring Circle Run', desc: 'Glide in crisp tiny steps forming a joyful arc.' }
+        ]
+      },
+      {
+        id: 'karagattam', name: 'Karagattam', country: 'India', state: 'Tamil Nadu', region: 'South Asia', category: 'Devotional',
+        origin: 'Tamil Nadu, India', featured: false, level: 'Advanced', duration: '22 min', bpm: 118, rating: '4.9', art: 'lotus',
+        shortDesc: 'Ancient temple dance balancing a floral pot with agile footwork.',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #4C1D95 55%, #7C3AED 100%)',
+        story: 'A revered Tamil folk art dedicated to rain goddess Mariamman, blending astonishing balance with expressive rhythm.',
+        music: 'Percussive thavil drums and soaring nadaswaram reeds set a festive pulse.',
+        steps: [
+          { title: 'Centered Crown Balance', desc: 'Align ears, shoulders, and spine in quiet stillness.' },
+          { title: 'Grounded Heel Glide', desc: 'Travel softly without bobbing the upper torso.' }
+        ]
+      },
+      {
+        id: 'thiruvathira', name: 'Thiruvathira', country: 'India', state: 'Kerala', region: 'South Asia', category: 'Ceremonial',
+        origin: 'Kerala, India', featured: false, level: 'Beginner', duration: '14 min', bpm: 92, rating: '4.7', art: 'wave',
+        shortDesc: 'Serene lamp-lit circle dance of graceful claps and lotus gestures.',
+        grad: 'linear-gradient(135deg, #2E1065 0%, #6D28D9 60%, #A78BFA 100%)',
+        story: 'Danced in ivory-and-gold kasavu sarees around a brass lamp, celebrating grace and harmony in Kerala.',
+        music: 'Melodic Malayalam folk verses paced by gentle hand claps.',
+        steps: [
+          { title: 'Lamp Salutation', desc: 'Bow palms smoothly toward the central light.' },
+          { title: 'Flowing Step Clap', desc: 'Step diagonally clapping softly at chest level.' }
+        ]
+      },
+      {
+        id: 'flamenco', name: 'Flamenco', country: 'Spain', state: 'Andalusia', region: 'Europe', category: 'Festival',
+        origin: 'Andalusia, Spain', featured: true, level: 'Intermediate', duration: '24 min', bpm: 112, rating: '4.8', art: 'fan',
+        shortDesc: 'Passionate Spanish expression fusing poetic wrists and percussive heels.',
+        grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #A78BFA 100%)',
+        story: 'Born from Andalusian crossroads, Flamenco blends passionate posture, poetic hand curves, and percussive footwork.',
+        music: 'Anchored by the 12-beat compás, acoustic guitar rasgueado, and crisp palmas.',
+        steps: [
+          { title: 'Noble Posture Set', desc: 'Lift the sternum tall and frame elbows.' },
+          { title: 'Floreo Wrist Spiral', desc: 'Rotate wrists sequentially like unfolding petals.' },
+          { title: 'Golpe Accent Step', desc: 'Strike flat foot gently on beats 1 and 4.' }
+        ]
+      },
+      {
+        id: 'kpanlogo', name: 'Kpanlogo', country: 'Ghana', state: 'Greater Accra', region: 'West Africa', category: 'Social',
+        origin: 'Accra, Ghana', featured: true, level: 'Intermediate', duration: '20 min', bpm: 124, rating: '4.8', art: 'drum',
+        shortDesc: 'Vibrant West African polyrhythms blending grounded grooves and storytelling.',
         grad: 'linear-gradient(135deg, #22083D 0%, #6D28D9 62%, #C084FC 100%)',
-        story: 'A vibrant urban folk dance rooted in Ga heritage in Ghana, Kpanlogo fuses grounded West African hip polyrhythms with expressive community storytelling.',
-        music: 'Interlocking bell patterns guide three talking drums in syncopated layers. Colorful woven kente trims accentuate sweeping shoulder isolations.',
+        story: 'Rooted in Ga heritage in Ghana, Kpanlogo fuses grounded West African hip polyrhythms with expressive community storytelling.',
+        music: 'Interlocking bell patterns guide three talking drums in syncopated layers.',
         steps: [
-          { title: 'Grounded Earth Stance', desc: 'Widen stance with knees bent low and weight evenly balanced over mid-foot.' },
-          { title: 'Bell Rhythm Step', desc: 'Step side-touch in sync with the high metallic bell pulse.' },
-          { title: 'Ribcage Ripple', desc: 'Let movement travel smoothly from hips through mid-back to relaxed shoulders.' },
-          { title: 'Call & Response Jump', desc: 'Answer the drum break with two light forward hops and open-arm pose.' }
+          { title: 'Grounded Earth Stance', desc: 'Widen stance with knees bent low and balanced.' },
+          { title: 'Bell Rhythm Step', desc: 'Step side-touch in sync with the metallic bell.' },
+          { title: 'Ribcage Ripple', desc: 'Flow smoothly from hips through shoulders.' }
         ]
       },
       {
-        id: 'bonodori',
-        name: 'Bon Odori',
-        region: 'Japan',
-        origin: 'Kyoto, Japan',
-        level: 'Beginner',
-        duration: '14 min',
-        bpm: 96,
-        rating: '4.9',
-        art: 'wave',
+        id: 'bonodori', name: 'Bon Odori', country: 'Japan', state: 'Kyoto', region: 'East Asia', category: 'Ceremonial',
+        origin: 'Kyoto, Japan', featured: false, level: 'Beginner', duration: '14 min', bpm: 96, rating: '4.9', art: 'wave',
+        shortDesc: 'Serene lantern-lit summer dance inspired by gentle waves and moonlight.',
         grad: 'linear-gradient(135deg, #312E81 0%, #6D28D9 60%, #A78BFA 100%)',
-        story: 'Danced beneath glowing lanterns during summer Obon festivals, Bon Odori honors ancestors through serene, flowing gestures inspired by waves, moon, and breeze.',
-        music: 'Taiko drums keep a calm steady heartbeat while bamboo flutes weave nostalgic summer melodies. Dancers wear breezy cotton yukatas tied with wide obis.',
+        story: 'Danced beneath glowing lanterns during summer Obon festivals, honoring ancestors with serene flowing gestures.',
+        music: 'Taiko drums keep a calm heartbeat while bamboo flutes weave nostalgic melodies.',
         steps: [
-          { title: 'Lantern Push Step', desc: 'Slide right foot gently forward as palms trace a soft crescent at shoulder height.' },
-          { title: 'Harvest Wave', desc: 'Sweep both wrists smoothly downward like brushing tall golden stalks.' },
-          { title: 'Moonlight Clap', desc: 'Draw hands together softly before gazing upward past your right palm.' },
-          { title: 'Peaceful Circle Glide', desc: 'Keep heels low and transitions fluid as the lantern ring turns together.' }
+          { title: 'Lantern Push Step', desc: 'Slide right foot gently forward tracing a crescent arc.' },
+          { title: 'Harvest Wave', desc: 'Sweep both wrists smoothly downward.' }
         ]
       },
       {
-        id: 'folklorico',
-        name: 'Folklórico',
-        region: 'Mexico',
-        origin: 'Jalisco, Mexico',
-        level: 'Advanced',
-        duration: '26 min',
-        bpm: 132,
-        rating: '4.9',
-        art: 'fan',
+        id: 'folklorico', name: 'Folklórico', country: 'Mexico', state: 'Jalisco', region: 'Latin America', category: 'Festival',
+        origin: 'Jalisco, Mexico', featured: false, level: 'Advanced', duration: '26 min', bpm: 132, rating: '4.9', art: 'fan',
+        shortDesc: 'Radiant swirling ribbon skirts paired with crisp mariachi heel stamps.',
         grad: 'linear-gradient(135deg, #3B0764 0%, #86198F 45%, #7C3AED 100%)',
-        story: 'Ballet Folklórico bursts onto the stage with painted ribbon skirts forming radiant flowers in motion, echoed by crisp rhythmic heel strikes.',
-        music: 'Accompanied by spirited mariachi violins, trumpets, and vihuelas. Long pleated skirts flare into breathtaking symmetrical arcs with each faldeo sweep.',
+        story: 'Ballet Folklórico bursts onto the stage with painted ribbon skirts forming radiant flowers in motion.',
+        music: 'Accompanied by spirited mariachi violins, trumpets, and vihuelas.',
         steps: [
-          { title: 'Ribbon Skirt Lift', desc: 'Hold skirt hem cleanly at shoulder width, elbows slightly rounded forward.' },
-          { title: 'Zapateado Triad', desc: 'Articulate heel, flat, heel cleanly beneath your center of gravity.' },
-          { title: 'Figure-Eight Faldeo', desc: 'Draw opposing figure-eights in front and side planes so the hem billows cleanly.' },
-          { title: 'Mariachi Finale Arc', desc: 'Pair crisp stamps with a tall arched chest and vibrant diagonal skirt lift.' }
+          { title: 'Ribbon Skirt Lift', desc: 'Hold skirt hem cleanly at shoulder width.' },
+          { title: 'Zapateado Triad', desc: 'Articulate heel, flat, heel cleanly beneath center.' }
+        ]
+      },
+      {
+        id: 'ceilidh', name: 'Scottish Ceilidh', country: 'Scotland', state: 'Highlands', region: 'Europe', category: 'Social',
+        origin: 'Highlands, Scotland', featured: false, level: 'Beginner', duration: '17 min', bpm: 122, rating: '4.7', art: 'drum',
+        shortDesc: 'Lively Highland partner reels with joyful skips and fiddle harmonies.',
+        grad: 'linear-gradient(135deg, #1E1B4B 0%, #5B21B6 56%, #8B5CF6 100%)',
+        story: 'A heartwarming Highland gathering uniting generations through upbeat group reels.',
+        music: 'Energetic Scottish fiddles, accordions, and crisp snare pulses.',
+        steps: [
+          { title: 'Skip-Change Step', desc: 'Light brisk forward skip leading with arched toe.' },
+          { title: 'Partner Arm Swing', desc: 'Link elbows for a brisk clockwise reel turn.' }
+        ]
+      },
+      {
+        id: 'samba', name: 'Samba de Roda', country: 'Brazil', state: 'Bahia', region: 'Latin America', category: 'Social',
+        origin: 'Bahia, Brazil', featured: false, level: 'Intermediate', duration: '19 min', bpm: 106, rating: '4.8', art: 'wave',
+        shortDesc: 'Sunlit Afro-Brazilian circle groove driven by shimmering percussion.',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #6D28D9 52%, #D946EF 100%)',
+        story: 'The soulful ancestor of modern Samba celebrating community joy and rhythmic hand claps in Bahia.',
+        music: 'Warm pandeiro tambourines, berimbau rhythms, and call-and-response vocals.',
+        steps: [
+          { title: 'Miudinho Footwork', desc: 'Shuffle light quick steps close to the ground.' },
+          { title: 'Hip Pulse Sync', desc: 'Isolate hips gently with relaxed shoulders.' }
         ]
       }
     ];
@@ -2279,7 +2433,12 @@
       screen: 'splash',
       prevScreen: 'home',
       onboardIndex: 0,
+      homeQuery: '',
+      homeCountry: 'All',
+      homeState: 'All',
       homeRegion: 'All',
+      homeCategory: 'All',
+      homeView: 'grid',
       discoverLevel: 'All',
       discoverRegion: 'All',
       saved: new Set(['garba', 'flamenco']),
@@ -2592,37 +2751,133 @@
       setOnboard(state.onboardIndex + dir);
     }
 
+    function resetHomeFilters() {
+      state.homeQuery = '';
+      state.homeCountry = 'All';
+      state.homeState = 'All';
+      state.homeRegion = 'All';
+      state.homeCategory = 'All';
+      document.getElementById('homeSearch').value = '';
+      renderHome();
+    }
+
+    function uniqueOpts(key, list = DANCES) {
+      return ['All', ...new Set(list.map(d => d[key]))];
+    }
+
+    function fillSelect(id, label, options, current) {
+      const el = document.getElementById(id);
+      const safe = options.includes(current) ? current : 'All';
+      el.innerHTML = options.map(o => `<option value="${o}" ${o === safe ? 'selected' : ''}>${o === 'All' ? `${label}: All` : o}</option>`).join('');
+      el.classList.toggle('active', safe !== 'All');
+      return safe;
+    }
+
     function renderHome() {
       document.getElementById('homeGuestBanner').style.display = state.user.authenticated ? 'none' : 'flex';
-      document.getElementById('heroArt').innerHTML = ARTWORKS.lotus('#FDE68A');
-      const regions = ['All', 'India', 'Spain', 'Africa', 'Japan', 'Mexico'];
-      document.getElementById('homeChips').innerHTML = regions.map(r =>
-        `<button class="chip ${state.homeRegion === r ? 'active' : ''}" onclick="state.homeRegion='${r}'; renderHome();">${r}</button>`
-      ).join('');
 
-      const doneSet = state.completedSteps.garba || new Set();
-      const garbaSteps = DANCES[0].steps.length;
-      const pct = Math.round((doneSet.size / garbaSteps) * 100);
-      document.getElementById('continuePct').textContent = pct + '%';
-      document.getElementById('continueRing').setAttribute('stroke-dashoffset', String(144.5 * (1 - pct / 100)));
-      document.getElementById('continueSubtitle').textContent = `${doneSet.size} of ${garbaSteps} steps mastered`;
+      // Personalized time-of-day greeting
+      const h = new Date().getHours();
+      const tod = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      const first = state.user.authenticated ? state.user.name.split(/\s+/)[0] : 'Explorer';
+      document.getElementById('homeGreetingSub').textContent = `${tod} · Discover Culture`;
+      document.getElementById('homeGreetingName').textContent = `Namaste, ${first}`;
+      document.getElementById('homeSearchClear').style.display = state.homeQuery ? 'inline-block' : 'none';
 
-      const filtered = state.homeRegion === 'All' ? DANCES.slice(0, 4) : DANCES.filter(d => d.region === state.homeRegion);
-      document.getElementById('homeGrid').innerHTML = filtered.map(d => `
-        <article class="dance-card" onclick="openDance('${d.id}')">
-          <div class="dance-thumb" style="background:${d.grad};">
-            <div style="transform:scale(0.84);">${ARTWORKS[d.art]('#FDE68A')}</div>
-            <button class="dance-save-mini ${state.saved.has(d.id) ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Save">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="${state.saved.has(d.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
-            </button>
-            <span class="dance-level-tag">${d.level}</span>
+      // Featured India & World Carousel
+      const featured = DANCES.filter(d => d.featured);
+      document.getElementById('homeFeaturedStrip').innerHTML = featured.map(d => `
+        <article class="feat-card" style="background:${d.grad};" onclick="openDance('${d.id}')">
+          <div class="hero-content" style="max-width:68%;">
+            <span class="hero-badge">★ ${d.country} · ${d.category}</span>
+            <h3 class="display-font" style="margin:10px 0 4px; font-size:20px; line-height:1.15;">${d.name}</h3>
+            <p style="margin:0; font-size:12px; color:rgba(245,242,255,0.88); line-height:1.38;">${d.shortDesc}</p>
+            <div style="margin-top:11px; font-size:12px; font-weight:800; color:#fde68a;">Explore More →</div>
           </div>
-          <div class="dance-meta">
-            <h4>${d.name}</h4>
-            <p>${d.region} · ${d.duration}</p>
-          </div>
+          <div class="hero-art">${ARTWORKS[d.art]('#FDE68A')}</div>
         </article>
       `).join('');
+
+      // Populate Country, State, Region, Category dropdowns
+      state.homeCountry = fillSelect('fltCountry', 'Country', uniqueOpts('country'), state.homeCountry);
+      const statePool = state.homeCountry === 'All' ? DANCES : DANCES.filter(d => d.country === state.homeCountry);
+      state.homeState = fillSelect('fltState', 'State', uniqueOpts('state', statePool), state.homeState);
+      state.homeRegion = fillSelect('fltRegion', 'Region', uniqueOpts('region'), state.homeRegion);
+      const catOpts = uniqueOpts('category');
+      state.homeCategory = fillSelect('fltCategory', 'Category', catOpts, state.homeCategory);
+
+      document.getElementById('homeCategoryChips').innerHTML = catOpts.map(c =>
+        `<button class="chip ${state.homeCategory === c ? 'active' : ''}" onclick="state.homeCategory='${c}'; renderHome();">${c}</button>`
+      ).join('');
+
+      // Filter matches
+      const q = (state.homeQuery || '').trim().toLowerCase();
+      const filtered = DANCES.filter(d => {
+        const matchQ = !q || [d.name, d.country, d.state, d.region, d.category, d.shortDesc].some(v => v.toLowerCase().includes(q));
+        const matchC = state.homeCountry === 'All' || d.country === state.homeCountry;
+        const matchS = state.homeState === 'All' || d.state === state.homeState;
+        const matchR = state.homeRegion === 'All' || d.region === state.homeRegion;
+        const matchCat = state.homeCategory === 'All' || d.category === state.homeCategory;
+        return matchQ && matchC && matchS && matchR && matchCat;
+      });
+
+      const activeCount = [q, state.homeCountry !== 'All', state.homeState !== 'All', state.homeRegion !== 'All', state.homeCategory !== 'All'].filter(Boolean).length;
+      const resetBtn = document.getElementById('homeResetBtn');
+      resetBtn.style.display = activeCount > 0 ? 'inline-block' : 'none';
+      resetBtn.textContent = `Reset (${activeCount})`;
+
+      document.getElementById('homeResultLabel').textContent = `${filtered.length} Folk Dance${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('btnViewGrid').classList.toggle('active', state.homeView === 'grid');
+      document.getElementById('btnViewList').classList.toggle('active', state.homeView === 'list');
+
+      const box = document.getElementById('homeResultsContainer');
+      if (!filtered.length) {
+        box.innerHTML = `<div class="chart-card" style="text-align:center; padding:30px 18px;">
+          <strong style="color:var(--purple-deep); font-size:14px;">No matching folk dances</strong>
+          <p style="margin:6px 0 14px; font-size:12px; color:var(--muted);">Try changing your country, state, region, or category filter.</p>
+          <button class="btn-primary" onclick="resetHomeFilters()">Reset All Filters</button>
+        </div>`;
+        return;
+      }
+
+      if (state.homeView === 'grid') {
+        box.innerHTML = `<div class="dance-grid">${filtered.map(d => `
+          <article class="dance-card" onclick="openDance('${d.id}')">
+            <div class="dance-thumb" style="background:${d.grad};">
+              <div style="transform:scale(0.84);">${ARTWORKS[d.art]('#FDE68A')}</div>
+              <button class="dance-save-mini ${state.saved.has(d.id) ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Save">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${state.saved.has(d.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+              </button>
+              <span class="dance-level-tag">${d.category}</span>
+            </div>
+            <div class="dance-meta">
+              <h4>${d.name}</h4>
+              <div class="dance-loc">${d.state}, ${d.country}</div>
+              <p class="desc">${d.shortDesc}</p>
+              <span class="explore-more-link">Explore More →</span>
+            </div>
+          </article>
+        `).join('')}</div>`;
+      } else {
+        box.innerHTML = filtered.map(d => `
+          <article class="home-list-card" onclick="openDance('${d.id}')">
+            <div class="home-list-thumb" style="background:${d.grad};">
+              <div style="transform:scale(0.62);">${ARTWORKS[d.art]('#FDE68A')}</div>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <strong style="font-size:15px; color:var(--purple-deep);">${d.name}</strong>
+                <button class="icon-btn ${state.saved.has(d.id) ? 'saved' : ''}" style="width:30px; height:30px; border-radius:10px;" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Save">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${state.saved.has(d.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+                </button>
+              </div>
+              <div class="dance-loc">${d.state}, ${d.country} · ${d.category}</div>
+              <p style="margin:4px 0 6px; font-size:12px; color:var(--muted); line-height:1.36;">${d.shortDesc}</p>
+              <span class="explore-more-link">Explore More →</span>
+            </div>
+          </article>
+        `).join('');
+      }
     }
 
     function renderDiscover() {
