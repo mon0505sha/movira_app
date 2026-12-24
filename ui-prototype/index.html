@@ -1292,6 +1292,80 @@
       position: relative;
     }
 
+    /* Explore Page Smart Search */
+    .suggest-panel {
+      background: var(--white);
+      border: 1px solid var(--lavender-border);
+      border-radius: 18px;
+      margin: -8px 0 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px -12px rgba(34, 8, 61, 0.2);
+    }
+    .suggest-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #f4effd;
+      background: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font: 700 13px var(--font-sans);
+      color: var(--purple-deep);
+      transition: background 0.16s ease;
+    }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover { background: var(--lavender-soft); }
+    .suggest-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--lavender-soft);
+      color: var(--violet-main);
+    }
+    .search-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--lavender-border);
+      border-radius: 99px;
+      padding: 6px 10px 6px 12px;
+      font: 600 12px var(--font-sans);
+      color: var(--purple-deep);
+      cursor: pointer;
+    }
+    .recent-chip button {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .popular-chip {
+      border: none;
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font: 700 12px var(--font-sans);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .popular-chip:hover { background: var(--violet-main); color: var(--white); }
+
     @keyframes popHeart { 0% { transform: scale(0.75); } 50% { transform: scale(1.22); } 100% { transform: scale(1); } }
     @keyframes authShake {
       0%, 100% { transform: translateX(0); }
@@ -1890,27 +1964,59 @@
             </div>
           </section>
 
-          <!-- 4. DISCOVER -->
-          <section class="screen" id="screen-discover" aria-label="Discover">
+          <!-- 4. EXPLORE -->
+          <section class="screen" id="screen-discover" aria-label="Explore">
             <div class="screen-pad">
-              <h2 class="display-font" style="margin:2px 0 4px; font-size:23px; color:var(--purple-deep);">Discover</h2>
-              <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Explore authentic folk dances across cultures</p>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:12px;">
+                <div>
+                  <h2 class="display-font" style="margin:2px 0 3px; font-size:23px; color:var(--purple-deep);">Explore</h2>
+                  <p style="margin:0; font-size:12.5px; color:var(--muted);">Traditional folk dances from India &amp; worldwide</p>
+                </div>
+                <button id="expResetBtn" class="section-link" style="display:none; margin-top:6px;" onclick="clearRegionFilter()">Reset</button>
+              </div>
 
               <div class="search-box">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                <input id="searchInput" type="search" placeholder="Search Garba, Flamenco, Japan…" oninput="renderDiscover()" />
+                <input id="searchInput" type="search" placeholder="Search Garba, Punjab, Harvest, Spain…" oninput="onExploreSearchInput(this.value)" onkeydown="if(event.key==='Enter'){ applyExploreSearch(this.value); }" />
+                <button id="expClearSearch" style="display:none; border:none; background:none; color:var(--muted); font-weight:800; cursor:pointer;" onclick="applyExploreSearch('', false)" aria-label="Clear">✕</button>
+              </div>
+
+              <div id="exploreSuggestions" class="suggest-panel" style="display:none;"></div>
+
+              <div id="recentSearchesWrap">
+                <div class="section-head" style="margin:2px 0 8px;">
+                  <h3 style="font-size:13.5px;">Recent Searches</h3>
+                  <button class="section-link" onclick="clearRecentSearches()">Clear all</button>
+                </div>
+                <div class="search-pills" id="recentSearchPills"></div>
+              </div>
+
+              <div class="section-head" style="margin:2px 0 8px;">
+                <h3 style="font-size:13.5px;">Popular Searches</h3>
+              </div>
+              <div class="search-pills" id="popularSearchPills"></div>
+
+              <div class="section-head" style="margin:6px 0 8px;">
+                <h3 style="font-size:15px;">Filter by Origin &amp; Category</h3>
+              </div>
+              <div class="filter-grid-2">
+                <select class="filter-select" id="expCountry" aria-label="Filter by country" onchange="state.discoverCountry=this.value; state.discoverState='All'; renderDiscover();"></select>
+                <select class="filter-select" id="expState" aria-label="Filter by state" onchange="state.discoverState=this.value; renderDiscover();"></select>
+              </div>
+              <div class="filter-grid-2" style="margin-bottom:10px;">
+                <select class="filter-select" id="expRegion" aria-label="Filter by region" onchange="state.discoverRegion=this.value; renderDiscover();"></select>
+                <select class="filter-select" id="expCategory" aria-label="Filter by category" onchange="state.discoverCategory=this.value; renderDiscover();"></select>
               </div>
 
               <div class="chip-strip" id="levelChips"></div>
 
               <div class="section-head">
-                <h3>Cultural Regions</h3>
-                <button class="section-link" onclick="clearRegionFilter()">Reset</button>
+                <h3>Explore by Region</h3>
               </div>
               <div class="region-grid" id="regionGrid"></div>
 
               <div class="section-head">
-                <h3 id="discoverCountLabel">All Folk Dances</h3>
+                <h3 id="discoverCountLabel">12 Folk Dances</h3>
               </div>
               <div id="discoverList"></div>
             </div>
@@ -2134,7 +2240,7 @@
             </button>
             <button class="nav-btn" data-nav="discover" onclick="goScreen('discover')">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2 6.4-6.4 2 2-6.4 6.4-2z"/></svg>
-              <span>Discover</span>
+              <span>Explore</span>
             </button>
             <button class="nav-btn" data-nav="saved" onclick="goScreen('saved')">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
@@ -2422,7 +2528,7 @@
       { id: 'onboarding', label: '02 · Onboarding' },
       { id: 'auth', label: '03 · Login / Auth' },
       { id: 'home', label: '04 · Home Feed' },
-      { id: 'discover', label: '05 · Discover' },
+      { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
       { id: 'saved', label: '08 · Saved Collection' },
@@ -2440,7 +2546,13 @@
       homeCategory: 'All',
       homeView: 'grid',
       discoverLevel: 'All',
+      discoverCountry: 'All',
+      discoverState: 'All',
       discoverRegion: 'All',
+      discoverCategory: 'All',
+      discoverQuery: '',
+      showSuggest: false,
+      recentSearches: JSON.parse(localStorage.getItem('movira_recent') || '["Garba","Rajasthan","Flamenco"]'),
       saved: new Set(['garba', 'flamenco']),
       completedSteps: { garba: new Set([0, 1, 2]) },
       currentDanceId: 'garba',
@@ -2880,42 +2992,181 @@
       }
     }
 
+    const POPULAR_SEARCHES = ['Garba', 'India', 'Harvest', 'Flamenco', 'Japan', 'Devotional', 'Bhangra', 'Festival'];
+
+    function saveRecentSearches() {
+      try { localStorage.setItem('movira_recent', JSON.stringify(state.recentSearches)); } catch (_) {}
+    }
+
+    function onExploreSearchInput(val) {
+      state.discoverQuery = val;
+      state.showSuggest = val.trim().length > 0;
+      renderDiscover();
+    }
+
+    function applyExploreSearch(term, openIfDance = false) {
+      const clean = (term || '').trim();
+      state.discoverQuery = clean;
+      state.showSuggest = false;
+      document.getElementById('searchInput').value = clean;
+      if (clean) {
+        state.recentSearches = [clean, ...state.recentSearches.filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 6);
+        saveRecentSearches();
+      }
+      renderDiscover();
+      if (openIfDance) {
+        const hit = DANCES.find(d => d.name.toLowerCase() === clean.toLowerCase());
+        if (hit) openDance(hit.id);
+      }
+    }
+
+    function removeRecentSearch(term) {
+      state.recentSearches = state.recentSearches.filter(x => x !== term);
+      saveRecentSearches();
+      renderDiscover();
+    }
+
+    function clearRecentSearches() {
+      state.recentSearches = [];
+      saveRecentSearches();
+      renderDiscover();
+    }
+
+    function buildSuggestions(q) {
+      if (!q) return [];
+      const seen = new Set();
+      const out = [];
+      const push = (label, kind) => {
+        const k = kind + ':' + label.toLowerCase();
+        if (!seen.has(k)) { seen.add(k); out.push({ label, kind }); }
+      };
+      DANCES.forEach(d => { if (d.name.toLowerCase().includes(q)) push(d.name, 'Dance'); });
+      DANCES.forEach(d => {
+        if (d.state.toLowerCase().includes(q)) push(d.state, 'State');
+        if (d.country.toLowerCase().includes(q)) push(d.country, 'Country');
+        if (d.region.toLowerCase().includes(q)) push(d.region, 'Region');
+        if (d.category.toLowerCase().includes(q)) push(d.category, 'Category');
+      });
+      return out.slice(0, 6);
+    }
+
+    function scoreDance(d, q) {
+      if (!q) return d.featured ? 50 : 10;
+      let s = 0;
+      const n = d.name.toLowerCase();
+      if (n === q) s += 120;
+      else if (n.startsWith(q)) s += 90;
+      else if (n.includes(q)) s += 65;
+      if (d.state.toLowerCase().startsWith(q) || d.country.toLowerCase().startsWith(q)) s += 55;
+      else if (d.state.toLowerCase().includes(q) || d.country.toLowerCase().includes(q)) s += 40;
+      if (d.category.toLowerCase().includes(q)) s += 38;
+      if (d.region.toLowerCase().includes(q)) s += 30;
+      if (d.shortDesc.toLowerCase().includes(q)) s += 20;
+      if (d.story.toLowerCase().includes(q)) s += 10;
+      return s;
+    }
+
     function renderDiscover() {
+      const qRaw = state.discoverQuery || '';
+      const q = qRaw.trim().toLowerCase();
+      document.getElementById('expClearSearch').style.display = qRaw ? 'inline-block' : 'none';
+
+      // Suggestions
+      const sugEl = document.getElementById('exploreSuggestions');
+      const sug = state.showSuggest ? buildSuggestions(q) : [];
+      if (sug.length) {
+        sugEl.style.display = 'block';
+        sugEl.innerHTML = sug.map(s => `
+          <button class="suggest-item" onclick="applyExploreSearch('${s.label.replace(/'/g, "\\'")}', ${s.kind === 'Dance'})">
+            <span>${s.label}</span>
+            <span class="suggest-tag">${s.kind}</span>
+          </button>
+        `).join('');
+      } else {
+        sugEl.style.display = 'none';
+      }
+
+      // Recent & Popular searches
+      const recentWrap = document.getElementById('recentSearchesWrap');
+      recentWrap.style.display = (!q && state.recentSearches.length) ? 'block' : 'none';
+      document.getElementById('recentSearchPills').innerHTML = state.recentSearches.map(t => `
+        <span class="recent-chip" onclick="applyExploreSearch('${t.replace(/'/g, "\\'")}')">
+          ↺ ${t}
+          <button onclick="event.stopPropagation(); removeRecentSearch('${t.replace(/'/g, "\\'")}')" aria-label="Remove">✕</button>
+        </span>
+      `).join('');
+
+      document.getElementById('popularSearchPills').innerHTML = POPULAR_SEARCHES.map(t =>
+        `<button class="popular-chip" onclick="applyExploreSearch('${t}')">↗ ${t}</button>`
+      ).join('');
+
+      // Cascading filters
+      state.discoverCountry = fillSelect('expCountry', 'Country', uniqueOpts('country'), state.discoverCountry);
+      const stPool = state.discoverCountry === 'All' ? DANCES : DANCES.filter(d => d.country === state.discoverCountry);
+      state.discoverState = fillSelect('expState', 'State', uniqueOpts('state', stPool), state.discoverState);
+      state.discoverRegion = fillSelect('expRegion', 'Region', uniqueOpts('region'), state.discoverRegion);
+      state.discoverCategory = fillSelect('expCategory', 'Category', uniqueOpts('category'), state.discoverCategory);
+
       const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
       document.getElementById('levelChips').innerHTML = levels.map(l =>
         `<button class="chip ${state.discoverLevel === l ? 'active' : ''}" onclick="state.discoverLevel='${l}'; renderDiscover();">${l}</button>`
       ).join('');
 
-      document.getElementById('regionGrid').innerHTML = REGIONS.map(r =>
-        `<button class="region-tile" style="background:${r.grad}; outline:${state.discoverRegion === r.name && r.name !== 'All' ? '3px solid #E8B949' : 'none'};" onclick="state.discoverRegion='${r.name}'; renderDiscover();">
-          <strong>${r.name}</strong><span>${r.count}</span>
+      const regCounts = {};
+      DANCES.forEach(d => { regCounts[d.region] = (regCounts[d.region] || 0) + 1; });
+      const regGrads = ['linear-gradient(135deg,#3B0764,#6D28D9)', 'linear-gradient(135deg,#4C1D95,#7C3AED)', 'linear-gradient(135deg,#2E1065,#9333EA)', 'linear-gradient(135deg,#312E81,#6D28D9)', 'linear-gradient(135deg,#581C87,#8B5CF6)'];
+      document.getElementById('regionGrid').innerHTML = Object.entries(regCounts).map(([name, cnt], idx) =>
+        `<button class="region-tile" style="background:${regGrads[idx % regGrads.length]}; outline:${state.discoverRegion === name ? '3px solid #E8B949' : 'none'};" onclick="state.discoverRegion=(state.discoverRegion==='${name}'?'All':'${name}'); renderDiscover();">
+          <strong>${name}</strong><span>${cnt} dance${cnt === 1 ? '' : 's'}</span>
         </button>`
       ).join('');
 
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const list = DANCES.filter(d => {
-        const matchQ = !q || d.name.toLowerCase().includes(q) || d.origin.toLowerCase().includes(q) || d.region.toLowerCase().includes(q);
-        const matchL = state.discoverLevel === 'All' || d.level === state.discoverLevel;
-        const matchR = state.discoverRegion === 'All' || d.region === state.discoverRegion;
-        return matchQ && matchL && matchR;
-      });
-      document.getElementById('discoverCountLabel').textContent = `${list.length} Folk Dance${list.length === 1 ? '' : 's'}`;
-      document.getElementById('discoverList').innerHTML = list.length ? list.map(d => `
+      const scored = DANCES
+        .filter(d =>
+          (state.discoverCountry === 'All' || d.country === state.discoverCountry) &&
+          (state.discoverState === 'All' || d.state === state.discoverState) &&
+          (state.discoverRegion === 'All' || d.region === state.discoverRegion) &&
+          (state.discoverCategory === 'All' || d.category === state.discoverCategory) &&
+          (state.discoverLevel === 'All' || d.level === state.discoverLevel)
+        )
+        .map(d => ({ d, s: scoreDance(d, q) }))
+        .filter(x => !q || x.s > 0)
+        .sort((a, b) => b.s - a.s || a.d.name.localeCompare(b.d.name));
+
+      const ac = [q, state.discoverCountry !== 'All', state.discoverState !== 'All', state.discoverRegion !== 'All', state.discoverCategory !== 'All', state.discoverLevel !== 'All'].filter(Boolean).length;
+      const rb = document.getElementById('expResetBtn');
+      rb.style.display = ac > 0 ? 'inline-block' : 'none';
+      rb.textContent = `Reset (${ac})`;
+
+      document.getElementById('discoverCountLabel').textContent = q
+        ? `${scored.length} Relevant Result${scored.length === 1 ? '' : 's'} for "${qRaw.trim()}"`
+        : `${scored.length} Folk Dance${scored.length === 1 ? '' : 's'}`;
+
+      document.getElementById('discoverList').innerHTML = scored.length ? scored.map(({ d }) => `
         <div class="dance-row" onclick="openDance('${d.id}')">
           <div class="dance-row-thumb" style="background:${d.grad};"><div style="transform:scale(0.5);">${ARTWORKS[d.art]('#FDE68A')}</div></div>
           <div style="flex:1; min-width:0;">
             <div style="font-size:15px; font-weight:800; color:var(--purple-deep);">${d.name}</div>
-            <div style="font-size:12px; color:var(--muted); margin:2px 0;">${d.origin} · ${d.bpm} BPM</div>
-            <div style="font-size:12px; font-weight:700; color:var(--violet-main);">${d.level} · ${d.duration}</div>
+            <div class="dance-loc">${d.state}, ${d.country} · ${d.category}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">${d.shortDesc}</div>
           </div>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
         </div>
-      `).join('') : `<p style="text-align:center; color:var(--muted); padding:28px 0; font-size:13px;">No folk dances match that filter.</p>`;
+      `).join('') : `<div class="chart-card" style="text-align:center; padding:26px 16px;">
+        <strong style="color:var(--purple-deep);">No relevant dances found</strong>
+        <p style="margin:6px 0 12px; font-size:12px; color:var(--muted);">Try searching by state, country, or clearing filters.</p>
+        <button class="btn-primary" onclick="clearRegionFilter()">Clear Filters</button>
+      </div>`;
     }
 
     function clearRegionFilter() {
+      state.discoverCountry = 'All';
+      state.discoverState = 'All';
       state.discoverRegion = 'All';
+      state.discoverCategory = 'All';
       state.discoverLevel = 'All';
+      state.discoverQuery = '';
+      state.showSuggest = false;
       document.getElementById('searchInput').value = '';
       renderDiscover();
     }

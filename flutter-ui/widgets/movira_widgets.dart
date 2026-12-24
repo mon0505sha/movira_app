@@ -67,7 +67,7 @@ class MoviraBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     const items = [
       (Icons.home_rounded, 'Home'),
-      (Icons.explore_rounded, 'Discover'),
+      (Icons.explore_rounded, 'Explore'),
       (Icons.bookmark_rounded, 'Saved'),
       (Icons.person_rounded, 'Profile'),
     ];
