@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5c83e6e] - 2026-12-24 14:35:00 IST
+
+- **Progression**: `3ddc247` --> `5c83e6e`
+- **Old Commit Hash**: `3ddc247`
+- **New Commit Hash**: `5c83e6e`
+- **Timestamp (IST)**: `2026-12-24 14:35:00 IST`
+- **Commit Message**: `feat(movira): add brand identity, splash, onboarding, UI kit and auth system`
+
+### Progression Summary
+Added the complete MOVIRA branding package in `branding/` including primary and minimal logos, Android adaptive icon XMLs, launcher mipmaps (48px–192px), Google Play 512px icon, splash screen PNG, and editable SVGs.
+Added the modular Material 3 Flutter UI kit in `flutter-ui/` covering theme tokens, folk dance data, animated Splash screen, 3-slide Onboarding carousel, full Auth system with Guest Mode, Home, Discover, Dance Detail, BPM Practice Studio, Saved, and Profile screens.
+Added the responsive standalone interactive Android prototype in `ui-prototype/index.html` mirroring all screens, live OTP verification (`123456`), Google Sign-In picker, and validation states.
+Total change: 37 new files (6,876 insertions) committed cleanly without touching `setup/` or adding build artifacts.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains six session logs dated `2026-12-24`: `10-30-46` (99 B), `10-37-11` (796 B), `11-01-25` (2,938 B), `12-00-00` (3,520 B), `13-01-14` (492 B), and the newest `14-12-43` (0 B).
+These logs span the full work session from 10:30 AM through 2:12 PM IST corresponding to the branding, UI prototype, splash/onboarding, and authentication milestones.
+The raw log contents were not pasted into the changelog to avoid exposing any personal typing or credentials; all `.log` files remain untracked per `.gitignore`.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
