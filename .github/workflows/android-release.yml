@@ -32,7 +32,7 @@ jobs:
 
       - name: Assemble clean Flutter Android project & release keystore
         run: |
-          flutter create movira_build --org com.movira --project-name folkdance --platforms android
+          flutter create movira_build --org com.movira --project-name app --platforms android
           rm -rf movira_build/lib/*
           cp -r flutter-ui/main.dart flutter-ui/models flutter-ui/screens flutter-ui/services flutter-ui/theme flutter-ui/widgets movira_build/lib/
           cp flutter-ui/pubspec.yaml movira_build/pubspec.yaml
@@ -40,11 +40,15 @@ jobs:
           cp -r flutter-ui/assets/branding/* movira_build/assets/branding/
 
           cp flutter-ui/android/app/src/main/AndroidManifest.xml movira_build/android/app/src/main/AndroidManifest.xml
+          rm -f movira_build/android/app/src/main/res/drawable-v21/launch_background.xml || true
           cp -r flutter-ui/android/app/src/main/res/* movira_build/android/app/src/main/res/
           cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-hdpi/ic_launcher.png
           cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+
+          mkdir -p movira_build/android/app/src/main/kotlin/com/movira/app
+          cp flutter-ui/android/app/src/main/kotlin/com/movira/app/MainActivity.kt movira_build/android/app/src/main/kotlin/com/movira/app/MainActivity.kt
 
           keytool -genkey -v -keystore movira_build/android/movira-release-key.jks \
             -keyalg RSA -keysize 2048 -validity 10000 -alias movira_release \
@@ -60,17 +64,16 @@ jobs:
           flutter build apk --release
           flutter build appbundle --release
 
-      - name: Zipalign & Sign Release APK (v1+v2+v3)
+      - name: Zipalign, Sign & Verify Release APK (v1+v2+v3)
         working-directory: movira_build
         run: |
           ZIPALIGN=$(find /usr/local/lib/android/sdk/build-tools -name zipalign | sort -V | tail -n 1)
           APKSIGNER=$(find /usr/local/lib/android/sdk/build-tools -name apksigner | sort -V | tail -n 1)
-          echo "ZIPALIGN=$ZIPALIGN"
-          echo "APKSIGNER=$APKSIGNER"
+          AAPT=$(find /usr/local/lib/android/sdk/build-tools -name aapt | sort -V | tail -n 1)
 
           "$ZIPALIGN" -f -p 4 \
             build/app/outputs/flutter-apk/app-release.apk \
-            MOVIRA-v1.0.1-aligned.apk
+            MOVIRA-v1.0.2-aligned.apk
 
           "$APKSIGNER" sign \
             --ks android/movira-release-key.jks \
@@ -80,38 +83,39 @@ jobs:
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
-            --out MOVIRA-v1.0.1-release.apk \
-            MOVIRA-v1.0.1-aligned.apk
+            --out MOVIRA-v1.0.2-release.apk \
+            MOVIRA-v1.0.2-aligned.apk
 
-          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.1-release.apk
+          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.2-release.apk
+          "$AAPT" dump badging MOVIRA-v1.0.2-release.apk | head -n 10
 
       - name: Sign Release AAB
         working-directory: movira_build
         run: |
-          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.1-release.aab
+          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.2-release.aab
           jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore android/movira-release-key.jks \
             -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
             -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-            MOVIRA-v1.0.1-release.aab movira_release
+            MOVIRA-v1.0.2-release.aab movira_release
 
       - name: Upload APK & AAB Workflow Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: movira-android-release-v1.0.1
+          name: movira-android-release-v1.0.2
           path: |
-            movira_build/MOVIRA-v1.0.1-release.apk
-            movira_build/MOVIRA-v1.0.1-release.aab
+            movira_build/MOVIRA-v1.0.2-release.apk
+            movira_build/MOVIRA-v1.0.2-release.aab
 
       - name: Publish GitHub Release with Direct APK & AAB Links
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: MOVIRA v1.0.1 Signed Android Release
+          tag_name: v1.0.2
+          name: MOVIRA v1.0.2 Signed Android Release
           body: |
-            Properly zipaligned & v1/v2/v3 release-signed APK and Play Store AAB for **MOVIRA** (`com.movira.folkdance`).
-            - Tap **MOVIRA-v1.0.1-release.apk** below to download and install directly on Android.
-            - Use **MOVIRA-v1.0.1-release.aab** for Google Play Console publishing.
+            Clean-install signed release APK and Play Store AAB for **MOVIRA** (`com.movira.app`, version `1.0.2+2`).
+            - Tap **MOVIRA-v1.0.2-release.apk** below to download and install directly on Android.
+            - Use **MOVIRA-v1.0.2-release.aab** for Google Play Console publishing.
           files: |
-            movira_build/MOVIRA-v1.0.1-release.apk
-            movira_build/MOVIRA-v1.0.1-release.aab
+            movira_build/MOVIRA-v1.0.2-release.apk
+            movira_build/MOVIRA-v1.0.2-release.aab
