@@ -4,6 +4,17 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d9f6cd2] - 2026-12-25 22:00:00 IST
+
+### Progression Summary
+- Updated `.github/workflows/android-release.yml` so non-fatal `flutter analyze` exit codes do not abort `flutter build apk --release` and `flutter build appbundle --release` (`5e37d9f` -> `e3a93c4` -> `89ed4dc` -> `d9f6cd2`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [5e37d9f] - 2026-12-25 21:15:00 IST
 
 ### Progression Summary
