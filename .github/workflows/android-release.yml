@@ -1,0 +1,58 @@
+name: Build Signed MOVIRA Android APK & AAB
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'flutter-ui/**'
+      - '.github/workflows/android-release.yml'
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.1'
+          channel: 'stable'
+
+      - name: Prepare Flutter project & release keystore
+        working-directory: flutter-ui
+        run: |
+          flutter create . --org com.movira --project-name movira --platforms android
+          mkdir -p lib
+          cp -r main.dart models screens services theme widgets lib/
+          keytool -genkey -v -keystore android/movira-release-key.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias movira_release \
+            -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
+            -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
+            -dname "CN=MOVIRA, OU=Mobile, O=MOVIRA Heritage, L=Bengaluru, S=KA, C=IN"
+          printf "storePassword=%s\nkeyPassword=%s\nkeyAlias=movira_release\nstoreFile=../movira-release-key.jks\n" \
+            "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
+            "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" > android/key.properties
+
+      - name: Build Signed Release APK & AAB
+        working-directory: flutter-ui
+        run: |
+          flutter pub get
+          flutter build apk --release
+          flutter build appbundle --release
+
+      - name: Upload APK & AAB Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: movira-android-release
+          path: |
+            flutter-ui/build/app/outputs/flutter-apk/app-release.apk
+            flutter-ui/build/app/outputs/bundle/release/app-release.aab
