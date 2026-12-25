@@ -572,30 +572,203 @@ class _MoviraSavedScreenState extends State<MoviraSavedScreen> {
   }
 }
 
-class MoviraProfileScreen extends StatelessWidget {
+class MoviraProfileScreen extends StatefulWidget {
   const MoviraProfileScreen({
     super.key,
     required this.authController,
     required this.onRequestAuth,
+    this.completedTutorialCount = 1,
+    this.savedCollectionCount = 2,
+    this.quizBestScore = 0,
+    this.achievements = const {'first_quiz'},
+    this.onOpenCollections,
   });
 
   final MoviraAuthController authController;
   final VoidCallback onRequestAuth;
+  final int completedTutorialCount;
+  final int savedCollectionCount;
+  final int quizBestScore;
+  final Set<String> achievements;
+  final VoidCallback? onOpenCollections;
+
+  @override
+  State<MoviraProfileScreen> createState() => _MoviraProfileScreenState();
+}
+
+class _MoviraProfileScreenState extends State<MoviraProfileScreen> {
+  String _customName = '';
+  String _learningLevel = 'Intermediate';
+  String _avatarIcon = '🪷';
+  final Set<String> _favouriteStyles = {'Garba', 'Lavani', 'Flamenco'};
+  bool _dailyReminder = true;
+  bool _hapticBeat = true;
+  bool _offlinePack = false;
+  bool _cloudSync = true;
+
+  static const List<String> _avatarChoices = ['🪷', '💃', '🥁', '👑', '🌍'];
+  static const List<String> _styleChoices = [
+    'Garba',
+    'Bhangra',
+    'Lavani',
+    'Kalbelia',
+    'Flamenco',
+    'Irish Dance',
+    'Hula',
+    'Argentine Tango',
+  ];
+
+  Future<void> _openEditProfileDialog(String currentName) async {
+    final nameCtrl = TextEditingController(text: currentName);
+    var tempLevel = _learningLevel;
+    var tempAvatar = _avatarIcon;
+    final tempStyles = Set<String>.from(_favouriteStyles);
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModalState) => Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            20,
+            20,
+            MediaQuery.of(ctx).viewInsets.bottom + 24,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Edit Profile',
+                  style: TextStyle(
+                    fontFamily: 'Cinzel',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: MoviraColors.deepPurple,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Profile Picture',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: _avatarChoices.map((av) {
+                    final active = tempAvatar == av;
+                    return GestureDetector(
+                      onTap: () => setModalState(() => tempAvatar = av),
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 8),
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: active
+                              ? MoviraColors.deepPurple
+                              : MoviraColors.softLavender,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Text(av, style: const TextStyle(fontSize: 20)),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: nameCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Username',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Learning Level',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  children: ['Beginner', 'Intermediate', 'Advanced'].map((l) {
+                    return ChoiceChip(
+                      label: Text(l),
+                      selected: tempLevel == l,
+                      onSelected: (_) => setModalState(() => tempLevel = l),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Favourite Dance Styles',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: _styleChoices.map((s) {
+                    final selected = tempStyles.contains(s);
+                    return FilterChip(
+                      label: Text(s),
+                      selected: selected,
+                      onSelected: (_) => setModalState(() {
+                        if (!tempStyles.add(s)) tempStyles.remove(s);
+                      }),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () {
+                      setState(() {
+                        if (nameCtrl.text.trim().isNotEmpty) {
+                          _customName = nameCtrl.text.trim();
+                        }
+                        _learningLevel = tempLevel;
+                        _avatarIcon = tempAvatar;
+                        _favouriteStyles
+                          ..clear()
+                          ..addAll(tempStyles);
+                      });
+                      Navigator.pop(ctx);
+                    },
+                    style: FilledButton.styleFrom(
+                      backgroundColor: MoviraColors.deepPurple,
+                    ),
+                    child: const Text('Save Profile Changes'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final user = authController.user;
-    final isGuest = !authController.isAuthenticated;
+    final user = widget.authController.user;
+    final isGuest = !widget.authController.isAuthenticated;
+    final displayName = _customName.isNotEmpty ? _customName : user.name;
 
     return ListView(
       padding: const EdgeInsets.only(bottom: MoviraSpacing.navBottomPad),
       children: [
+        // Hero Header
         Container(
           padding: EdgeInsets.fromLTRB(
             20,
-            MediaQuery.of(context).padding.top + 24,
+            MediaQuery.of(context).padding.top + 20,
             20,
-            34,
+            28,
           ),
           decoration: const BoxDecoration(
             gradient: MoviraColors.heroGradient,
@@ -603,25 +776,42 @@ class MoviraProfileScreen extends StatelessWidget {
           ),
           child: Column(
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => _openEditProfileDialog(displayName),
+                    icon: const Icon(
+                      Icons.edit_rounded,
+                      size: 16,
+                      color: Color(0xFFFDE68A),
+                    ),
+                    label: const Text(
+                      'Edit Profile',
+                      style: TextStyle(
+                        color: Color(0xFFFDE68A),
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               CircleAvatar(
-                radius: 38,
+                radius: 40,
                 backgroundColor: MoviraColors.heritageGold,
                 child: CircleAvatar(
-                  radius: 35,
+                  radius: 37,
                   backgroundColor: MoviraColors.midPurple,
                   child: Text(
-                    user.initials,
-                    style: const TextStyle(
-                      fontFamily: 'Cinzel',
-                      fontSize: 26,
-                      color: Colors.white,
-                    ),
+                    _avatarIcon,
+                    style: const TextStyle(fontSize: 32),
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               Text(
-                user.name,
+                displayName,
                 style: const TextStyle(
                   fontFamily: 'Cinzel',
                   fontSize: 22,
@@ -632,8 +822,8 @@ class MoviraProfileScreen extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 isGuest
-                    ? 'Guest Mode · Basic Access'
-                    : '${user.email} · ${user.provider == AuthProviderType.google ? "Google" : "Email"}',
+                    ? 'Guest Explorer · $_learningLevel'
+                    : '${user.email} · $_learningLevel Level',
                 style: const TextStyle(
                   color: Color(0xFFFDE68A),
                   fontWeight: FontWeight.w700,
@@ -643,14 +833,16 @@ class MoviraProfileScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
+
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (isGuest)
                 Container(
-                  margin: const EdgeInsets.only(bottom: 12),
+                  margin: const EdgeInsets.only(bottom: 14),
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: MoviraColors.softLavender,
@@ -664,7 +856,7 @@ class MoviraProfileScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Unlock Full Experience',
+                              'Unlock Full Account Sync',
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: MoviraColors.deepPurple,
@@ -672,15 +864,18 @@ class MoviraProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 2),
                             Text(
-                              'Save dances, earn streaks & sync across devices.',
-                              style: TextStyle(fontSize: 12, color: MoviraColors.muted),
+                              'Save collections, quiz scores & sync across devices.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: MoviraColors.muted,
+                              ),
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(width: 8),
                       FilledButton(
-                        onPressed: onRequestAuth,
+                        onPressed: widget.onRequestAuth,
                         style: FilledButton.styleFrom(
                           backgroundColor: MoviraColors.imperialViolet,
                         ),
@@ -689,13 +884,169 @@ class MoviraProfileScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+
+              // Learning Statistics Grid
+              const Text(
+                'Learning Statistics',
+                style: TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w800,
+                  color: MoviraColors.deepPurple,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _StatBox(
+                    value: '${widget.completedTutorialCount}',
+                    label: 'Tutorials Done',
+                  ),
+                  const SizedBox(width: 8),
+                  _StatBox(
+                    value: '${widget.quizBestScore}',
+                    label: 'Best Quiz Pts',
+                  ),
+                  const SizedBox(width: 8),
+                  _StatBox(
+                    value: '${widget.savedCollectionCount}',
+                    label: 'Collections',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Favourite Dance Styles
+              const Text(
+                'Favourite Dance Styles',
+                style: TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w800,
+                  color: MoviraColors.deepPurple,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: _favouriteStyles
+                    .map(
+                      (s) => Chip(
+                        label: Text(
+                          s,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: MoviraColors.deepPurple,
+                          ),
+                        ),
+                        backgroundColor: MoviraColors.softLavender,
+                        side: const BorderSide(
+                          color: MoviraColors.lavenderBorder,
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+              const SizedBox(height: 16),
+
+              // Achievements
+              Text(
+                'Achievements (${widget.achievements.length + 2})',
+                style: const TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w800,
+                  color: MoviraColors.deepPurple,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: const [
+                  _BadgePill(icon: '★', title: 'First Spin'),
+                  _BadgePill(icon: '◈', title: '3 Cultures'),
+                  _BadgePill(icon: '♪', title: '7-Day Streak'),
+                  _BadgePill(icon: '🏆', title: 'Quiz Explorer'),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Saved Collections Shortcut
+              if (widget.onOpenCollections != null)
+                ListTile(
+                  onTap: widget.onOpenCollections,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                    side: const BorderSide(color: MoviraColors.lavenderBorder),
+                  ),
+                  leading: const CircleAvatar(
+                    backgroundColor: MoviraColors.softLavender,
+                    child: Icon(
+                      Icons.collections_bookmark_rounded,
+                      color: MoviraColors.imperialViolet,
+                    ),
+                  ),
+                  title: const Text(
+                    'Saved Collections',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  subtitle: Text(
+                    '${widget.savedCollectionCount} synced collections',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                ),
+              const SizedBox(height: 16),
+
+              // Account Settings
+              const Text(
+                'Account Settings',
+                style: TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w800,
+                  color: MoviraColors.deepPurple,
+                ),
+              ),
+              const SizedBox(height: 8),
               Card(
-                child: SwitchListTile(
-                  value: true,
-                  onChanged: (_) {},
-                  title: const Text('Daily Practice Reminder',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: const Text('6:30 PM gentle chime'),
+                child: Column(
+                  children: [
+                    SwitchListTile(
+                      value: _dailyReminder,
+                      onChanged: (v) => setState(() => _dailyReminder = v),
+                      title: const Text(
+                        'Daily Practice Reminder',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: const Text('6:30 PM gentle chime'),
+                    ),
+                    SwitchListTile(
+                      value: _hapticBeat,
+                      onChanged: (v) => setState(() => _hapticBeat = v),
+                      title: const Text(
+                        'Haptic Beat Pulse',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: const Text('Feel tempo on Android'),
+                    ),
+                    SwitchListTile(
+                      value: _offlinePack,
+                      onChanged: (v) => setState(() => _offlinePack = v),
+                      title: const Text(
+                        'Offline Lesson Pack',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: const Text('Preload saved folk steps'),
+                    ),
+                    SwitchListTile(
+                      value: _cloudSync,
+                      onChanged: (v) => setState(() => _cloudSync = v),
+                      title: const Text(
+                        'Cross-Device Cloud Sync',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: const Text('Sync collections & quiz scores'),
+                    ),
+                  ],
                 ),
               ),
               if (!isGuest) ...[
@@ -704,8 +1055,8 @@ class MoviraProfileScreen extends StatelessWidget {
                   width: double.infinity,
                   child: OutlinedButton.icon(
                     onPressed: () {
-                      authController.signOut();
-                      onRequestAuth();
+                      widget.authController.signOut();
+                      widget.onRequestAuth();
                     },
                     icon: const Icon(Icons.logout_rounded),
                     label: const Text('Sign Out'),
@@ -716,6 +1067,81 @@ class MoviraProfileScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _StatBox extends StatelessWidget {
+  const _StatBox({required this.value, required this.label});
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        decoration: BoxDecoration(
+          color: MoviraColors.softLavender,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: MoviraColors.lavenderBorder),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: MoviraColors.deepPurple,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+                color: MoviraColors.muted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BadgePill extends StatelessWidget {
+  const _BadgePill({required this.icon, required this.title});
+  final String icon;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFAF5FF),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: MoviraColors.lavenderBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(icon, style: const TextStyle(fontSize: 14)),
+          const SizedBox(width: 6),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: MoviraColors.deepPurple,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

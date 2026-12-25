@@ -316,6 +316,16 @@ class _MoviraShellState extends State<MoviraShell> {
       MoviraProfileScreen(
         authController: widget.authController,
         onRequestAuth: widget.onRequestAuth,
+        completedTutorialCount: _completedTutorialSteps.values
+            .fold(0, (s, set) => s + set.length),
+        savedCollectionCount: 2,
+        quizBestScore: _quizScoreboard.isEmpty
+            ? 0
+            : _quizScoreboard
+                .map((r) => r.score)
+                .reduce((a, b) => a > b ? a : b),
+        achievements: _quizBadges,
+        onOpenCollections: () => setState(() => _tab = 2),
       ),
     ];
 

@@ -2523,17 +2523,22 @@
           <!-- 8. PROFILE -->
           <section class="screen" id="screen-profile" aria-label="Profile">
             <div style="padding-bottom:104px;">
-              <div class="profile-hero">
-                <div class="avatar-ring"><div class="avatar-inner" id="profileAvatar">A</div></div>
+              <div class="profile-hero" style="position:relative;">
+                <button onclick="openEditProfile()" style="position:absolute; top:38px; right:16px; padding:5px 11px; border-radius:99px; border:0; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800; cursor:pointer;">✎ Edit Profile</button>
+                <div class="avatar-ring"><div class="avatar-inner" id="profileAvatar">🪷</div></div>
                 <h2 class="display-font" id="profileName" style="margin:0; font-size:21px; letter-spacing:0.06em;">Aria Kapoor</h2>
-                <p id="profileMeta" style="margin:4px 0 0; font-size:12px; color:#fde68a; font-weight:700;">Heritage Explorer · Level 4</p>
+                <p id="profileMeta" style="margin:4px 0 0; font-size:12px; color:#fde68a; font-weight:700;">Intermediate Level</p>
               </div>
               <div class="kpi-grid">
                 <div class="kpi-card"><strong id="kpiMinutes">142</strong><span>Minutes</span></div>
-                <div class="kpi-card"><strong id="kpiSteps">14</strong><span>Steps Done</span></div>
-                <div class="kpi-card"><strong>7</strong><span>Day Streak</span></div>
+                <div class="kpi-card"><strong id="kpiSteps">14</strong><span>Tutorials</span></div>
+                <div class="kpi-card"><strong id="kpiQuizBest">0</strong><span>Best Quiz</span></div>
               </div>
               <div style="padding:0 18px;">
+                <div class="section-head"><h3>Favourite Dance Styles</h3></div>
+                <div id="profileStyles" class="chip-strip" style="margin-bottom:12px;"></div>
+
+                <div class="section-head"><h3>Learning Statistics</h3></div>
                 <div class="chart-card">
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                     <strong style="font-size:14px; color:var(--purple-deep);">Weekly Rhythm</strong>
@@ -2556,23 +2561,16 @@
                   </svg>
                 </div>
 
-                <div class="section-head"><h3>Earned Badges</h3></div>
-                <div class="badge-row">
-                  <div class="badge-card">
-                    <div class="badge-icon" style="background:var(--gold-soft); color:#a16207;">★</div>
-                    <div style="font-size:12px; font-weight:800; color:var(--purple-deep);">First Spin</div>
-                  </div>
-                  <div class="badge-card">
-                    <div class="badge-icon" style="background:var(--lavender-soft); color:var(--violet-main);">◈</div>
-                    <div style="font-size:12px; font-weight:800; color:var(--purple-deep);">3 Cultures</div>
-                  </div>
-                  <div class="badge-card">
-                    <div class="badge-icon" style="background:#f3e8ff; color:#6d28d9;">♪</div>
-                    <div style="font-size:12px; font-weight:800; color:var(--purple-deep);">7d Streak</div>
-                  </div>
-                </div>
+                <div class="section-head"><h3>Completed Tutorials &amp; Quiz Scores</h3></div>
+                <div id="profileActivityCard" class="chart-card" style="padding:12px 14px; font-size:12px; color:var(--purple-deep);"></div>
 
-                <div class="section-head"><h3>Preferences</h3></div>
+                <div class="section-head"><h3>Achievements</h3></div>
+                <div class="badge-row" id="profileBadges"></div>
+
+                <div class="section-head"><h3>Saved Collections</h3><button class="section-link" onclick="goScreen('saved')">Open →</button></div>
+                <div id="profileCollectionsCard" class="chart-card" style="padding:12px 14px; font-size:12.5px; cursor:pointer;" onclick="goScreen('saved')"></div>
+
+                <div class="section-head"><h3>Account Settings</h3></div>
                 <div class="setting-row">
                   <div><strong style="font-size:13px;">Daily Practice Reminder</strong><div style="font-size:12px; color:var(--muted);">6:30 PM gentle chime</div></div>
                   <button class="toggle on" onclick="this.classList.toggle('on'); showToast('Reminder updated')"></button>
@@ -2585,6 +2583,11 @@
                   <div><strong style="font-size:13px;">Offline Lesson Pack</strong><div style="font-size:12px; color:var(--muted);">Preload saved folk steps</div></div>
                   <button class="toggle" onclick="this.classList.toggle('on'); showToast('Offline sync toggled')"></button>
                 </div>
+                <div class="setting-row">
+                  <div><strong style="font-size:13px;">Cross-Device Cloud Sync</strong><div style="font-size:12px; color:var(--muted);">Sync collections &amp; quiz scores</div></div>
+                  <button class="toggle on" onclick="this.classList.toggle('on'); showToast('Cloud sync updated')"></button>
+                </div>
+                <div id="profileEditDrawer" style="display:none; margin-top:12px;" class="chart-card"></div>
                 <div id="profileAuthCard" style="margin-top:12px;"></div>
               </div>
             </div>
@@ -5306,17 +5309,58 @@
         `}`;
     }
 
+    function openEditProfile() {
+      const box = document.getElementById('profileEditDrawer');
+      const open = box.style.display !== 'none';
+      if (open) { box.style.display = 'none'; return; }
+      const p = state.profilePrefs || (state.profilePrefs = { avatar: '🪷', level: 'Intermediate', styles: ['Garba', 'Lavani', 'Flamenco'] });
+      const curName = state.user.authenticated ? state.user.name : 'Guest Explorer';
+      box.style.display = 'block';
+      box.innerHTML = `
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin-bottom:8px;">Edit Profile</strong>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          ${['🪷', '💃', '🥁', '👑', '🌍'].map(av => `<button onclick="state.profilePrefs.avatar='${av}'; openEditProfile(); renderProfile();" style="padding:6px 10px; border-radius:10px; border:1px solid var(--border); background:${p.avatar === av ? '#22083D' : 'var(--lavender-soft)'}; font-size:16px; cursor:pointer;">${av}</button>`).join('')}
+        </div>
+        <input id="editProfName" type="text" value="${curName}" placeholder="Username" style="width:100%; padding:8px 11px; border-radius:11px; border:1px solid var(--border); margin-bottom:8px; font-size:12.5px;" />
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          ${['Beginner', 'Intermediate', 'Advanced'].map(l => `<button onclick="state.profilePrefs.level='${l}'; openEditProfile(); renderProfile();" class="chip ${p.level === l ? 'active' : ''}">${l}</button>`).join('')}
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
+          ${['Garba', 'Bhangra', 'Lavani', 'Flamenco', 'Hula', 'Irish Dance'].map(st => {
+            const on = p.styles.includes(st);
+            return `<button onclick="const a=state.profilePrefs.styles; const i=a.indexOf('${st}'); if(i>=0)a.splice(i,1); else a.push('${st}'); openEditProfile(); renderProfile();" class="chip ${on ? 'active' : ''}">${st}</button>`;
+          }).join('')}
+        </div>
+        <button onclick="const v=document.getElementById('editProfName').value.trim(); if(v){ state.user.name=v; } document.getElementById('profileEditDrawer').style.display='none'; showToast('Profile updated'); renderProfile();" class="btn-primary" style="width:100%; padding:9px;">Save Profile</button>`;
+    }
+
     function renderProfile() {
-      let totalSteps = 11;
-      Object.values(state.completedSteps).forEach(s => { totalSteps += s.size; });
+      const p = state.profilePrefs || (state.profilePrefs = { avatar: '🪷', level: 'Intermediate', styles: ['Garba', 'Lavani', 'Flamenco'] });
+      let tutSteps = 0;
+      Object.values(state.tutDone || {}).forEach(arr => { tutSteps += arr.length; });
+      const bestQuiz = state.quizBoard && state.quizBoard.length ? Math.max(...state.quizBoard.map(r => r.score)) : 0;
+      const cols = loadAccountCollections();
       document.getElementById('kpiMinutes').textContent = state.totalMinutes;
-      document.getElementById('kpiSteps').textContent = totalSteps;
+      document.getElementById('kpiSteps').textContent = tutSteps;
+      document.getElementById('kpiQuizBest').textContent = bestQuiz;
+
       const u = state.user;
-      document.getElementById('profileAvatar').textContent = u.authenticated ? u.name.charAt(0).toUpperCase() : 'G';
+      document.getElementById('profileAvatar').textContent = p.avatar || (u.authenticated ? u.name.charAt(0).toUpperCase() : 'G');
       document.getElementById('profileName').textContent = u.authenticated ? u.name : 'Guest Explorer';
       document.getElementById('profileMeta').textContent = u.authenticated
-        ? `${u.email} · ${u.provider === 'google' ? 'Google Account' : 'Email Account'}`
-        : 'Guest Mode · Basic Content Access';
+        ? `${u.email} · ${p.level} Level`
+        : `Guest Mode · ${p.level} Level`;
+      document.getElementById('profileStyles').innerHTML = p.styles.map(s => `<span class="chip active">${s}</span>`).join('');
+      document.getElementById('profileActivityCard').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Completed Tutorial Steps</span><strong>${tutSteps}</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span>Recent Quiz Score</span><strong>${state.quizBoard && state.quizBoard.length ? `${state.quizBoard[0].score} pts (${state.quizBoard[0].level})` : 'No rounds yet'}</strong></div>`;
+      document.getElementById('profileBadges').innerHTML = [
+        { ic: '★', t: 'First Spin', bg: 'var(--gold-soft)', c: '#a16207' },
+        { ic: '◈', t: '3 Cultures', bg: 'var(--lavender-soft)', c: 'var(--violet-main)' },
+        { ic: '♪', t: '7d Streak', bg: '#f3e8ff', c: '#6d28d9' },
+        ...(state.quizBadges && state.quizBadges.size ? [{ ic: '🏆', t: `${state.quizBadges.size} Quiz Badges`, bg: 'var(--gold-soft)', c: '#a16207' }] : [])
+      ].map(b => `<div class="badge-card"><div class="badge-icon" style="background:${b.bg}; color:${b.c};">${b.ic}</div><div style="font-size:11.5px; font-weight:800; color:var(--purple-deep);">${b.t}</div></div>`).join('');
+      document.getElementById('profileCollectionsCard').innerHTML = `<strong>${cols.length} Synced Collections</strong><div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${cols.map(c => `${c.name} (${c.items.length})`).join(' · ')}</div>`;
       document.getElementById('profileAuthCard').innerHTML = u.authenticated
         ? `<button class="btn-ghost" style="width:100%; color:#be123c; border-color:#fecdd3;" onclick="signOutUser()">Sign Out</button>`
         : `<button class="btn-primary" style="width:100%;" onclick="openAuthScreen('login')">Sign In / Create Free Account</button>`;
