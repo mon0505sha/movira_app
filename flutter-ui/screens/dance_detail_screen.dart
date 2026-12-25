@@ -47,7 +47,10 @@ class MoviraDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final related = dance.relatedDanceIds
-        .map((id) => kMoviraDances.where((d) => d.id == id).firstOrNull)
+        .map((id) => kMoviraDances.cast<FolkDance?>().firstWhere(
+              (d) => d?.id == id,
+              orElse: () => null,
+            ))
         .whereType<FolkDance>()
         .toList();
 

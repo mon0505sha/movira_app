@@ -32,7 +32,7 @@ jobs:
 
       - name: Assemble clean Flutter Android project & release keystore
         run: |
-          flutter create movira_build --org com.movira --project-name movira --platforms android
+          flutter create movira_build --org com.movira.folkdance --project-name movira --platforms android
           rm -rf movira_build/lib/*
           cp -r flutter-ui/main.dart flutter-ui/models flutter-ui/screens flutter-ui/services flutter-ui/theme flutter-ui/widgets movira_build/lib/
           cp flutter-ui/pubspec.yaml movira_build/pubspec.yaml
@@ -41,10 +41,10 @@ jobs:
 
           cp flutter-ui/android/app/src/main/AndroidManifest.xml movira_build/android/app/src/main/AndroidManifest.xml
           cp -r flutter-ui/android/app/src/main/res/* movira_build/android/app/src/main/res/
-          rm -f movira_build/android/app/src/main/res/mipmap-*/ic_launcher.png || true
-          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          mkdir -p movira_build/android/app/src/main/kotlin/com/movira/folkdance
-          cp flutter-ui/android/app/src/main/kotlin/com/movira/folkdance/MainActivity.kt movira_build/android/app/src/main/kotlin/com/movira/folkdance/MainActivity.kt
+          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
 
           keytool -genkey -v -keystore movira_build/android/movira-release-key.jks \
             -keyalg RSA -keysize 2048 -validity 10000 -alias movira_release \
@@ -56,14 +56,11 @@ jobs:
             "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
             "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" > movira_build/android/key.properties
 
-          if [ -f movira_build/android/app/build.gradle ]; then
-            cp flutter-ui/android/app/build.gradle movira_build/android/app/build.gradle
-          fi
-
       - name: Build Signed Release APK & AAB
         working-directory: movira_build
         run: |
           flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter build apk --release
           flutter build appbundle --release
           cp build/app/outputs/flutter-apk/app-release.apk MOVIRA-v1.0.0-release.apk
