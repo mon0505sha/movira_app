@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme/movira_theme.dart';
+import '../widgets/movira_share_sheet.dart';
 
 class QuizQuestion {
   const QuizQuestion({
@@ -971,6 +972,25 @@ class _MoviraQuizScreenState extends State<MoviraQuizScreen> {
           ),
         ),
         const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: () => showMoviraShareSheet(
+              context,
+              MoviraSharePayload(
+                type: 'Quiz Result',
+                title: '$_selectedLevel Quiz: $_score pts',
+                subtitle:
+                    'Scored $_correctCount/${_questions.length} ($pct%) with a $_bestStreak-question streak on MOVIRA!',
+                deepLink: 'movira://quiz/${_selectedLevel.toLowerCase()}',
+                badgeText: '🏆 $pct% ACCURACY',
+              ),
+            ),
+            icon: const Icon(Icons.share_rounded),
+            label: const Text('Share Quiz Result Card'),
+          ),
+        ),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(

@@ -3,6 +3,7 @@ import '../models/auth_state.dart';
 import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
+import '../widgets/movira_share_sheet.dart';
 
 class CollectionSavedItem {
   const CollectionSavedItem({
@@ -950,13 +951,34 @@ class _MoviraProfileScreenState extends State<MoviraProfileScreen> {
               const SizedBox(height: 16),
 
               // Achievements
-              Text(
-                'Achievements (${widget.achievements.length + 2})',
-                style: const TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w800,
-                  color: MoviraColors.deepPurple,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Achievements (${widget.achievements.length + 2})',
+                      style: const TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w800,
+                        color: MoviraColors.deepPurple,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => showMoviraShareSheet(
+                      context,
+                      MoviraSharePayload(
+                        type: 'Achievement',
+                        title: '$displayName · $_learningLevel',
+                        subtitle:
+                            'Unlocked ${widget.achievements.length + 2} cultural badges & ${widget.completedTutorialCount} tutorial steps on MOVIRA!',
+                        deepLink: 'movira://profile/achievements',
+                        badgeText: '👑 CULTURAL HERITAGE',
+                      ),
+                    ),
+                    icon: const Icon(Icons.share_rounded, size: 16),
+                    label: const Text('Share'),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               Wrap(

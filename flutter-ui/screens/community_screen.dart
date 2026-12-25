@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/movira_theme.dart';
+import '../widgets/movira_share_sheet.dart';
 
 class CommunityComment {
   const CommunityComment({
@@ -757,15 +758,16 @@ class _MoviraCommunityScreenState extends State<MoviraCommunityScreen> {
                         ),
                         IconButton(
                           tooltip: 'Share Post',
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  'Shared "${post.danceTag}" post by ${post.author}',
-                                ),
-                              ),
-                            );
-                          },
+                          onPressed: () => showMoviraShareSheet(
+                            context,
+                            MoviraSharePayload(
+                              type: 'Cultural Fact',
+                              title: post.danceTag,
+                              subtitle: '${post.author}: ${post.content}',
+                              deepLink: 'movira://community/${post.id}',
+                              badgeText: post.category,
+                            ),
+                          ),
                           icon: const Icon(
                             Icons.share_rounded,
                             size: 19,

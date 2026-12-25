@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
+import '../widgets/movira_share_sheet.dart';
 
 /// Detailed Information Page for every folk dance:
 /// - Hero artwork gallery & quick stats
@@ -63,6 +64,23 @@ class MoviraDetailScreen extends StatelessWidget {
                 backgroundColor: dance.gradientColors.first,
                 foregroundColor: Colors.white,
                 actions: [
+                  IconButton(
+                    tooltip: 'Share Dance & Cultural Fact',
+                    onPressed: () => showMoviraShareSheet(
+                      context,
+                      MoviraSharePayload(
+                        type: 'Dance',
+                        title: '${dance.countryFlag} ${dance.name}',
+                        subtitle:
+                            '${dance.origin} · ${dance.story}${dance.interestingFacts.isNotEmpty ? " Fact: ${dance.interestingFacts.first}" : ""}',
+                        deepLink: 'movira://dance/${dance.id}',
+                        badgeText: '${dance.category} · ${dance.level}',
+                        artworkKey: dance.artworkKey,
+                        gradientColors: dance.gradientColors,
+                      ),
+                    ),
+                    icon: const Icon(Icons.share_rounded, color: Colors.white),
+                  ),
                   IconButton(
                     onPressed: onToggleSave,
                     icon: Icon(

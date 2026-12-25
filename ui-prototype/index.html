@@ -2515,9 +2515,12 @@
                 <button class="icon-btn glass" onclick="goBack()" aria-label="Back">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
-                <button class="icon-btn glass" id="detailSaveBtn" onclick="toggleSave(currentDanceId)" aria-label="Save dance">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
-                </button>
+                <div style="display:flex; gap:8px;">
+                  <button class="icon-btn glass" onclick="shareDanceCard(currentDanceId)" aria-label="Share dance">↗</button>
+                  <button class="icon-btn glass" id="detailSaveBtn" onclick="toggleSave(currentDanceId)" aria-label="Save dance">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+                  </button>
+                </div>
               </div>
               <div id="detailArt" style="transform:scale(1.18) translateY(8px);"></div>
             </div>
@@ -2674,7 +2677,7 @@
                 <div class="section-head"><h3>Completed Tutorials &amp; Quiz Scores</h3></div>
                 <div id="profileActivityCard" class="chart-card" style="padding:12px 14px; font-size:12px; color:var(--purple-deep);"></div>
 
-                <div class="section-head"><h3>Achievements</h3></div>
+                <div class="section-head"><h3>Achievements</h3><button class="section-link" onclick="openShareCard({type:'Achievement', title:(state.user.authenticated?state.user.name:'Explorer')+' · Heritage Badges', sub:'Unlocked cultural badges & '+Object.values(state.tutDone||{}).reduce((s,a)=>s+a.length,0)+' tutorial steps on MOVIRA!', link:'movira://profile/achievements', badge:'👑 CULTURAL HERITAGE'})">Share ↗</button></div>
                 <div class="badge-row" id="profileBadges"></div>
 
                 <div class="section-head"><h3>Saved Collections</h3><button class="section-link" onclick="goScreen('saved')">Open →</button></div>
@@ -2728,6 +2731,23 @@
             <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted); line-height:1.5;">Basic dance stories are always free to browse as a guest. Sign in to save bookmarks, earn streaks &amp; sync your progress.</p>
             <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="closeModal('guestModal'); openAuthScreen('signup')">Sign Up / Sign In</button>
             <button class="btn-ghost" style="width:100%;" onclick="closeModal('guestModal')">Keep Exploring as Guest</button>
+          </div>
+        </div>
+
+        <!-- Branded MOVIRA Share Card Modal -->
+        <div class="player-modal" id="shareModal" onclick="if(event.target===this) closeShareModal()">
+          <div class="player-box" style="background:#fff; color:var(--purple-deep); border-radius:26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong class="display-font" style="font-size:16px;">Share MOVIRA Card</strong>
+              <button onclick="closeShareModal()" style="border:0; background:var(--lavender-soft); color:var(--purple-deep); width:28px; height:28px; border-radius:9px; font-weight:800; cursor:pointer;">✕</button>
+            </div>
+            <div id="shareCardPreview" style="border-radius:20px; padding:16px; color:#fff; margin-bottom:12px;"></div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+              <a id="shareWaBtn" target="_blank" rel="noopener" onclick="showToast('Opening WhatsApp share…')" style="text-decoration:none; text-align:center; padding:9px 4px; border-radius:13px; background:#DCFCE7; color:#15803D; font-size:10.5px; font-weight:800;">WhatsApp</a>
+              <button onclick="copyShareText('Instagram Story card & caption copied!')" style="border:0; padding:9px 4px; border-radius:13px; background:#FCE7F3; color:#BE185D; font-size:10.5px; font-weight:800; cursor:pointer;">Instagram</button>
+              <button onclick="copyShareLink()" style="border:0; padding:9px 4px; border-radius:13px; background:var(--lavender-soft); color:var(--purple-deep); font-size:10.5px; font-weight:800; cursor:pointer;">Deep Link</button>
+              <button onclick="nativeShareCard()" style="border:0; padding:9px 4px; border-radius:13px; background:#22083D; color:#fde68a; font-size:10.5px; font-weight:800; cursor:pointer;">More Apps</button>
+            </div>
           </div>
         </div>
 
@@ -4326,10 +4346,11 @@
             <h3 class="display-font" style="margin:4px 0; font-size:20px;">${state.quizLevel} Quiz Complete!</h3>
             <div style="font-size:13px; font-weight:800; color:#fde68a;">${state.quizScore} Points · ${state.quizCorrect}/${qs.length} (${pct}%) · Streak ${state.quizBestStreak}</div>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
             <button onclick="state.quizMode='lobby'; renderQuiz();" style="padding:11px; border-radius:13px; border:1px solid var(--border); background:#fff; color:var(--purple-deep); font-weight:800; cursor:pointer;">Scoreboard &amp; Badges</button>
             <button onclick="quizStart('${state.quizLevel}')" style="padding:11px; border-radius:13px; border:0; background:#22083D; color:#fff; font-weight:800; cursor:pointer;">Play Again</button>
-          </div>`;
+          </div>
+          <button onclick="openShareCard({type:'Quiz Result', title:'${state.quizLevel} Quiz: ${state.quizScore} pts', sub:'Scored ${state.quizCorrect}/${qs.length} (${pct}%) with a ${state.quizBestStreak}-question streak on MOVIRA!', link:'movira://quiz/${state.quizLevel.toLowerCase()}', badge:'🏆 ${pct}% ACCURACY'})" style="width:100%; padding:10px; border-radius:13px; border:1px solid var(--border); background:var(--lavender-soft); color:var(--violet-main); font-weight:800; cursor:pointer;">↗ Share Quiz Result Card</button>`;
         return;
       }
       badge.textContent = `${state.quizBadges.size}/${QUIZ_BADGES.length} Badges`;
@@ -4659,7 +4680,7 @@
               <button onclick="comLike('${p.id}')" style="background:none; border:0; color:${p.liked ? '#DC2626' : 'var(--violet-main)'}; font-weight:800; cursor:pointer;">${p.liked ? '♥' : '♡'} ${p.likes}</button>
               <span style="color:var(--muted);">💬 ${p.comments.length}</span>
               <button onclick="comBm('${p.id}')" style="margin-left:auto; background:none; border:0; color:var(--violet-main); font-weight:800; cursor:pointer;">${p.bm ? '★ Saved' : '☆ Save'}</button>
-              <button onclick="showToast('Link copied for ${p.tag}')" style="background:none; border:0; color:var(--violet-main); font-weight:800; cursor:pointer;">↗ Share</button>
+              <button onclick="openShareCard({type:'Cultural Fact', title:'${p.tag.replace(/'/g, "\\'")}', sub:'${p.author.replace(/'/g, "\\'")}: ${p.text.slice(0, 90).replace(/'/g, "\\'")}…', link:'movira://community/${p.id}', badge:'${p.cat}'})" style="background:none; border:0; color:var(--violet-main); font-weight:800; cursor:pointer;">↗ Share</button>
             </div>
             ${p.comments.map(c => `<div style="background:var(--lavender-soft); border-radius:10px; padding:6px 9px; font-size:11px; margin-bottom:4px;"><strong>${c.a}:</strong> ${c.t}</div>`).join('')}
             ${state.comAllowComments ? `<div style="display:flex; gap:6px; margin-top:6px;"><input id="comC_${p.id}" type="text" placeholder="Add a comment…" style="flex:1; padding:6px 9px; border-radius:10px; border:1px solid var(--border); font-size:11.5px;" /><button onclick="comComment('${p.id}')" style="padding:6px 10px; border-radius:10px; border:0; background:#22083D; color:#fff; font-size:11px; font-weight:800; cursor:pointer;">Send</button></div>` : ''}
@@ -5402,6 +5423,60 @@
     function closeVideoPlayer() {
       clearInterval(vpTimer);
       document.getElementById('videoModal').classList.remove('open');
+    }
+
+    let currentSharePayload = { title: 'MOVIRA', sub: '', link: 'movira://home' };
+    function shareDanceCard(id) {
+      const d = DANCES.find(x => x.id === id) || DANCES[0];
+      openShareCard({
+        type: 'Dance & Fact',
+        title: `${getFlag(d.country)} ${d.name}`,
+        sub: `${d.origin} · ${d.story}`,
+        link: `movira://dance/${d.id}`,
+        badge: `${d.category} · ${d.level}`,
+        art: d.art,
+        grad: d.grad
+      });
+    }
+    function openShareCard(opts) {
+      currentSharePayload = opts;
+      const grad = opts.grad || 'linear-gradient(135deg,#2E1065,#7C3AED)';
+      const artHtml = opts.art && ARTWORKS[opts.art] ? `<div style="transform:scale(0.65);">${ARTWORKS[opts.art]('#FDE68A')}</div>` : '';
+      document.getElementById('shareCardPreview').style.background = grad;
+      document.getElementById('shareCardPreview').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div><strong class="display-font" style="font-size:13px; letter-spacing:0.12em;">MOVIRA</strong><div style="font-size:8.5px; color:#fde68a; font-weight:800;">DISCOVER · LEARN · CULTURE</div></div>
+          <span style="padding:2px 8px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:9.5px; font-weight:800;">${(opts.type || 'SHARE').toUpperCase()}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="flex:1;">
+            ${opts.badge ? `<div style="font-size:10.5px; color:#fde68a; font-weight:800; margin-bottom:2px;">${opts.badge}</div>` : ''}
+            <strong class="display-font" style="font-size:17px; display:block;">${opts.title}</strong>
+            <p style="margin:4px 0 0; font-size:11.5px; color:rgba(255,255,255,0.9); line-height:1.36;">${opts.sub}</p>
+          </div>
+          ${artHtml}
+        </div>
+        <div style="margin-top:10px; padding:6px 9px; border-radius:9px; background:rgba(0,0,0,0.26); font-size:10.5px; color:#fde68a; font-weight:700;">🔗 ${opts.link}</div>`;
+      const txt = encodeURIComponent(`${opts.title} — ${opts.sub}\nExplore on MOVIRA: ${opts.link}`);
+      document.getElementById('shareWaBtn').href = `https://wa.me/?text=${txt}`;
+      document.getElementById('shareModal').classList.add('open');
+    }
+    function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
+    function copyShareLink() {
+      if (navigator.clipboard) navigator.clipboard.writeText(currentSharePayload.link).catch(() => {});
+      showToast('Copied deep link: ' + currentSharePayload.link);
+    }
+    function copyShareText(msg) {
+      const full = `${currentSharePayload.title} — ${currentSharePayload.sub}\n${currentSharePayload.link}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(full).catch(() => {});
+      showToast(msg);
+    }
+    function nativeShareCard() {
+      if (navigator.share) {
+        navigator.share({ title: currentSharePayload.title, text: currentSharePayload.sub, url: currentSharePayload.link }).catch(() => {});
+      } else {
+        copyShareText('MOVIRA Share Card copied for supported apps!');
+      }
     }
 
     function openDance(id) {
