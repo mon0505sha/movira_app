@@ -2183,12 +2183,23 @@
               </div>
 
               <!-- Dedicated Notification Center Banner -->
-              <div onclick="goScreen('notifications')" style="background:linear-gradient(135deg,#3B0764,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(59,7,100,0.45);">
+              <div onclick="goScreen('notifications')" style="background:linear-gradient(135deg,#3B0764,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(59,7,100,0.45);">
                 <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🔔</div>
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">NOTIFICATION CENTER</div>
                   <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Reminders &amp; Cultural Events</div>
                   <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Daily practice, unfinished tutorials &amp; quiz alerts</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated Community Banner -->
+              <div onclick="goScreen('community')" style="background:linear-gradient(135deg,#4C1D95,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(76,29,149,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🤝</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">CULTURAL COMMUNITY</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Share Discoveries &amp; Posts</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Likes, comments, guidelines, moderation &amp; privacy</div>
                 </div>
                 <span style="color:#fde68a; font-weight:800;">→</span>
               </div>
@@ -2388,6 +2399,24 @@
               <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">Daily Reminders, Tutorials, Discoveries &amp; Cultural Events</p>
             </div>
             <div class="screen-pad" id="notifBody"></div>
+          </section>
+
+          <!-- 3J. MOVIRA COMMUNITY -->
+          <section class="screen" id="screen-community" aria-label="MOVIRA Community">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 18px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div style="display:flex; gap:6px;">
+                  <button onclick="comToggleRules()" style="padding:5px 9px; border-radius:99px; border:0; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800; cursor:pointer;">Guidelines</button>
+                  <button onclick="comTogglePrivacy()" style="padding:5px 9px; border-radius:99px; border:0; background:rgba(255,255,255,0.16); color:#fff; font-size:11px; font-weight:800; cursor:pointer;">Privacy</button>
+                </div>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:23px;">MOVIRA Community</h2>
+              <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">Share folk dance discoveries, knowledge &amp; learning journeys</p>
+            </div>
+            <div class="screen-pad" id="communityBody"></div>
           </section>
 
           <!-- 4. EXPLORE / GLOBAL SEARCH -->
@@ -3247,6 +3276,7 @@
       { id: 'assistant', label: '04g · AI Assistant' },
       { id: 'progress', label: '04h · Progress' },
       { id: 'notifications', label: '04i · Notifications' },
+      { id: 'community', label: '04j · Community' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -3304,6 +3334,12 @@
       notifPrefs: JSON.parse(localStorage.getItem('movira_notif_prefs') || '{"Daily":true,"Tutorial":true,"Discovery":true,"Quiz":true,"Event":true}'),
       notifFilter: 'All',
       notifRead: new Set(),
+      comFilter: 'All',
+      comShowRules: false,
+      comShowPrivacy: false,
+      comDefaultVis: 'Public',
+      comHideReported: true,
+      comAllowComments: true,
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3547,7 +3583,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'quiz', 'assistant', 'progress', 'notifications', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'quiz', 'assistant', 'progress', 'notifications', 'community', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3566,6 +3602,7 @@
       if (id === 'assistant') renderAssistant();
       if (id === 'progress') renderProgress();
       if (id === 'notifications') renderNotifications();
+      if (id === 'community') renderCommunity();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -4497,6 +4534,99 @@
             <strong style="font-size:12.5px;">${lbl}</strong>
             <button class="toggle ${(state.notifMaster && state.notifPrefs[k]) ? 'on' : ''}" onclick="if(state.notifMaster) toggleNotifPref('${k}')"></button>
           </div>`).join('')}`;
+    }
+
+    const COM_DEFAULT_POSTS = [
+      { id: 'p1', author: 'Meera Nair', cat: 'Cultural Knowledge', tag: 'Theyyam · Kerala', text: 'Visited a sacred kavu in Kannur—live Chenda & Elathalam percussion before Theyyam gives you goosebumps. Always credit the Kolakkaran artisan families!', time: '2h ago', vis: 'Public', likes: 42, liked: false, bm: false, rep: false, comments: [{ a: 'Rohan Desai', t: 'The natural pigment artistry is extraordinary!' }] },
+      { id: 'p2', author: 'Carlos Vega', cat: 'Learning Experience', tag: 'Flamenco & Kathak', text: 'Comparing Kathak tatkar with Flamenco zapateado in MOVIRA helped me nail my 12-beat compás heel strikes!', time: '5h ago', vis: 'Public', likes: 31, liked: false, bm: true, rep: false, comments: [{ a: 'Ananya Rao', t: 'Try 0.75x in Video Studio first!' }] },
+      { id: 'p3', author: 'Sofia Kovalenko', cat: 'Discovery', tag: 'Ukrainian Hopak', text: 'Discovered that Hopak obertas turns use the exact same head-spotting technique as Ghoomar and Kathak chakkars!', time: '1d ago', vis: 'Public', likes: 27, liked: false, bm: false, rep: false, comments: [] }
+    ];
+    function getComPosts() {
+      const raw = localStorage.getItem('movira_community_posts');
+      if (raw) { try { return JSON.parse(raw); } catch (_) {} }
+      return JSON.parse(JSON.stringify(COM_DEFAULT_POSTS));
+    }
+    function saveComPosts(posts) { localStorage.setItem('movira_community_posts', JSON.stringify(posts)); }
+    function comToggleRules() { state.comShowRules = !state.comShowRules; renderCommunity(); }
+    function comTogglePrivacy() { state.comShowPrivacy = !state.comShowPrivacy; renderCommunity(); }
+    function comCreatePost() {
+      if (!state.user.authenticated) { openAuthScreen('signup'); return; }
+      const txt = (document.getElementById('comText').value || '').trim();
+      const tag = (document.getElementById('comTag').value || '').trim() || 'Folk Heritage';
+      const cat = document.getElementById('comCat').value;
+      const vis = document.getElementById('comVis').value;
+      if (!txt) return showToast('Write a post before publishing');
+      const posts = getComPosts();
+      posts.unshift({ id: 'p_' + Date.now(), author: state.user.name, cat, tag, text: txt, time: 'Just now', vis, likes: 0, liked: false, bm: false, rep: false, comments: [] });
+      saveComPosts(posts);
+      showToast('Post published to MOVIRA Community');
+      renderCommunity();
+    }
+    function comLike(id) {
+      const posts = getComPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.liked = !p.liked; p.likes += p.liked ? 1 : -1;
+      saveComPosts(posts); renderCommunity();
+    }
+    function comBm(id) {
+      const posts = getComPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.bm = !p.bm; saveComPosts(posts); showToast(p.bm ? 'Post bookmarked' : 'Bookmark removed'); renderCommunity();
+    }
+    function comReport(id) {
+      const posts = getComPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.rep = true; saveComPosts(posts); showToast('Reported to moderation team'); renderCommunity();
+    }
+    function comComment(id) {
+      const inp = document.getElementById('comC_' + id);
+      const txt = (inp && inp.value || '').trim();
+      if (!txt) return;
+      const posts = getComPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.comments.push({ a: state.user.authenticated ? state.user.name : 'Explorer', t: txt });
+      saveComPosts(posts); renderCommunity();
+    }
+    function renderCommunity() {
+      const posts = getComPosts().filter(p => {
+        if (state.comHideReported && p.rep) return false;
+        if (state.comFilter === 'Bookmarked') return p.bm;
+        if (state.comFilter !== 'All' && p.cat !== state.comFilter) return false;
+        return true;
+      });
+      document.getElementById('communityBody').innerHTML = `
+        ${state.comShowRules ? `<div class="chart-card" style="background:var(--lavender-soft); padding:12px; margin-bottom:10px; font-size:11.5px; color:var(--purple-deep);"><strong style="display:block; margin-bottom:4px;">Community Guidelines</strong>1. Respect cultural origins &amp; artisan communities.<br>2. Share verified knowledge without invented facts.<br>3. Support learners kindly; report spam or disrespect.</div>` : ''}
+        ${state.comShowPrivacy ? `<div class="chart-card" style="padding:12px; margin-bottom:10px; font-size:12px;"><strong style="display:block; margin-bottom:6px; color:var(--purple-deep);">Moderation &amp; Privacy Controls</strong><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>Auto-Hide Reported Posts</span><button class="toggle ${state.comHideReported ? 'on' : ''}" onclick="state.comHideReported=!state.comHideReported; renderCommunity()"></button></div><div style="display:flex; justify-content:space-between;"><span>Allow Comments</span><button class="toggle ${state.comAllowComments ? 'on' : ''}" onclick="state.comAllowComments=!state.comAllowComments; renderCommunity()"></button></div></div>` : ''}
+        <div class="chart-card" style="padding:12px; margin-bottom:12px;">
+          <strong style="font-size:13px; color:var(--purple-deep); display:block; margin-bottom:6px;">Share a Discovery or Experience</strong>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+            <select id="comCat" style="padding:7px; border-radius:10px; border:1px solid var(--border); font-size:11.5px;"><option>Discovery</option><option>Cultural Knowledge</option><option>Learning Experience</option></select>
+            <select id="comVis" style="padding:7px; border-radius:10px; border:1px solid var(--border); font-size:11.5px;"><option>Public</option><option>Followers</option><option>Private</option></select>
+          </div>
+          <input id="comTag" type="text" placeholder="Dance / Region Tag (e.g. Garba · Gujarat)" style="width:100%; padding:7px 10px; border-radius:10px; border:1px solid var(--border); font-size:12px; margin-bottom:6px;" />
+          <textarea id="comText" rows="2" placeholder="Share cultural facts, practice tips, or discoveries…" style="width:100%; padding:7px 10px; border-radius:10px; border:1px solid var(--border); font-size:12px; margin-bottom:6px;"></textarea>
+          <button onclick="comCreatePost()" class="btn-primary" style="width:100%; padding:9px;">Publish Post</button>
+        </div>
+        <div class="chip-strip" style="margin-bottom:12px;">
+          ${['All', 'Discovery', 'Cultural Knowledge', 'Learning Experience', 'Bookmarked'].map(f => `<button class="chip ${state.comFilter === f ? 'active' : ''}" onclick="state.comFilter='${f}'; renderCommunity();">${f}</button>`).join('')}
+        </div>
+        ${posts.map(p => `
+          <article class="chart-card" style="padding:13px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div><strong style="font-size:13px; color:var(--purple-deep);">${p.author}</strong><div style="font-size:10.5px; color:var(--muted);">${p.time} · ${p.vis}</div></div>
+              <button onclick="comReport('${p.id}')" title="Report" style="background:none; border:0; color:var(--muted); font-size:12px; cursor:pointer;">⚑ Report</button>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
+              <span style="padding:2px 7px; border-radius:99px; background:var(--lavender-soft); color:var(--violet-main); font-size:10px; font-weight:800;">${p.cat}</span>
+              <span style="padding:2px 7px; border-radius:99px; background:#FEF3C7; color:#92400E; font-size:10px; font-weight:800;">${p.tag}</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:12.5px; line-height:1.42; color:var(--purple-deep);">${p.text}</p>
+            <div style="display:flex; align-items:center; gap:10px; font-size:12px; margin-bottom:6px;">
+              <button onclick="comLike('${p.id}')" style="background:none; border:0; color:${p.liked ? '#DC2626' : 'var(--violet-main)'}; font-weight:800; cursor:pointer;">${p.liked ? '♥' : '♡'} ${p.likes}</button>
+              <span style="color:var(--muted);">💬 ${p.comments.length}</span>
+              <button onclick="comBm('${p.id}')" style="margin-left:auto; background:none; border:0; color:var(--violet-main); font-weight:800; cursor:pointer;">${p.bm ? '★ Saved' : '☆ Save'}</button>
+              <button onclick="showToast('Link copied for ${p.tag}')" style="background:none; border:0; color:var(--violet-main); font-weight:800; cursor:pointer;">↗ Share</button>
+            </div>
+            ${p.comments.map(c => `<div style="background:var(--lavender-soft); border-radius:10px; padding:6px 9px; font-size:11px; margin-bottom:4px;"><strong>${c.a}:</strong> ${c.t}</div>`).join('')}
+            ${state.comAllowComments ? `<div style="display:flex; gap:6px; margin-top:6px;"><input id="comC_${p.id}" type="text" placeholder="Add a comment…" style="flex:1; padding:6px 9px; border-radius:10px; border:1px solid var(--border); font-size:11.5px;" /><button onclick="comComment('${p.id}')" style="padding:6px 10px; border-radius:10px; border:0; background:#22083D; color:#fff; font-size:11px; font-weight:800; cursor:pointer;">Send</button></div>` : ''}
+          </article>
+        `).join('')}`;
     }
 
     function resetHomeFilters() {

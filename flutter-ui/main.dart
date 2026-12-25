@@ -14,6 +14,7 @@ import 'screens/quiz_screen.dart';
 import 'screens/assistant_screen.dart';
 import 'screens/progress_dashboard_screen.dart';
 import 'screens/notifications_screen.dart';
+import 'screens/community_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/saved_profile_screens.dart';
@@ -384,6 +385,18 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openCommunity() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraCommunityScreen(
+          userName: widget.authController.user.name,
+          isGuest: !widget.authController.isAuthenticated,
+          onRequestAuth: widget.onRequestAuth,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -402,6 +415,7 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenAssistant: _openAssistant,
         onOpenProgress: _openProgressDashboard,
         onOpenNotifications: _openNotifications,
+        onOpenCommunity: _openCommunity,
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,

@@ -26,6 +26,7 @@ class MoviraHomeScreen extends StatefulWidget {
     this.onOpenAssistant,
     this.onOpenProgress,
     this.onOpenNotifications,
+    this.onOpenCommunity,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -45,6 +46,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final VoidCallback? onOpenAssistant;
   final VoidCallback? onOpenProgress;
   final VoidCallback? onOpenNotifications;
+  final VoidCallback? onOpenCommunity;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -887,6 +889,85 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                           ),
                           Text(
                             'Daily practice, unfinished tutorials & quiz alerts',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+          ],
+
+          // Dedicated Community Banner
+          if (widget.onOpenCommunity != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenCommunity,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF4C1D95), Color(0xFF7C3AED)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.groups_rounded,
+                        color: Color(0xFFFDE68A),
+                        size: 28,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'CULTURAL COMMUNITY',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Share Discoveries & Posts',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Likes, comments, guidelines, moderation & privacy',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
