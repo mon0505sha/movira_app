@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4497e13] - 2026-12-25 12:48:30 IST
+
+### Progression Summary
+- Added a dedicated **Video Learning Studio** page across `flutter-ui/` (`MoviraVideoLearningScreen` in `video_learning_screen.dart`, Home banner & persistent bookmark/progress state in `home_screen.dart` and `main.dart`) and both interactive HTML prototypes (`ui-prototype/index.html` and `movira_app_ui_prototype.html`).
+- Organized legally curated cultural videos (UNESCO ICH, CCRT India, Official YouTube channels) into **All**, **Performances**, **Tutorials**, **Demonstrations**, and **Bookmarked** categories with search filtering.
+- Built an interactive player supporting **Play/Pause**, **Playback Speed (`0.5x`–`1.5x`)**, **Subtitles (`CC`)**, **Full-Screen Mode**, **Related Videos**, **Video Bookmarks**, and **Continue Watching** from the exact stopped timestamp (`2eb0265` -> `5be0eb1` -> `4497e13`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__12-07-03.log` (0 bytes), `2026-12-25__11-52-21.log` (1203 bytes), `2026-12-25__11-43-53.log` (118 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [2eb0265] - 2026-12-25 12:43:16 IST
 
 ### Progression Summary
