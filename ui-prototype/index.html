@@ -2128,12 +2128,23 @@
               </div>
 
               <!-- Dedicated Video Learning Studio Banner -->
-              <div onclick="goScreen('videos')" style="background:linear-gradient(135deg,#3B0764,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(59,7,100,0.45);">
+              <div onclick="goScreen('videos')" style="background:linear-gradient(135deg,#3B0764,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(59,7,100,0.45);">
                 <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">▶</div>
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">VIDEO LEARNING STUDIO</div>
                   <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Performances, Tutorials &amp; Demos</div>
                   <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Subtitles, speed control, bookmarks &amp; resume watching</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated Interactive Tutorials Banner -->
+              <div onclick="goScreen('tutorials')" style="background:linear-gradient(135deg,#22083D,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(34,8,61,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🎓</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">INTERACTIVE TUTORIALS</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Beginner, Intermediate &amp; Advanced</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Step images, videos, instructions &amp; progress tracker</div>
                 </div>
                 <span style="color:#fde68a; font-weight:800;">→</span>
               </div>
@@ -2246,6 +2257,27 @@
               </div>
               <div class="chip-strip" id="vlCatChips" style="margin-bottom:12px;"></div>
               <div id="vlListBody"></div>
+            </div>
+          </section>
+
+          <!-- 3E. INTERACTIVE DANCE TUTORIALS (BEGINNER / INTERMEDIATE / ADVANCED) -->
+          <section class="screen" id="screen-tutorials" aria-label="Interactive Dance Tutorials">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 18px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="tutOverallBadge" style="padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800;">Progress Tracker</span>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:23px;">Interactive Tutorials</h2>
+              <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">Beginner · Intermediate · Advanced with Step-by-Step Practice</p>
+            </div>
+            <div class="screen-pad">
+              <div id="tutProgressCard" style="margin-bottom:14px;"></div>
+              <div class="chip-strip" id="tutLevelChips" style="margin-bottom:10px;"></div>
+              <div class="chip-strip" id="tutDanceChips" style="margin-bottom:14px;"></div>
+              <div id="tutStepCard"></div>
+              <div id="tutChecklist" style="margin-top:14px;"></div>
             </div>
           </section>
 
@@ -3097,6 +3129,7 @@
       { id: 'india', label: '04b · Indian Dances' },
       { id: 'world', label: '04c · World Dances' },
       { id: 'videos', label: '04d · Video Studio' },
+      { id: 'tutorials', label: '04e · Tutorials' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -3129,6 +3162,11 @@
       vlSubtitles: true,
       vlFull: false,
       vlTimer: null,
+      tutLevel: 'Beginner',
+      tutDanceId: 'garba',
+      tutStep: 0,
+      tutRepeat: 0,
+      tutDone: JSON.parse(localStorage.getItem('movira_tut_done') || '{"garba":[0]}'),
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3372,7 +3410,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3386,6 +3424,7 @@
       if (id === 'india') renderIndia();
       if (id === 'world') renderWorld();
       if (id === 'videos') renderVideos();
+      if (id === 'tutorials') renderTutorials();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -3811,6 +3850,120 @@
           </article>
         `;
       }).join('');
+    }
+
+    function tutSave() { localStorage.setItem('movira_tut_done', JSON.stringify(state.tutDone)); }
+    function tutSetLevel(lvl) {
+      state.tutLevel = lvl;
+      const list = DANCES.filter(d => d.level === lvl);
+      if (list.length) { state.tutDanceId = list[0].id; state.tutStep = 0; state.tutRepeat = 0; }
+      renderTutorials();
+    }
+    function tutSelectDance(id) { state.tutDanceId = id; state.tutStep = 0; state.tutRepeat = 0; renderTutorials(); }
+    function tutPrev() {
+      const d = DANCES.find(x => x.id === state.tutDanceId) || DANCES[0];
+      state.tutStep = (state.tutStep - 1 + d.steps.length) % d.steps.length;
+      state.tutRepeat = 0;
+      renderTutorials();
+    }
+    function tutNext() {
+      const d = DANCES.find(x => x.id === state.tutDanceId) || DANCES[0];
+      state.tutStep = (state.tutStep + 1) % d.steps.length;
+      state.tutRepeat = 0;
+      renderTutorials();
+    }
+    function tutRepeatStep() {
+      state.tutRepeat += 1;
+      showToast(`Repeating Step ${state.tutStep + 1} (×${state.tutRepeat})`);
+      renderTutorials();
+    }
+    function tutToggleDone() {
+      const arr = state.tutDone[state.tutDanceId] || [];
+      const idx = arr.indexOf(state.tutStep);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(state.tutStep);
+      state.tutDone[state.tutDanceId] = arr;
+      tutSave();
+      renderTutorials();
+    }
+    function renderTutorials() {
+      const levels = ['Beginner', 'Intermediate', 'Advanced'];
+      const totalSteps = DANCES.reduce((s, d) => s + d.steps.length, 0);
+      const doneSteps = DANCES.reduce((s, d) => s + ((state.tutDone[d.id] || []).length), 0);
+      const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+      document.getElementById('tutOverallBadge').textContent = `${doneSteps}/${totalSteps} Steps (${pct}%)`;
+      document.getElementById('tutProgressCard').innerHTML = `
+        <div style="background:var(--grad-hero); border-radius:20px; padding:14px; color:#fff;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#fde68a;">
+            <span>LEARNING PROGRESS</span><span>${pct}% Mastered</span>
+          </div>
+          <div style="height:7px; border-radius:99px; background:rgba(255,255,255,0.18); overflow:hidden; margin:8px 0 10px;">
+            <div style="width:${pct}%; height:100%; background:#fde68a;"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+            ${levels.map(l => {
+              const ld = DANCES.filter(d => d.level === l);
+              const lt = ld.reduce((s, d) => s + d.steps.length, 0);
+              const ldn = ld.reduce((s, d) => s + ((state.tutDone[d.id] || []).length), 0);
+              return `<div style="background:rgba(255,255,255,0.12); border-radius:11px; padding:6px 8px;">
+                <div style="font-size:10px; font-weight:800; color:#fde68a;">${l}</div>
+                <div style="font-size:11px; font-weight:700;">${ldn}/${lt} steps</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      document.getElementById('tutLevelChips').innerHTML = levels.map(l =>
+        `<button class="chip ${state.tutLevel === l ? 'active' : ''}" onclick="tutSetLevel('${l}')">${l}</button>`
+      ).join('');
+
+      const lvlDances = DANCES.filter(d => d.level === state.tutLevel);
+      if (!lvlDances.some(d => d.id === state.tutDanceId) && lvlDances.length) state.tutDanceId = lvlDances[0].id;
+      document.getElementById('tutDanceChips').innerHTML = lvlDances.map(d => {
+        const dc = (state.tutDone[d.id] || []).length;
+        return `<button class="chip ${state.tutDanceId === d.id ? 'active' : ''}" onclick="tutSelectDance('${d.id}')">${getFlag(d.country)} ${d.name} (${dc}/${d.steps.length})</button>`;
+      }).join('');
+
+      const d = DANCES.find(x => x.id === state.tutDanceId) || DANCES[0];
+      if (state.tutStep >= d.steps.length) state.tutStep = 0;
+      const st = d.steps[state.tutStep];
+      const doneArr = state.tutDone[d.id] || [];
+      const isDone = doneArr.includes(state.tutStep);
+
+      document.getElementById('tutStepCard').innerHTML = `
+        <div style="border:1px solid var(--border); border-radius:22px; overflow:hidden; background:#fff; box-shadow:var(--shadow);">
+          <div style="height:175px; background:${d.grad}; position:relative; display:grid; place-items:center;">
+            ${ARTWORKS[d.art]('#FDE68A')}
+            <span style="position:absolute; top:10px; left:10px; padding:4px 9px; border-radius:99px; background:rgba(0,0,0,0.42); color:#fde68a; font-size:11px; font-weight:800;">Step ${state.tutStep + 1} of ${d.steps.length} · ${d.level}</span>
+            <button onclick="openVideoPlayer('${d.id}', 0)" style="position:absolute; top:10px; right:10px; border:0; border-radius:99px; padding:5px 10px; background:#fde68a; color:#22083D; font-size:11px; font-weight:800; cursor:pointer;">▶ Watch Video</button>
+          </div>
+          <div style="padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong class="display-font" style="font-size:17px; color:var(--purple-deep);">${st.title}</strong>
+              ${state.tutRepeat > 0 ? `<span style="padding:3px 8px; border-radius:99px; background:var(--lavender-soft); color:var(--violet-main); font-size:11px; font-weight:800;">Repeated ×${state.tutRepeat}</span>` : ''}
+            </div>
+            <p style="margin:6px 0 10px; font-size:12.5px; color:var(--muted); line-height:1.45;">${st.desc}</p>
+            <div style="background:var(--lavender-soft); border:1px solid var(--border); border-radius:13px; padding:10px; margin-bottom:12px;">
+              <div style="font-size:10px; font-weight:800; letter-spacing:0.08em; color:var(--violet-main);">PRACTICE INSTRUCTIONS</div>
+              <div style="font-size:11.5px; color:var(--purple-deep); font-weight:600; margin-top:3px; line-height:1.4;">Count 1–8 steadily at ${d.bpm} BPM with ${d.musicInstr}. Repeat "${st.title}" 4 times focusing on posture &amp; balance.</div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:8px;">
+              <button onclick="tutPrev()" style="padding:9px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--purple-deep); font-size:12px; font-weight:800; cursor:pointer;">‹ Previous</button>
+              <button onclick="tutRepeatStep()" style="padding:9px; border-radius:12px; border:1px solid var(--border); background:var(--lavender-soft); color:var(--violet-main); font-size:12px; font-weight:800; cursor:pointer;">↻ Repeat</button>
+              <button onclick="tutNext()" style="padding:9px; border-radius:12px; border:0; background:var(--violet-main); color:#fff; font-size:12px; font-weight:800; cursor:pointer;">Next ›</button>
+            </div>
+            <button onclick="tutToggleDone()" style="width:100%; padding:11px; border-radius:13px; border:0; background:${isDone ? '#059669' : '#22083D'}; color:#fff; font-size:12.5px; font-weight:800; cursor:pointer;">${isDone ? 'Completed ✓' : 'Mark Step Completed'}</button>
+          </div>
+        </div>`;
+
+      document.getElementById('tutChecklist').innerHTML = `
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin-bottom:8px;">${d.name} Steps</strong>
+        ${d.steps.map((s, i) => {
+          const ok = doneArr.includes(i);
+          return `<div onclick="state.tutStep=${i}; state.tutRepeat=0; renderTutorials()" style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:14px; border:1px solid ${i === state.tutStep ? 'var(--violet-main)' : 'var(--border)'}; background:${i === state.tutStep ? 'var(--lavender-soft)' : '#fff'}; margin-bottom:7px; cursor:pointer;">
+            <span style="width:26px; height:26px; border-radius:50%; background:${ok ? '#059669' : 'var(--lavender-soft)'}; color:${ok ? '#fff' : 'var(--purple-deep)'}; display:grid; place-items:center; font-size:11.5px; font-weight:800; flex-shrink:0;">${ok ? '✓' : i + 1}</span>
+            <div style="min-width:0;"><strong style="font-size:12.5px; color:var(--purple-deep); display:block;">${s.title}</strong><span style="font-size:11px; color:var(--muted);">${s.desc}</span></div>
+          </div>`;
+        }).join('')}`;
     }
 
     function resetHomeFilters() {

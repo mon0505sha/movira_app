@@ -21,6 +21,7 @@ class MoviraHomeScreen extends StatefulWidget {
     this.onOpenIndianDances,
     this.onOpenWorldDances,
     this.onOpenVideoLearning,
+    this.onOpenTutorials,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -35,6 +36,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final VoidCallback? onOpenIndianDances;
   final VoidCallback? onOpenWorldDances;
   final VoidCallback? onOpenVideoLearning;
+  final VoidCallback? onOpenTutorials;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -482,6 +484,85 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                           ),
                           Text(
                             'Subtitles, speed control, bookmarks & resume watching',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // Dedicated Interactive Dance Tutorials Banner
+          if (widget.onOpenTutorials != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenTutorials,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF22083D), Color(0xFF6D28D9)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.school_rounded,
+                        color: Color(0xFFFDE68A),
+                        size: 30,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'INTERACTIVE TUTORIALS',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Beginner, Intermediate & Advanced',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Step images, videos, instructions & progress tracker',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
