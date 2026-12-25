@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c13af47] - 2026-12-25 13:45:17 IST
+
+### Progression Summary
+- Added a dedicated **Interactive Dance Tutorials** section across `flutter-ui/` (`MoviraTutorialHubScreen` in `tutorial_hub_screen.dart`, Home banner & persistent step-completion state in `home_screen.dart` and `main.dart`) and both interactive HTML prototypes (`ui-prototype/index.html` and `movira_app_ui_prototype.html`).
+- Divided all folk dance tutorials into **Beginner**, **Intermediate**, and **Advanced** levels with per-level and overall **Learning Progress** bars and step checklists.
+- Displayed each step with dance artwork/images, step video preview, step description, actionable **Practice Instructions** (BPM & tempo cue), and **Previous Step**, **Repeat**, **Next Step**, and **Completed** buttons (`4497e13` -> `c2e04ed` -> `c13af47`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__13-34-44.log` (10 bytes), `2026-12-25__12-07-03.log` (2764 bytes), `2026-12-25__11-52-21.log` (1203 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [4497e13] - 2026-12-25 12:48:30 IST
 
 ### Progression Summary
