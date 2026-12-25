@@ -60,6 +60,7 @@ class FolkDance {
     required this.relatedDanceIds,
     this.isFeatured = false,
     this.artworkKey = 'lotus',
+    this.kathakComparison,
   });
 
   final String id;
@@ -92,6 +93,26 @@ class FolkDance {
   final List<String> relatedDanceIds;
   final bool isFeatured;
   final String artworkKey;
+  final String? kathakComparison;
+
+  static const Map<String, String> _countryFlags = {
+    'India': '🇮🇳',
+    'Spain': '🇪🇸',
+    'Ireland': '🇮🇪',
+    'USA (Hawaii)': '🇺🇸',
+    'Argentina': '🇦🇷',
+    'Brazil': '🇧🇷',
+    'China': '🇨🇳',
+    'Ukraine': '🇺🇦',
+    'New Zealand': '🇳🇿',
+    'Lebanon': '🇱🇧',
+    'Ghana': '🇬🇭',
+    'Japan': '🇯🇵',
+    'Mexico': '🇲🇽',
+    'Scotland': '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  };
+
+  String get countryFlag => _countryFlags[country] ?? '🌍';
 }
 
 const List<FolkDance> kMoviraDances = [
@@ -513,6 +534,8 @@ const List<FolkDance> kMoviraDances = [
     rating: '4.8',
     isFeatured: true,
     artworkKey: 'fan',
+    kathakComparison:
+        'Historians trace Flamenco’s Romani roots back to northern India: both Flamenco zapateado and Kathak tatkar turn the dancer’s feet into a percussive instrument, while spiraling giros echo Kathak chakkars and duende mirrors abhinaya.',
     story:
         'Born at Andalusian cultural crossroads, Flamenco fuses noble posture, expressive wrist spirals, and percussive footwork.',
     history:
@@ -879,6 +902,8 @@ const List<FolkDance> kMoviraDances = [
     rating: '4.9',
     isFeatured: true,
     artworkKey: 'fan',
+    kathakComparison:
+        'Historians trace Flamenco’s Romani roots back to northern India: both Flamenco zapateado and Kathak tatkar turn the dancer’s feet into a percussive instrument, while spiraling giros echo Kathak chakkars and duende mirrors abhinaya.',
     story:
         'Named from "Lavanya" (beauty), Lavani blends fierce rhythmic footwork, expressive eye glances, and witty Marathi folk poetry.',
     history:
@@ -1458,5 +1483,445 @@ const List<FolkDance> kMoviraDances = [
       ),
     ],
     relatedDanceIds: ['lavani', 'garba', 'kummi'],
+  ),
+  FolkDance(
+    id: 'irish_dance',
+    name: 'Irish Dance',
+    country: 'Ireland',
+    state: 'Dublin & Munster',
+    region: 'Europe',
+    category: 'Festival',
+    culture: 'Celtic & Gaelic Heritage',
+    costume: 'Embroidered Velvet Dress, Cape & Hard/Soft Ghillie Shoes',
+    costumeDetails:
+        'Solo stepdancers wear richly embroidered Celtic-knot dresses with pleated skirts and tiaras, paired with flexible leather ghillies (soft shoes) or fiberglass-tipped hard shoes for rhythmic trebles.',
+    music: 'Fiddle, Bodhrán Drum, Tin Whistle & Uilleann Pipes',
+    instruments: ['Fiddle', 'Bodhrán', 'Tin Whistle', 'Uilleann Pipes', 'Accordion'],
+    origin: 'Ireland',
+    geoLocation: 'Western Europe · Dublin, Cork & Galway (53.3498° N, 6.2603° W)',
+    shortDescription: 'Lightning-fast Celtic footwork with rigid upper posture and crisp hard-shoe rhythms.',
+    level: 'Intermediate',
+    duration: '22 min',
+    bpm: 132,
+    rating: '4.9',
+    isFeatured: true,
+    artworkKey: 'waves',
+    kathakComparison:
+        'Like North Indian Kathak tatkar with ghungroo bells, Irish hard-shoe stepdance treats the floor as a drum—layering crisp treble rhythms over steady 4/4 reels and 6/8 jigs.',
+    story:
+        'From 18th-century Hedge Schools and village crossroads to global Riverdance stages, Irish Dance channels Gaelic music into dazzling, razor-sharp footwork.',
+    history:
+        'Preserved by traveling Irish Dance Masters in the 1700s, stepdancing evolved alongside social Céilí group dances and gained worldwide fame through Riverdance in 1994.',
+    culturalSignificance:
+        'A proud emblem of Irish identity across the Emerald Isle and the global diaspora, celebrating community Céilí gatherings and competitive Feis artistry.',
+    performanceStyle:
+        'Arms stay poised at the sides while legs execute rapid hop-2-3s, high leaps, crossovers, and resonant heel-toe clicks.',
+    interestingFacts: [
+      'Traditional Irish dancers keep their upper body still so all visual focus lands on intricate footwork.',
+      'Riverdance debuted as a 7-minute interval act at Eurovision 1994 in Dublin.',
+      'Hard shoes use fiberglass tips and heels to project crisp rhythms over acoustic fiddles.',
+    ],
+    musicNote: 'Driven by brisk 4/4 Reels, 6/8 Jigs, and syncopated Hornpipes.',
+    gradientColors: [Color(0xFF1E1B4B), Color(0xFF4C1D95), Color(0xFF7C3AED)],
+    steps: [
+      DanceStep(title: 'Turned-Out Poise', description: 'Stand tall with shoulders relaxed and arms anchored cleanly.'),
+      DanceStep(title: 'Hop-2-3 Soft Shoe', description: 'Spring off the toes with crossed ankles in light rhythm.'),
+      DanceStep(title: 'Treble & Stamp', description: 'Brush ball of foot forward and back, then strike crisp heel.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Riverdance Original Eurovision Performance',
+        channel: 'YouTube · Riverdance Official',
+        duration: '07:05',
+        durationSeconds: 425,
+        type: 'Performance',
+        youtubeVideoId: 'wOMgNwvVXio',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=riverdance+eurovision+1994+official',
+      ),
+      DanceVideo(
+        title: 'Irish Stepdance Basics & Treble Tutorial',
+        channel: 'YouTube · Guided Practice',
+        duration: '06:20',
+        durationSeconds: 380,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=irish+step+dance+beginner+tutorial+treble',
+      ),
+    ],
+    relatedDanceIds: ['ceilidh', 'flamenco', 'hopak'],
+  ),
+  FolkDance(
+    id: 'hula',
+    name: 'Hula',
+    country: 'USA (Hawaii)',
+    state: 'Oʻahu & Hawaiʻi Island',
+    region: 'Oceania',
+    category: 'Devotional',
+    culture: 'Native Hawaiian Polynesian',
+    costume: 'Kapa Barkcloth, Paʻu Skirt & Fresh Maile/Plumeria Leis',
+    costumeDetails:
+        'Hula Kahiko dancers wear traditional kapa-inspired paʻu skirts, fresh fern and maile leis, and kupeʻe ankle/wrist adornments; Hula ʻAuana features flowing floral holokū gowns.',
+    music: 'Ipu Heke Gourd, Pahu Sharkskin Drum, ʻUkulele & Mele Chant',
+    instruments: ['Ipu Heke Gourd', 'Pahu Drum', 'ʻUlīʻulī Feathered Gourds', 'Pūʻili Bamboo', 'ʻUkulele'],
+    origin: 'Hawaiian Islands, Polynesia',
+    geoLocation: 'Central Pacific · Honolulu & Hilo, Hawaiʻi (19.8968° N, 155.5828° W)',
+    shortDescription: 'Sacred Hawaiian storytelling dance where graceful hands paint ocean waves, winds, and legends.',
+    level: 'Beginner',
+    duration: '18 min',
+    bpm: 96,
+    rating: '4.9',
+    isFeatured: true,
+    artworkKey: 'waves',
+    kathakComparison:
+        'Much like Kathak’s hastas and abhinaya storytelling, Hula uses codified hand gestures (lima) to embody rain, blossoms, volcanoes, and ancestral poetry.',
+    story:
+        'In Hawaiian culture, Hula is living history—an oral archive passed down through Kumu Hula masters before written language existed.',
+    history:
+        'Rooted in ancient Polynesian temple chants (Hula Kahiko), Hula survived 19th-century bans under King Kalākaua’s cultural renaissance and thrives today at the Merrie Monarch Festival.',
+    culturalSignificance:
+        'Embodies Aloha, genealogy, and deep reverence for land (ʻāina), ocean, and goddesses Laka and Pele.',
+    performanceStyle:
+        'Soft bent knees keep hips swaying smoothly in kāholo and hela steps while wrists and eyes narrate every poetic verse.',
+    interestingFacts: [
+      'Hula Kahiko uses only chant and gourd/drum percussion; Hula ʻAuana adds melodic ʻukulele and slack-key guitar.',
+      'The annual Merrie Monarch Festival in Hilo is the Olympics of traditional Hula.',
+      'Every fresh lei is gathered with gratitude and never discarded casually after a dance.',
+    ],
+    musicNote: 'Anchored by steady Ipu Heke gourd pulses and harmonic mele vocal chants.',
+    gradientColors: [Color(0xFF4C1D95), Color(0xFF6D28D9), Color(0xFFA78BFA)],
+    steps: [
+      DanceStep(title: 'Kāholo Side Glide', description: 'Keep knees softly bent and glide four counts left, then right.'),
+      DanceStep(title: 'Hela Toe Touch', description: 'Extend one foot diagonally forward while hips sway smoothly.'),
+      DanceStep(title: 'Lima Ocean Story', description: 'Sweep palms in gentle waves mirroring the chant’s imagery.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Merrie Monarch Hula Kahiko Traditional Showcase',
+        channel: 'YouTube · Cultural Archive',
+        duration: '05:40',
+        durationSeconds: 340,
+        type: 'Performance',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=merrie+monarch+hula+kahiko+traditional+performance',
+      ),
+      DanceVideo(
+        title: 'Hula Basic Steps: Kāholo, Hela & Hand Motions',
+        channel: 'YouTube · Guided Practice',
+        duration: '06:15',
+        durationSeconds: 375,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=hula+basic+steps+kaholo+hela+tutorial',
+      ),
+    ],
+    relatedDanceIds: ['haka', 'bonodori', 'kummi'],
+  ),
+  FolkDance(
+    id: 'tango',
+    name: 'Argentine Tango',
+    country: 'Argentina',
+    state: 'Buenos Aires',
+    region: 'South America',
+    category: 'Social',
+    culture: 'Río de la Plata Urban Heritage',
+    costume: 'Tailored Pinstripe Suit, Fedora & Slit Silk Cocktail Dress',
+    costumeDetails:
+        'Leaders wear sharp dark suits or vests with polished leather tango shoes; followers wear fluid slit dresses that showcase crisp leg sweeps (boleos) and high-heeled ankle-strap shoes.',
+    music: 'Bandoneón Accordion, Violin, Piano & Double Bass',
+    instruments: ['Bandoneón', 'Violin', 'Grand Piano', 'Double Bass', 'Acoustic Guitar'],
+    origin: 'Buenos Aires & Montevideo (Río de la Plata)',
+    geoLocation: 'South America · La Boca & San Telmo, Buenos Aires (34.6037° S, 58.3816° W)',
+    shortDescription: 'Intimate, improvisational partner embrace driven by melancholic bandoneón melodies.',
+    level: 'Intermediate',
+    duration: '24 min',
+    bpm: 116,
+    rating: '4.9',
+    isFeatured: true,
+    artworkKey: 'duo',
+    kathakComparison:
+        'Both Tango’s improvised dialogue and Kathak’s live jugalbandi rely on split-second rhythmic listening—punctuating flowing phrases with sudden dramatic pauses (cortes vs tihais).',
+    story:
+        'Born in late-19th-century working-class port neighborhoods of Buenos Aires, Tango blended African candombe rhythms, Argentine milonga, and European immigrant melodies.',
+    history:
+        'Evolving from dockside dance halls to Paris salons and Buenos Aires Golden Age milongas, Tango was inscribed by UNESCO as Intangible Cultural Heritage in 2009.',
+    culturalSignificance:
+        'More than choreography, Tango is a silent conversation of breath, weight transfer, and trust shared in social milonga halls worldwide.',
+    performanceStyle:
+        'Built on a grounded walking stride, close chest-to-chest embrace (abrazo), pivoting figure-eight ochos, and crisp leg hooks (ganchos).',
+    interestingFacts: [
+      'UNESCO inscribed Argentine and Uruguayan Tango as Intangible Cultural Heritage in 2009.',
+      'Social dancers invite partners with a subtle nod and eye contact called the "cabeceo".',
+      'The signature bandoneón accordion was originally invented in Germany for church music.',
+    ],
+    musicNote: 'Syncopated 2/4 and 4/4 milonga and tango phrasing led by the weeping bandoneón.',
+    gradientColors: [Color(0xFF2E1065), Color(0xFF5B21B6), Color(0xFF8B5CF6)],
+    steps: [
+      DanceStep(title: 'El Abrazo Embrace', description: 'Connect chest-to-chest with relaxed shoulders and shared axis.'),
+      DanceStep(title: 'Tango Walk (Caminata)', description: 'Project each step cleanly from the core with smooth heel-to-toe roll.'),
+      DanceStep(title: 'Ocho Pivot', description: 'Dissociate ribcage from hips to trace figure-eight arcs on the floor.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Argentine Tango UNESCO Cultural Heritage',
+        channel: 'YouTube · UNESCO Archive',
+        duration: '04:45',
+        durationSeconds: 285,
+        type: 'Performance',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=argentine+tango+unesco+intangible+cultural+heritage',
+      ),
+      DanceVideo(
+        title: 'Argentine Tango Basic Walk & Ochos Practice',
+        channel: 'YouTube · Guided Practice',
+        duration: '07:10',
+        durationSeconds: 430,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=argentine+tango+basic+walk+ochos+tutorial',
+      ),
+    ],
+    relatedDanceIds: ['flamenco', 'samba', 'folklorico'],
+  ),
+  FolkDance(
+    id: 'dragon_dance',
+    name: 'Dragon Dance (Wu Long)',
+    country: 'China',
+    state: 'Zhejiang & Nationwide',
+    region: 'East Asia',
+    category: 'Festival',
+    culture: 'Han Dynasty Lunar Heritage',
+    costume: 'Silk & Bamboo Serpentine Dragon with Gold Scales & Silk Tunics',
+    costumeDetails:
+        'A 9-to-15-section articulated dragon crafted from silk, bamboo, and glowing scales is carried on poles by performers in matching embroidered martial tunics and sashes.',
+    music: 'Tanggu War Drums, Brass Gongs & Clash Cymbals',
+    instruments: ['Tanggu Big Drum', 'Brass Gong (Luo)', 'Cymbals (Bo)', 'Suona Horn'],
+    origin: 'Han Dynasty China (206 BCE–220 CE)',
+    geoLocation: 'East Asia · Hangzhou, Beijing & Global Chinatowns (30.2741° N, 120.1551° E)',
+    shortDescription: 'Synchronized multi-dancer serpent undulating after the Pearl of Wisdom to drum thunder.',
+    level: 'Intermediate',
+    duration: '20 min',
+    bpm: 136,
+    rating: '4.8',
+    artworkKey: 'fan',
+    story:
+        'Chasing a glowing Pearl of Wisdom held high by a lead dancer, the Chinese Dragon soars, coils, and plunges in seamless waves of team coordination.',
+    history:
+        'First documented in Han Dynasty rain-prayer rituals, Wu Long became the crowning spectacle of Lunar New Year and Lantern Festival processions across China and the diaspora.',
+    culturalSignificance:
+        'In Chinese tradition, dragons symbolize wisdom, auspicious rain, imperial dignity, and community prosperity.',
+    performanceStyle:
+        'Requires split-second pole-lifting teamwork to create figure-eight weaves, spiral coils, and leaping "dragon over gate" formations.',
+    interestingFacts: [
+      'A traditional Dragon Dance team ranges from 9 to over 50 coordinated pole bearers.',
+      'The glowing orb led ahead of the dragon represents the Pearl of Wisdom and good fortune.',
+      'Night performances illuminate translucent dragons with internal LEDs or traditional lanterns.',
+    ],
+    musicNote: 'Propulsive tanggu drums and crashing bronze gongs cue every coil and leap.',
+    gradientColors: [Color(0xFF4C1D95), Color(0xFF7C3AED), Color(0xFFF59E0B)],
+    steps: [
+      DanceStep(title: 'Pearl Pursuit Wave', description: 'Sweep pole in continuous figure-eight arcs following the head.'),
+      DanceStep(title: 'Spiral Coil Formation', description: 'Tighten circle inward while keeping the dragon spine undulating.'),
+      DanceStep(title: 'Dragon Gate Leap', description: 'Lift head section high as body sections weave cleanly beneath.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Traditional Chinese Dragon Dance Wu Long',
+        channel: 'YouTube · Cultural Showcase',
+        duration: '04:30',
+        durationSeconds: 270,
+        type: 'Performance',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=traditional+chinese+dragon+dance+wu+long+performance',
+      ),
+      DanceVideo(
+        title: 'Dragon Dance Technique & Wave Patterns',
+        channel: 'YouTube · Guided Practice',
+        duration: '05:45',
+        durationSeconds: 345,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=chinese+dragon+dance+basics+tutorial+figure+8',
+      ),
+    ],
+    relatedDanceIds: ['bonodori', 'chhau', 'dollu_kunitha'],
+  ),
+  FolkDance(
+    id: 'hopak',
+    name: 'Ukrainian Hopak',
+    country: 'Ukraine',
+    state: 'Poltava & Kyiv',
+    region: 'Europe',
+    category: 'Festival',
+    culture: 'Zaporozhian Cossack Heritage',
+    costume: 'Vyshyvanka Embroidered Shirt, Sharovary Trousers & Floral Vinok',
+    costumeDetails:
+        'Men wear billowing crimson or cobalt sharovary trousers, embroidered vyshyvanka shirts, and red leather boots; women wear floral-embroidered blouses, woven plakhta skirts, and ribboned vinok flower crowns.',
+    music: 'Bandura, Sopilka Flute, Violin & Bubon Tambourine',
+    instruments: ['Bandura', 'Violin', 'Sopilka Flute', 'Cymbaly', 'Bubon Drum'],
+    origin: 'Zaporozhian Sich, Ukraine',
+    geoLocation: 'Eastern Europe · Poltava, Kyiv & Dnipro River Basin (50.4501° N, 30.5234° E)',
+    shortDescription: 'Explosive Ukrainian Cossack dance famous for soaring split leaps and rapid squat kicks.',
+    level: 'Advanced',
+    duration: '20 min',
+    bpm: 148,
+    rating: '4.9',
+    isFeatured: true,
+    artworkKey: 'shield',
+    kathakComparison:
+        'While Hopak leaps skyward with Cossack acrobatics, its dizzying rapid women’s spins (obertas) share the crisp head-spotting discipline of Kathak chakkars.',
+    story:
+        'Born as a victory celebration among 16th-century Zaporozhian Cossacks, Hopak bursts with athletic daring, humor, and triumphant Ukrainian spirit.',
+    history:
+        'Named from the exclamation "Hop!" ("Jump!"), Hopak evolved from improvised Cossack camp dances into symphonic stage spectacles led by Pavlo Virsky’s National Ensemble.',
+    culturalSignificance:
+        'Celebrated as Ukraine’s national dance, embodying resilience, freedom, and joyous community pride.',
+    performanceStyle:
+        'Alternates lyrical women’s ribboned circles and rapid obertas spins with men’s gravity-defying prysyadka squats and mid-air roznozhka split leaps.',
+    interestingFacts: [
+      'The word "Hopak" comes from the Ukrainian verb "hopaty" (to jump or stomp).',
+      'Pavlo Virsky’s Ukrainian National Folk Dance Ensemble popularized Hopak on world stages.',
+      'Traditional dancers wear vibrant red-ribboned floral vinok crowns symbolizing youth and spring.',
+    ],
+    musicNote: 'Accelerating 2/4 folk melodies propelled by bandura strings and lively fiddles.',
+    gradientColors: [Color(0xFF3B0764), Color(0xFF6D28D9), Color(0xFFC084FC)],
+    steps: [
+      DanceStep(title: 'Bihunets Running Step', description: 'Spring lightly forward with alternating heel-toe rebounds.'),
+      DanceStep(title: 'Prysyadka Squat Kick', description: 'Drop into a balanced deep squat and alternate crisp leg extensions.'),
+      DanceStep(title: 'Obertas Ribbon Spin', description: 'Spot a fixed point cleanly while turning in flowing circle formations.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Virsky Ukrainian National Ensemble Hopak',
+        channel: 'YouTube · Cultural Showcase',
+        duration: '05:15',
+        durationSeconds: 315,
+        type: 'Performance',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ukrainian+hopak+virsky+traditional+folk+dance',
+      ),
+      DanceVideo(
+        title: 'Ukrainian Hopak Prysyadka & Footwork Practice',
+        channel: 'YouTube · Guided Practice',
+        duration: '06:00',
+        durationSeconds: 360,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ukrainian+hopak+prysyadka+tutorial',
+      ),
+    ],
+    relatedDanceIds: ['bhangra', 'irish_dance', 'chhau'],
+  ),
+  FolkDance(
+    id: 'haka',
+    name: 'Māori Haka',
+    country: 'New Zealand',
+    state: 'North Island (Aotearoa)',
+    region: 'Oceania',
+    category: 'Festival',
+    culture: 'Māori Polynesian Heritage',
+    costume: 'Woven Piupiu Flax Skirt, Korowai Cloak & Pounamu Jade',
+    costumeDetails:
+        'Performers wear traditional woven piupiu flax skirts that rattle with movement, geometric tāniko headbands, and carved pounamu greenstone pendants.',
+    music: 'Choral Waiata Chants, Stomping Feet & Body Percussion',
+    instruments: ['Vocal Chant', 'Foot Stomps (Takahi)', 'Chest & Thigh Slaps', 'Kōauau Flute'],
+    origin: 'Aotearoa (New Zealand)',
+    geoLocation: 'South Pacific · Rotorua & North Island (38.1368° S, 176.2497° E)',
+    shortDescription: 'Fierce yet deeply unifying Māori posture dance of ancestral pride, chant, and rhythm.',
+    level: 'Beginner',
+    duration: '15 min',
+    bpm: 112,
+    rating: '4.9',
+    artworkKey: 'shield',
+    story:
+        'Rooted in Māori oral history, Haka summons ancestral strength to welcome honored guests, celebrate milestones, or unite warriors.',
+    history:
+        'Performed for centuries across marae meeting grounds, the famous "Ka Mate" haka was composed around 1820 by Ngāti Toa chief Te Rauparaha.',
+    culturalSignificance:
+        'A sacred expression of mana (spiritual power), unity, and respect—performed at weddings, graduations, memorials, and Te Matatini national festivals.',
+    performanceStyle:
+        'Combines grounded wide stances, synchronized chest and thigh slaps, shimmering wiri hand trembles, and expressive pūkana facial focus.',
+    interestingFacts: [
+      'The shimmering hand motion called "wiri" represents heat waves rising from the summer earth.',
+      'Te Matatini is the premier biennial national Kapa Haka festival in Aotearoa.',
+      'Haka is performed both for ceremonial welcome (pōwhiri) and joyful celebration.',
+    ],
+    musicNote: 'Driven entirely by thunderous unison chants, crisp hand slaps, and rhythmic foot stomps.',
+    gradientColors: [Color(0xFF1E1B4B), Color(0xFF4C1D95), Color(0xFF6D28D9)],
+    steps: [
+      DanceStep(title: 'Grounded Stance', description: 'Plant feet wider than shoulders with knees bent and spine strong.'),
+      DanceStep(title: 'Takahi Foot Stomp', description: 'Drive heel and flat foot firmly into the ground on the chant pulse.'),
+      DanceStep(title: 'Wiri Hand Shimmer', description: 'Rotate wrists rapidly with outstretched fingers in unison.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Te Matatini Traditional Kapa Haka Showcase',
+        channel: 'YouTube · Cultural Showcase',
+        duration: '04:20',
+        durationSeconds: 260,
+        type: 'Performance',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=te+matatini+kapa+haka+traditional+maori+haka',
+      ),
+      DanceVideo(
+        title: 'Haka Posture, Takahi & Wiri Basics',
+        channel: 'YouTube · Guided Practice',
+        duration: '05:10',
+        durationSeconds: 310,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=maori+haka+wiri+basics+cultural+tutorial',
+      ),
+    ],
+    relatedDanceIds: ['hula', 'kpanlogo', 'dollu_kunitha'],
+  ),
+  FolkDance(
+    id: 'dabke',
+    name: 'Dabke',
+    country: 'Lebanon',
+    state: 'Mount Lebanon & Levant',
+    region: 'Middle East',
+    category: 'Social',
+    culture: 'Levantine Mountain Heritage',
+    costume: 'Embroidered Thobe, Vest, Shirwal Trousers & Keffiyeh Scarf',
+    costumeDetails:
+        'Dancers wear richly embroidered Levantine thobes or crisp vests over pleated shirwal trousers, accented by fringed sashes and the leader’s twirling handkerchief (mahrama).',
+    music: 'Mijwiz Double Reed, Tablah Drum & Oud',
+    instruments: ['Mijwiz Reed Pipe', 'Tablah Goblet Drum', 'Oud', 'Arghul'],
+    origin: 'Lebanon & the Levant',
+    geoLocation: 'Eastern Mediterranean · Mount Lebanon, Baalbek & Beirut (33.8938° N, 35.5018° E)',
+    shortDescription: 'Joyous Levantine shoulder-linked line dance powered by synchronized earth-shaking stomps.',
+    level: 'Beginner',
+    duration: '17 min',
+    bpm: 126,
+    rating: '4.8',
+    artworkKey: 'duo',
+    story:
+        'Born when mountain villagers linked arms to stomp mud roofs compact before winter rains, Dabke turns collective labor into wedding celebration.',
+    history:
+        'Practiced across Lebanon, Palestine, Jordan, and Syria for generations, Dabke was inscribed on UNESCO’s Intangible Cultural Heritage list in 2023.',
+    culturalSignificance:
+        'Symbolizes solidarity, hospitality, and unbroken community joy—no Levantine wedding or harvest festival is complete without a Dabke line.',
+    performanceStyle:
+        'Dancers link hands or shoulders in a curving crescent led by the agile lawweeh, alternating crisp 6-count cross-steps with unified earth-shaking stomps.',
+    interestingFacts: [
+      'The Arabic word "dabke" literally means "stomping of the feet".',
+      'Tradition holds that Dabke began on flat village rooftops to pack down mud and straw.',
+      'The line leader (lawweeh) improvises high leaps while twirling a white handkerchief.',
+    ],
+    musicNote: 'Propulsive mijwiz double-reed melodies locked to crisp tablah drum grooves.',
+    gradientColors: [Color(0xFF4C1D95), Color(0xFF7C3AED), Color(0xFFA78BFA)],
+    steps: [
+      DanceStep(title: 'Shoulder Link', description: 'Join hands or shoulders in a cohesive curving line.'),
+      DanceStep(title: 'Six-Count Side Travel', description: 'Step left, cross right behind, step left, and hop lightly.'),
+      DanceStep(title: 'Unified Stomp Accent', description: 'Drive the heel down together on beat six to shake the floor.'),
+    ],
+    videos: [
+      DanceVideo(
+        title: 'Baalbek Traditional Lebanese Dabke Ensemble',
+        channel: 'YouTube · Cultural Showcase',
+        duration: '04:05',
+        durationSeconds: 245,
+        type: 'Performance',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=lebanese+dabke+baalbek+traditional+folk+dance',
+      ),
+      DanceVideo(
+        title: 'Dabke 6-Count Basic Steps & Stomp Tutorial',
+        channel: 'YouTube · Guided Practice',
+        duration: '05:30',
+        durationSeconds: 330,
+        type: 'Practice',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=dabke+dance+basic+steps+tutorial',
+      ),
+    ],
+    relatedDanceIds: ['ceilidh', 'bhangra', 'garba'],
   ),
 ];

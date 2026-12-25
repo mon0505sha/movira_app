@@ -19,6 +19,7 @@ class MoviraHomeScreen extends StatefulWidget {
     required this.onOpenPractice,
     this.onOpenGlobalSearch,
     this.onOpenIndianDances,
+    this.onOpenWorldDances,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -31,6 +32,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final ValueChanged<FolkDance> onOpenPractice;
   final VoidCallback? onOpenGlobalSearch;
   final VoidCallback? onOpenIndianDances;
+  final VoidCallback? onOpenWorldDances;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -322,6 +324,83 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                           ),
                           Text(
                             'Bhangra, Garba, Lavani, Kalbelia, Theyyam, Kummi & more',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // Dedicated World Folk Heritage Banner
+          if (widget.onOpenWorldDances != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenWorldDances,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF1E1B4B), Color(0xFF5B21B6)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Center(
+                        child: Text('🌍', style: TextStyle(fontSize: 28)),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'WORLD FOLK HERITAGE',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Explore Global Traditions',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 16.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Flamenco, Irish, Hula, Tango, Samba, Hopak, Dragon Dance',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

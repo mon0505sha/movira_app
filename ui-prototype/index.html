@@ -2106,12 +2106,23 @@
               </div>
 
               <!-- Dedicated Indian Folk Heritage Banner -->
-              <div onclick="goScreen('india')" style="background:linear-gradient(135deg,#2E1065,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(46,16,101,0.45);">
+              <div onclick="goScreen('india')" style="background:linear-gradient(135deg,#2E1065,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(46,16,101,0.45);">
                 <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🪷</div>
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">INDIAN FOLK HERITAGE</div>
                   <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Explore State-Wise Dances</div>
                   <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bhangra, Garba, Lavani, Kalbelia, Theyyam, Kummi &amp; more</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated World Folk Heritage Banner -->
+              <div onclick="goScreen('world')" style="background:linear-gradient(135deg,#1E1B4B,#5B21B6); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(30,27,75,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🌍</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">WORLD FOLK HERITAGE</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Explore Global Traditions</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Flamenco, Irish, Hula, Tango, Samba, Hopak, Dragon Dance</div>
                 </div>
                 <span style="color:#fde68a; font-weight:800;">→</span>
               </div>
@@ -2176,6 +2187,29 @@
               </div>
               <div class="chip-strip" id="indiaStateChips" style="margin-bottom:16px;"></div>
               <div id="indiaGroupedBody"></div>
+            </div>
+          </section>
+
+          <!-- 3C. WORLD FOLK DANCES (COUNTRY FLAGS, ORIGINS & KATHAK BRIDGES) -->
+          <section class="screen" id="screen-world" aria-label="World Folk Dances">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 22px; border-radius:0 0 30px 30px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="worldBadge" style="padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11.5px; font-weight:800;">13 Traditions · 13 Countries</span>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:24px;">World Folk Dances</h2>
+              <p style="margin:4px 0 0; font-size:12.5px; color:rgba(245,242,255,0.86);">Country flags, origins, cultural heritage &amp; Kathak bridges</p>
+            </div>
+            <div class="screen-pad">
+              <div class="search-box" style="margin-bottom:12px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="worldSearch" type="search" placeholder="Search Flamenco, Irish, Hula, Tango, Hopak, Dragon…" oninput="state.worldQuery=this.value; renderWorld();" />
+              </div>
+              <div class="chip-strip" id="worldRegionChips" style="margin-bottom:14px;"></div>
+              <div id="kathakBridgeBox" style="margin-bottom:16px;"></div>
+              <div id="worldBody"></div>
             </div>
           </section>
 
@@ -2850,6 +2884,101 @@
           { title: 'Konkan Circle Sway', desc: 'Step lightly side-to-side chanting the opening verse.' },
           { title: 'Crossed-Arm Spin', desc: 'Clasp partner’s wrists and lean slightly back to spin smoothly.' }
         ]
+      },
+      {
+        id: 'irish_dance', name: 'Irish Dance', country: 'Ireland', state: 'Dublin & Munster', region: 'Europe', category: 'Festival',
+        culture: 'Celtic & Gaelic Heritage', costume: 'Embroidered Velvet Dress & Hard/Soft Ghillie Shoes', musicInstr: 'Fiddle, Bodhrán Drum & Tin Whistle',
+        origin: 'Ireland', featured: true, level: 'Intermediate', duration: '22 min', bpm: 132, rating: '4.9', art: 'waves',
+        shortDesc: 'Lightning-fast Celtic footwork with rigid upper posture and crisp hard-shoe rhythms.',
+        grad: 'linear-gradient(135deg, #1E1B4B 0%, #4C1D95 55%, #7C3AED 100%)',
+        kathakBridge: 'Like Kathak tatkar with ghungroo bells, Irish hard-shoe stepdance turns the floor into a drum over 4/4 reels.',
+        story: 'From 18th-century Hedge Schools to global Riverdance stages, Irish Dance channels Gaelic music into dazzling footwork.',
+        music: 'Driven by brisk 4/4 Reels, 6/8 Jigs, and syncopated Hornpipes.',
+        steps: [
+          { title: 'Turned-Out Poise', desc: 'Stand tall with shoulders relaxed and arms anchored cleanly.' },
+          { title: 'Treble & Stamp', desc: 'Brush ball of foot forward and back, then strike crisp heel.' }
+        ]
+      },
+      {
+        id: 'hula', name: 'Hula', country: 'USA (Hawaii)', state: 'Oʻahu & Hawaiʻi Island', region: 'Oceania', category: 'Devotional',
+        culture: 'Native Hawaiian Polynesian', costume: 'Kapa Barkcloth, Paʻu Skirt & Fresh Maile Leis', musicInstr: 'Ipu Heke Gourd, Pahu Drum & ʻUkulele',
+        origin: 'Hawaiian Islands, Polynesia', featured: true, level: 'Beginner', duration: '18 min', bpm: 96, rating: '4.9', art: 'waves',
+        shortDesc: 'Sacred Hawaiian storytelling dance where graceful hands paint ocean waves and legends.',
+        grad: 'linear-gradient(135deg, #4C1D95 0%, #6D28D9 56%, #A78BFA 100%)',
+        kathakBridge: 'Like Kathak hastas and abhinaya storytelling, Hula uses codified hand gestures (lima) to embody rain, blossoms, and poetry.',
+        story: 'In Hawaiian culture, Hula is living oral history—passed down through Kumu Hula masters before written language.',
+        music: 'Anchored by steady Ipu Heke gourd pulses and harmonic mele vocal chants.',
+        steps: [
+          { title: 'Kāholo Side Glide', desc: 'Keep knees softly bent and glide four counts left, then right.' },
+          { title: 'Lima Ocean Story', desc: 'Sweep palms in gentle waves mirroring the chant’s imagery.' }
+        ]
+      },
+      {
+        id: 'tango', name: 'Argentine Tango', country: 'Argentina', state: 'Buenos Aires', region: 'South America', category: 'Social',
+        culture: 'Río de la Plata Urban Heritage', costume: 'Tailored Pinstripe Suit & Slit Silk Cocktail Dress', musicInstr: 'Bandoneón Accordion, Violin & Double Bass',
+        origin: 'Buenos Aires & Montevideo', featured: true, level: 'Intermediate', duration: '24 min', bpm: 116, rating: '4.9', art: 'duo',
+        shortDesc: 'Intimate, improvisational partner embrace driven by melancholic bandoneón melodies.',
+        grad: 'linear-gradient(135deg, #2E1065 0%, #5B21B6 55%, #8B5CF6 100%)',
+        kathakBridge: 'Both Tango’s improvised dialogue and Kathak’s live jugalbandi punctuate flowing phrases with dramatic pauses (cortes vs tihais).',
+        story: 'Born in Buenos Aires port neighborhoods, Tango blended African candombe, milonga, and European melodies.',
+        music: 'Syncopated 2/4 and 4/4 phrasing led by the weeping bandoneón.',
+        steps: [
+          { title: 'El Abrazo Embrace', desc: 'Connect chest-to-chest with relaxed shoulders and shared axis.' },
+          { title: 'Ocho Pivot', desc: 'Dissociate ribcage from hips to trace figure-eight arcs on the floor.' }
+        ]
+      },
+      {
+        id: 'dragon_dance', name: 'Dragon Dance (Wu Long)', country: 'China', state: 'Zhejiang & Nationwide', region: 'East Asia', category: 'Festival',
+        culture: 'Han Dynasty Lunar Heritage', costume: 'Silk & Bamboo Serpentine Dragon & Martial Tunics', musicInstr: 'Tanggu War Drums, Brass Gongs & Cymbals',
+        origin: 'Han Dynasty China', featured: false, level: 'Intermediate', duration: '20 min', bpm: 136, rating: '4.8', art: 'fan',
+        shortDesc: 'Synchronized multi-dancer serpent undulating after the Pearl of Wisdom to drum thunder.',
+        grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #F59E0B 100%)',
+        story: 'Chasing the Pearl of Wisdom, the Chinese Dragon soars, coils, and plunges in seamless waves of team coordination.',
+        music: 'Propulsive tanggu drums and crashing bronze gongs cue every coil and leap.',
+        steps: [
+          { title: 'Pearl Pursuit Wave', desc: 'Sweep pole in continuous figure-eight arcs following the head.' },
+          { title: 'Dragon Gate Leap', desc: 'Lift head section high as body sections weave cleanly beneath.' }
+        ]
+      },
+      {
+        id: 'hopak', name: 'Ukrainian Hopak', country: 'Ukraine', state: 'Poltava & Kyiv', region: 'Europe', category: 'Festival',
+        culture: 'Zaporozhian Cossack Heritage', costume: 'Vyshyvanka Shirt, Sharovary Trousers & Vinok Crown', musicInstr: 'Bandura, Sopilka Flute & Violin',
+        origin: 'Zaporozhian Sich, Ukraine', featured: true, level: 'Advanced', duration: '20 min', bpm: 148, rating: '4.9', art: 'shield',
+        shortDesc: 'Explosive Ukrainian Cossack dance famous for soaring split leaps and rapid squat kicks.',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #6D28D9 56%, #C084FC 100%)',
+        kathakBridge: 'Rapid women’s ribbon spins (obertas) in Hopak share the crisp head-spotting discipline of Kathak chakkars.',
+        story: 'Born as a victory celebration among 16th-century Zaporozhian Cossacks, Hopak bursts with athletic daring and joyous spirit.',
+        music: 'Accelerating 2/4 folk melodies propelled by bandura strings and lively fiddles.',
+        steps: [
+          { title: 'Prysyadka Squat Kick', desc: 'Drop into a balanced deep squat and alternate crisp leg extensions.' },
+          { title: 'Obertas Ribbon Spin', desc: 'Spot a fixed point cleanly while turning in flowing circle formations.' }
+        ]
+      },
+      {
+        id: 'haka', name: 'Māori Haka', country: 'New Zealand', state: 'North Island (Aotearoa)', region: 'Oceania', category: 'Festival',
+        culture: 'Māori Polynesian Heritage', costume: 'Woven Piupiu Flax Skirt & Pounamu Jade', musicInstr: 'Choral Waiata Chants & Takahi Foot Stomps',
+        origin: 'Aotearoa (New Zealand)', featured: false, level: 'Beginner', duration: '15 min', bpm: 112, rating: '4.9', art: 'shield',
+        shortDesc: 'Fierce yet deeply unifying Māori posture dance of ancestral pride, chant, and rhythm.',
+        grad: 'linear-gradient(135deg, #1E1B4B 0%, #4C1D95 55%, #6D28D9 100%)',
+        story: 'Rooted in Māori oral history, Haka summons ancestral strength to welcome honored guests and unite communities.',
+        music: 'Driven by thunderous unison chants, crisp hand slaps, and rhythmic foot stomps.',
+        steps: [
+          { title: 'Takahi Foot Stomp', desc: 'Drive heel and flat foot firmly into the ground on the chant pulse.' },
+          { title: 'Wiri Hand Shimmer', desc: 'Rotate wrists rapidly with outstretched fingers in unison.' }
+        ]
+      },
+      {
+        id: 'dabke', name: 'Dabke', country: 'Lebanon', state: 'Mount Lebanon & Levant', region: 'Middle East', category: 'Social',
+        culture: 'Levantine Mountain Heritage', costume: 'Embroidered Thobe, Shirwal Trousers & Keffiyeh', musicInstr: 'Mijwiz Reed Pipe, Tablah Drum & Oud',
+        origin: 'Lebanon & the Levant', featured: false, level: 'Beginner', duration: '17 min', bpm: 126, rating: '4.8', art: 'duo',
+        shortDesc: 'Joyous Levantine shoulder-linked line dance powered by synchronized earth-shaking stomps.',
+        grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #A78BFA 100%)',
+        story: 'Born when villagers linked arms to stomp mud roofs compact before winter rains, Dabke turns collective labor into celebration.',
+        music: 'Propulsive mijwiz double-reed melodies locked to crisp tablah drum grooves.',
+        steps: [
+          { title: 'Six-Count Side Travel', desc: 'Step left, cross right behind, step left, and hop lightly.' },
+          { title: 'Unified Stomp Accent', desc: 'Drive the heel down together on beat six to shake the floor.' }
+        ]
       }
     ];
 
@@ -2930,6 +3059,7 @@
       { id: 'auth', label: '03 · Login / Auth' },
       { id: 'home', label: '04 · Home Feed' },
       { id: 'india', label: '04b · Indian Dances' },
+      { id: 'world', label: '04c · World Dances' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -2949,6 +3079,9 @@
       homeView: 'grid',
       indiaState: 'All',
       indiaQuery: '',
+      worldRegion: 'All',
+      worldQuery: '',
+      showKathakBridge: true,
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3192,7 +3325,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'india', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'world', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3204,6 +3337,7 @@
 
       if (id === 'home') renderHome();
       if (id === 'india') renderIndia();
+      if (id === 'world') renderWorld();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -3335,6 +3469,103 @@
             </article>
           `).join('')}
         </div>
+      `).join('');
+    }
+
+    const COUNTRY_FLAGS = {
+      'India': '🇮🇳', 'Spain': '🇪🇸', 'Ireland': '🇮🇪', 'USA (Hawaii)': '🇺🇸',
+      'Argentina': '🇦🇷', 'Brazil': '🇧🇷', 'China': '🇨🇳', 'Ukraine': '🇺🇦',
+      'New Zealand': '🇳🇿', 'Lebanon': '🇱🇧', 'Ghana': '🇬🇭', 'Japan': '🇯🇵',
+      'Mexico': '🇲🇽', 'Scotland': '🏴󠁧󠁢󠁳󠁣󠁴󠁿'
+    };
+    function getFlag(country) { return COUNTRY_FLAGS[country] || '🌍'; }
+    function toggleKathakBridge() { state.showKathakBridge = !state.showKathakBridge; renderWorld(); }
+
+    function renderWorld() {
+      const worldAll = DANCES.filter(d => d.country !== 'India');
+      const countries = new Set(worldAll.map(d => d.country));
+      document.getElementById('worldBadge').textContent = `${worldAll.length} Traditions · ${countries.size} Countries`;
+
+      const regions = ['All', 'Europe', 'Americas', 'Asia-Pacific', 'Africa & Levant'];
+      document.getElementById('worldRegionChips').innerHTML = regions.map(r =>
+        `<button class="chip ${state.worldRegion === r ? 'active' : ''}" onclick="state.worldRegion='${r}'; renderWorld();">${r === 'All' ? 'All Continents' : r}</button>`
+      ).join('');
+
+      document.getElementById('kathakBridgeBox').innerHTML = `
+        <div style="background:linear-gradient(135deg,#F5F3FF,#FAF5FF); border:1px solid var(--border); border-radius:20px; overflow:hidden;">
+          <button onclick="toggleKathakBridge()" style="width:100%; background:none; border:0; padding:12px 14px; display:flex; align-items:center; gap:10px; cursor:pointer; text-align:left;">
+            <div style="width:34px; height:34px; border-radius:10px; background:var(--violet-main); color:#fde68a; display:grid; place-items:center; font-size:16px; flex-shrink:0;">✨</div>
+            <div style="flex:1;">
+              <div style="font-size:10px; font-weight:800; letter-spacing:0.08em; color:var(--violet-main);">KATHAK CULTURAL BRIDGES</div>
+              <div style="font-size:13px; font-weight:800; color:var(--purple-deep);">How Indian Classical Rhythm Echoes Worldwide</div>
+            </div>
+            <span style="color:var(--violet-main); font-weight:800;">${state.showKathakBridge ? '▲' : '▼'}</span>
+          </button>
+          ${state.showKathakBridge ? `
+            <div style="padding:0 12px 12px; display:grid; gap:8px;">
+              <div style="background:#fff; border:1px solid var(--border); border-radius:13px; padding:9px 11px; display:flex; gap:9px; align-items:flex-start;">
+                <span style="font-size:18px;">🇪🇸</span>
+                <div><strong style="font-size:12px; color:var(--purple-deep); display:block;">Kathak Tatkar ↔ Flamenco Zapateado</strong><span style="font-size:11px; color:var(--muted);">Romani-Andalusian roots turn feet into percussion, echoing Kathak chakkars in Flamenco giros.</span></div>
+              </div>
+              <div style="background:#fff; border:1px solid var(--border); border-radius:13px; padding:9px 11px; display:flex; gap:9px; align-items:flex-start;">
+                <span style="font-size:18px;">🇮🇪</span>
+                <div><strong style="font-size:12px; color:var(--purple-deep); display:block;">Ghungroo Precision ↔ Irish Hard-Shoe Trebles</strong><span style="font-size:11px; color:var(--muted);">Rapid heel-toe rhythmic subdivisions lock tightly with fiddle and bodhrán cycles.</span></div>
+              </div>
+              <div style="background:#fff; border:1px solid var(--border); border-radius:13px; padding:9px 11px; display:flex; gap:9px; align-items:flex-start;">
+                <span style="font-size:18px;">🇺🇸</span>
+                <div><strong style="font-size:12px; color:var(--purple-deep); display:block;">Kathak Mudras ↔ Hawaiian Hula Lima</strong><span style="font-size:11px; color:var(--muted);">Codified hand gestures encode poetry, rain, ocean waves, and ancestral legends.</span></div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const q = (state.worldQuery || '').trim().toLowerCase();
+      const matchRegion = (d) => {
+        if (state.worldRegion === 'All') return true;
+        if (state.worldRegion === 'Europe') return d.region === 'Europe';
+        if (state.worldRegion === 'Americas') return d.region === 'South America' || d.region === 'North America';
+        if (state.worldRegion === 'Asia-Pacific') return d.region === 'East Asia' || d.region === 'Oceania';
+        if (state.worldRegion === 'Africa & Levant') return d.region === 'West Africa' || d.region === 'Middle East';
+        return true;
+      };
+
+      const filtered = worldAll.filter(d => {
+        const mr = matchRegion(d);
+        const mq = !q || [d.name, d.country, d.origin, d.culture, d.costume, d.musicInstr, d.kathakBridge || ''].some(v => v.toLowerCase().includes(q));
+        return mr && mq;
+      });
+
+      const body = document.getElementById('worldBody');
+      if (!filtered.length) {
+        body.innerHTML = `<div class="chart-card" style="text-align:center; padding:28px;"><strong>No world folk dances match</strong><p style="font-size:12px;color:var(--muted);">Try selecting All Continents or clearing your search.</p></div>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map(d => `
+        <article class="home-list-card" style="flex-direction:column; align-items:stretch; gap:8px;" onclick="openDance('${d.id}')">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <div class="home-list-thumb" style="background:${d.grad}; position:relative;">
+              <span style="position:absolute; top:5px; left:5px; background:rgba(0,0,0,0.38); padding:1px 5px; border-radius:7px; font-size:13px;">${getFlag(d.country)}</span>
+              <div style="transform:scale(0.62);">${ARTWORKS[d.art]('#FDE68A')}</div>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <strong style="font-size:15px; color:var(--purple-deep);">${d.name}</strong>
+                <button class="icon-btn ${state.saved.has(d.id) ? 'saved' : ''}" style="width:30px; height:30px; border-radius:10px;" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Save">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${state.saved.has(d.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+                </button>
+              </div>
+              <div class="dance-loc">${getFlag(d.country)} ${d.country} · ${d.origin}</div>
+              <p style="margin:4px 0 4px; font-size:12px; color:var(--muted); line-height:1.36;">${d.shortDesc}</p>
+            </div>
+          </div>
+          ${d.kathakBridge ? `<div style="background:var(--lavender-soft); border-radius:11px; padding:7px 10px; font-size:11px; color:var(--purple-deep); font-weight:600; line-height:1.35;">⇄ ${d.kathakBridge}</div>` : ''}
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="padding:3px 8px; border-radius:99px; background:var(--lavender-soft); color:var(--purple-deep); font-size:11px; font-weight:700;">${d.region} · ${d.culture}</span>
+            <span class="explore-more-link">Origin &amp; Videos →</span>
+          </div>
+        </article>
       `).join('');
     }
 
@@ -3845,6 +4076,104 @@
           ['Kolattam Basic Stick Patterns Tutorial', 'Practice', '05:10', 310, 'kolattam+dance+steps+tutorial+beginners']
         ],
         related: ['kummi', 'dandiya_raas', 'karagattam']
+      },
+      irish_dance: {
+        geo: 'Western Europe · Dublin, Cork & Galway (53.3498° N, 6.2603° W)',
+        history: 'Preserved by traveling Irish Dance Masters in the 1700s, stepdancing evolved alongside Céilí group dances and gained global acclaim with Riverdance in 1994.',
+        significance: 'A proud emblem of Irish identity celebrating community Céilí gatherings and competitive Feis artistry worldwide.',
+        costumeDetails: 'Embroidered Celtic-knot dresses with pleated skirts paired with leather ghillies or fiberglass-tipped hard shoes.',
+        instruments: ['Fiddle', 'Bodhrán', 'Tin Whistle', 'Uilleann Pipes', 'Accordion'],
+        style: 'Upper body remains poised and still while legs execute rapid hop-2-3s, crossovers, and resonant heel-toe trebles.',
+        facts: ['Riverdance debuted at Eurovision 1994 in Dublin.', 'Like Kathak tatkar, hard-shoe trebles turn the floor into a percussive instrument.'],
+        videos: [
+          ['Riverdance Original Eurovision Performance', 'Performance', '07:05', 425, 'riverdance+eurovision+1994+official'],
+          ['Irish Stepdance Basics & Treble Tutorial', 'Practice', '06:20', 380, 'irish+step+dance+beginner+tutorial+treble']
+        ],
+        related: ['ceilidh', 'flamenco', 'hopak']
+      },
+      hula: {
+        geo: 'Central Pacific · Honolulu & Hilo, Hawaiʻi (19.8968° N, 155.5828° W)',
+        history: 'Rooted in ancient Polynesian temple chants (Hula Kahiko), Hula thrived through King Kalākaua’s cultural renaissance and the annual Merrie Monarch Festival.',
+        significance: 'Embodies Aloha, genealogy, and reverence for land (ʻāina) and ocean; hand gestures (lima) narrate poetry like Indian Kathak mudras.',
+        costumeDetails: 'Kapa-inspired paʻu skirts, fresh fern and maile leis, and kupeʻe ankle/wrist adornments.',
+        instruments: ['Ipu Heke Gourd', 'Pahu Sharkskin Drum', 'ʻUlīʻulī Gourds', 'Pūʻili Bamboo', 'ʻUkulele'],
+        style: 'Soft bent knees keep hips gliding in kāholo and hela steps while wrists and eyes narrate every verse.',
+        facts: ['Hula Kahiko uses chant & percussion; Hula ʻAuana adds ʻukulele.', 'Merrie Monarch Festival in Hilo is the Olympics of Hula.'],
+        videos: [
+          ['Merrie Monarch Hula Kahiko Traditional Showcase', 'Performance', '05:40', 340, 'merrie+monarch+hula+kahiko+traditional+performance'],
+          ['Hula Basic Steps: Kāholo & Hand Motions', 'Practice', '06:15', 375, 'hula+basic+steps+kaholo+hela+tutorial']
+        ],
+        related: ['haka', 'bonodori', 'kummi']
+      },
+      tango: {
+        geo: 'South America · Buenos Aires & Montevideo (34.6037° S, 58.3816° W)',
+        history: 'Born in late-19th-century Río de la Plata port neighborhoods, Tango blended African candombe, milonga, and European immigrant melodies.',
+        significance: 'Inscribed by UNESCO as Intangible Cultural Heritage in 2009; a silent improvisational dialogue of breath and trust.',
+        costumeDetails: 'Tailored dark suits and fedoras paired with fluid slit dresses and ankle-strap tango heels.',
+        instruments: ['Bandoneón', 'Violin', 'Grand Piano', 'Double Bass', 'Acoustic Guitar'],
+        style: 'Grounded walking stride, close chest-to-chest embrace (abrazo), figure-eight ochos, and crisp ganchos.',
+        facts: ['UNESCO inscribed Tango in 2009.', 'Dancers invite partners with eye contact and a nod called the "cabeceo".'],
+        videos: [
+          ['Argentine Tango UNESCO Cultural Heritage', 'Performance', '04:45', 285, 'argentine+tango+unesco+intangible+cultural+heritage'],
+          ['Argentine Tango Basic Walk & Ochos Practice', 'Practice', '07:10', 430, 'argentine+tango+basic+walk+ochos+tutorial']
+        ],
+        related: ['flamenco', 'samba', 'folklorico']
+      },
+      dragon_dance: {
+        geo: 'East Asia · Hangzhou, Beijing & Global Chinatowns (30.2741° N, 120.1551° E)',
+        history: 'First documented in Han Dynasty rain-prayer rituals, Wu Long became the crowning spectacle of Lunar New Year and Lantern Festival processions.',
+        significance: 'Dragons symbolize wisdom, auspicious rain, imperial dignity, and community prosperity.',
+        costumeDetails: 'A 9-to-15-section articulated silk-and-bamboo dragon carried on poles by performers in matching martial tunics.',
+        instruments: ['Tanggu Big Drum', 'Brass Gong (Luo)', 'Cymbals (Bo)', 'Suona Horn'],
+        style: 'Split-second pole-lifting teamwork creating figure-eight weaves, spiral coils, and leaping dragon-gate formations.',
+        facts: ['A traditional Dragon Dance team ranges from 9 to 50+ pole bearers.', 'The glowing orb represents the Pearl of Wisdom.'],
+        videos: [
+          ['Traditional Chinese Dragon Dance Wu Long', 'Performance', '04:30', 270, 'traditional+chinese+dragon+dance+wu+long+performance'],
+          ['Dragon Dance Technique & Wave Patterns', 'Practice', '05:45', 345, 'chinese+dragon+dance+basics+tutorial+figure+8']
+        ],
+        related: ['bonodori', 'chhau', 'dollu_kunitha']
+      },
+      hopak: {
+        geo: 'Eastern Europe · Poltava, Kyiv & Dnipro Basin (50.4501° N, 30.5234° E)',
+        history: 'Born as a victory celebration among 16th-century Zaporozhian Cossacks, Hopak evolved into symphonic stage spectacles led by Pavlo Virsky’s Ensemble.',
+        significance: 'Celebrated as Ukraine’s national dance, embodying resilience, freedom, and joyous community pride.',
+        costumeDetails: 'Billowing sharovary trousers and embroidered vyshyvanka shirts alongside woven plakhta skirts and ribboned vinok flower crowns.',
+        instruments: ['Bandura', 'Violin', 'Sopilka Flute', 'Cymbaly', 'Bubon Drum'],
+        style: 'Alternates lyrical women’s ribbon circles and rapid obertas spins with men’s deep prysyadka squats and split leaps.',
+        facts: ['Derived from the Ukrainian verb "hopaty" (to jump).', 'Obertas spins share the crisp head-spotting discipline of Kathak chakkars.'],
+        videos: [
+          ['Virsky Ukrainian National Ensemble Hopak', 'Performance', '05:15', 315, 'ukrainian+hopak+virsky+traditional+folk+dance'],
+          ['Ukrainian Hopak Prysyadka & Footwork Practice', 'Practice', '06:00', 360, 'ukrainian+hopak+prysyadka+tutorial']
+        ],
+        related: ['bhangra', 'irish_dance', 'chhau']
+      },
+      haka: {
+        geo: 'South Pacific · Rotorua & North Island, Aotearoa (38.1368° S, 176.2497° E)',
+        history: 'Performed for centuries across Māori marae meeting grounds; the famous "Ka Mate" haka was composed around 1820 by chief Te Rauparaha.',
+        significance: 'A sacred expression of mana (spiritual power), unity, and respect performed at welcomes, weddings, and Te Matatini.',
+        costumeDetails: 'Woven piupiu flax skirts, geometric tāniko headbands, and carved pounamu greenstone pendants.',
+        instruments: ['Vocal Chant', 'Takahi Foot Stomps', 'Chest & Thigh Slaps', 'Kōauau Flute'],
+        style: 'Grounded wide stances, synchronized body percussion, shimmering wiri hand trembles, and expressive pūkana focus.',
+        facts: ['"Wiri" hand trembles represent heat waves rising from the earth.', 'Te Matatini is the premier biennial Kapa Haka festival.'],
+        videos: [
+          ['Te Matatini Traditional Kapa Haka Showcase', 'Performance', '04:20', 260, 'te+matatini+kapa+haka+traditional+maori+haka'],
+          ['Haka Posture, Takahi & Wiri Basics', 'Practice', '05:10', 310, 'maori+haka+wiri+basics+cultural+tutorial']
+        ],
+        related: ['hula', 'kpanlogo', 'dollu_kunitha']
+      },
+      dabke: {
+        geo: 'Eastern Mediterranean · Mount Lebanon, Baalbek & Beirut (33.8938° N, 35.5018° E)',
+        history: 'Born when mountain villagers linked arms to stomp mud roofs compact before winter rains, Dabke was inscribed by UNESCO in 2023.',
+        significance: 'Symbolizes solidarity, hospitality, and unbroken community joy across Levantine weddings and festivals.',
+        costumeDetails: 'Embroidered Levantine thobes or vests over pleated shirwal trousers with the leader’s twirling mahrama handkerchief.',
+        instruments: ['Mijwiz Reed Pipe', 'Tablah Goblet Drum', 'Oud', 'Arghul'],
+        style: 'Shoulder-linked curving line led by the agile lawweeh, alternating 6-count cross-steps with earth-shaking stomps.',
+        facts: ['"Dabke" literally means "stomping of the feet".', 'UNESCO inscribed Dabke on the Intangible Cultural Heritage list in 2023.'],
+        videos: [
+          ['Baalbek Traditional Lebanese Dabke Ensemble', 'Performance', '04:05', 245, 'lebanese+dabke+baalbek+traditional+folk+dance'],
+          ['Dabke 6-Count Basic Steps & Stomp Tutorial', 'Practice', '05:30', 330, 'dabke+dance+basic+steps+tutorial']
+        ],
+        related: ['ceilidh', 'bhangra', 'garba']
       }
     };
 
