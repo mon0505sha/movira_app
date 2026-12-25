@@ -17,6 +17,7 @@ class MoviraHomeScreen extends StatefulWidget {
     required this.onOpenDance,
     required this.onOpenDiscover,
     required this.onOpenPractice,
+    this.onOpenGlobalSearch,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -27,6 +28,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final ValueChanged<FolkDance> onOpenDance;
   final VoidCallback onOpenDiscover;
   final ValueChanged<FolkDance> onOpenPractice;
+  final VoidCallback? onOpenGlobalSearch;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -194,6 +196,18 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                   ],
                 ),
               ),
+              if (widget.onOpenGlobalSearch != null) ...[
+                IconButton.filledTonal(
+                  onPressed: widget.onOpenGlobalSearch,
+                  tooltip: 'Global Search',
+                  style: IconButton.styleFrom(
+                    backgroundColor: MoviraColors.softLavender,
+                    foregroundColor: MoviraColors.imperialViolet,
+                  ),
+                  icon: const Icon(Icons.search_rounded, size: 20),
+                ),
+                const SizedBox(width: 6),
+              ],
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
                 decoration: BoxDecoration(

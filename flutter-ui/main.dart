@@ -4,6 +4,7 @@ import 'models/folk_dance.dart';
 import 'screens/auth_screen.dart';
 import 'screens/dance_detail_screen.dart';
 import 'screens/discover_screen.dart';
+import 'screens/global_search_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
@@ -171,6 +172,17 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openGlobalSearch([String initialQuery = '']) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraGlobalSearchScreen(
+          initialQuery: initialQuery,
+          onOpenDance: _openDetail,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -180,6 +192,7 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenDance: _openDetail,
         onOpenDiscover: () => setState(() => _tab = 1),
         onOpenPractice: _openPractice,
+        onOpenGlobalSearch: () => _openGlobalSearch(),
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,

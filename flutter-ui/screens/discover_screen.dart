@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/folk_dance.dart';
+import '../models/global_search.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
 
@@ -87,78 +88,22 @@ class _MoviraDiscoverScreenState extends State<MoviraDiscoverScreen> {
     });
   }
 
-  /// Generates fast, deduplicated suggestions spanning dances, states, countries & categories.
+  /// Fast, deduplicated suggestions spanning Dance, State, Country, Culture, Costume, Music & Category.
   List<(String label, String kind, FolkDance? dance)> get _suggestions {
-    final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return const [];
-    final out = <(String, String, FolkDance?)>[];
-    final seen = <String>{};
-
-    void add(String label, String kind, [FolkDance? dance]) {
-      final key = '${kind.toLowerCase()}:${label.toLowerCase()}';
-      if (seen.add(key)) out.add((label, kind, dance));
-    }
-
-    for (final d in kMoviraDances) {
-      if (d.name.toLowerCase().contains(q)) add(d.name, 'Dance', d);
-    }
-    for (final d in kMoviraDances) {
-      if (d.state.toLowerCase().contains(q)) add(d.state, 'State');
-      if (d.country.toLowerCase().contains(q)) add(d.country, 'Country');
-      if (d.region.toLowerCase().contains(q)) add(d.region, 'Region');
-      if (d.category.toLowerCase().contains(q)) add(d.category, 'Category');
-    }
-    return out.take(6).toList();
-  }
-
-  int _scoreDance(FolkDance d, String q) {
-    if (q.isEmpty) return d.isFeatured ? 50 : 10;
-    final name = d.name.toLowerCase();
-    final state = d.state.toLowerCase();
-    final country = d.country.toLowerCase();
-    final region = d.region.toLowerCase();
-    final cat = d.category.toLowerCase();
-    final desc = d.shortDescription.toLowerCase();
-    final story = d.story.toLowerCase();
-
-    var score = 0;
-    if (name == q) {
-      score += 120;
-    } else if (name.startsWith(q)) {
-      score += 90;
-    } else if (name.contains(q)) {
-      score += 65;
-    }
-    if (state.startsWith(q) || country.startsWith(q)) {
-      score += 55;
-    } else if (state.contains(q) || country.contains(q)) {
-      score += 40;
-    }
-    if (cat.contains(q)) score += 38;
-    if (region.contains(q)) score += 30;
-    if (desc.contains(q)) score += 20;
-    if (story.contains(q)) score += 10;
-    return score;
+    return MoviraGlobalSearchEngine.suggest(_query, limit: 7)
+        .map((s) => (s.label, s.kind, s.dance))
+        .toList();
   }
 
   List<FolkDance> get _results {
-    final q = _query.trim().toLowerCase();
-    final scored = <(FolkDance, int)>[];
-    for (final d in kMoviraDances) {
-      final matchesFilters = (_country == 'All' || d.country == _country) &&
-          (_stateFilter == 'All' || d.state == _stateFilter) &&
-          (_region == 'All' || d.region == _region) &&
-          (_category == 'All' || d.category == _category) &&
-          (_level == 'All' || d.level == _level);
-      if (!matchesFilters) continue;
-      final s = _scoreDance(d, q);
-      if (q.isEmpty || s > 0) scored.add((d, s));
-    }
-    scored.sort((a, b) {
-      final diff = b.$2.compareTo(a.$2);
-      return diff != 0 ? diff : a.$1.name.compareTo(b.$1.name);
-    });
-    return scored.map((e) => e.$1).toList();
+    return MoviraGlobalSearchEngine.search(
+      query: _query,
+      country: _country,
+      state: _stateFilter,
+      region: _region,
+      category: _category,
+      level: _level,
+    ).map((h) => h.dance).toList();
   }
 
   int get _activeFilters => [

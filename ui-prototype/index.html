@@ -1365,6 +1365,20 @@
       transition: all 0.18s var(--ease);
     }
     .popular-chip:hover { background: var(--violet-main); color: var(--white); }
+    .match-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: #8a5a00;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     @keyframes popHeart { 0% { transform: scale(0.75); } 50% { transform: scale(1.22); } 100% { transform: scale(1); } }
     @keyframes authShake {
@@ -1906,6 +1920,9 @@
                   <h2 id="homeGreetingName" class="display-font" style="margin:2px 0 0; font-size:21px; font-weight:700; color:var(--purple-deep);">Namaste, Explorer</h2>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
+                  <button class="icon-btn" aria-label="Global Search" title="Global Search" onclick="openGlobalSearch()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  </button>
                   <div class="streak-pill">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8B949"><path d="M12 2c.6 4.2 5 6.3 5 11a5 5 0 01-10 0c0-2.5 1.4-4.7 2.8-6.4.4 1.6 1.5 2.4 2.2 2.4-1.3-2-.7-4.8 0-7z"/></svg>
                     7d
@@ -1964,22 +1981,24 @@
             </div>
           </section>
 
-          <!-- 4. EXPLORE -->
-          <section class="screen" id="screen-discover" aria-label="Explore">
+          <!-- 4. EXPLORE / GLOBAL SEARCH -->
+          <section class="screen" id="screen-discover" aria-label="Global Search & Explore">
             <div class="screen-pad">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:12px;">
                 <div>
-                  <h2 class="display-font" style="margin:2px 0 3px; font-size:23px; color:var(--purple-deep);">Explore</h2>
-                  <p style="margin:0; font-size:12.5px; color:var(--muted);">Traditional folk dances from India &amp; worldwide</p>
+                  <h2 class="display-font" style="margin:2px 0 3px; font-size:23px; color:var(--purple-deep);">Global Search</h2>
+                  <p style="margin:0; font-size:12.5px; color:var(--muted);">Dance, state, country, culture, costume, music &amp; category</p>
                 </div>
                 <button id="expResetBtn" class="section-link" style="display:none; margin-top:6px;" onclick="clearRegionFilter()">Reset</button>
               </div>
 
               <div class="search-box">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                <input id="searchInput" type="search" placeholder="Search Garba, Punjab, Harvest, Spain…" oninput="onExploreSearchInput(this.value)" onkeydown="if(event.key==='Enter'){ applyExploreSearch(this.value); }" />
+                <input id="searchInput" type="search" placeholder="Search Dhol, Yukata, Navratri, Gujarat…" oninput="onExploreSearchInput(this.value)" onkeydown="if(event.key==='Enter'){ applyExploreSearch(this.value); }" />
                 <button id="expClearSearch" style="display:none; border:none; background:none; color:var(--muted); font-weight:800; cursor:pointer;" onclick="applyExploreSearch('', false)" aria-label="Clear">✕</button>
               </div>
+
+              <div class="chip-strip" id="scopeChips" style="margin-bottom:10px;"></div>
 
               <div id="exploreSuggestions" class="suggest-panel" style="display:none;"></div>
 
@@ -2299,6 +2318,7 @@
     const DANCES = [
       {
         id: 'garba', name: 'Garba', country: 'India', state: 'Gujarat', region: 'South Asia', category: 'Devotional',
+        culture: 'Gujarati Navratri', costume: 'Mirrored Chaniya Choli, Kediyu & Embroidered Dupatta', musicInstr: 'Dhol, Dholak, Manjira & Claps',
         origin: 'Gujarat, India', featured: true, level: 'Beginner', duration: '18 min', bpm: 128, rating: '4.9', art: 'lotus',
         shortDesc: 'Joyful Navratri circle dance with rhythmic claps around a glowing lamp.',
         grad: 'linear-gradient(135deg, #3B0764 0%, #6D28D9 60%, #8B5CF6 100%)',
@@ -2314,6 +2334,7 @@
       },
       {
         id: 'bhangra', name: 'Bhangra', country: 'India', state: 'Punjab', region: 'South Asia', category: 'Harvest',
+        culture: 'Punjabi Vaisakhi Harvest', costume: 'Turban, Embroidered Vest, Lungi & Vibrant Dupatta', musicInstr: 'Dhol, Tumbi, Algoza & Chimta',
         origin: 'Punjab, India', featured: true, level: 'Beginner', duration: '15 min', bpm: 142, rating: '4.9', art: 'drum',
         shortDesc: 'High-energy harvest celebration powered by booming dhol beats and leaps.',
         grad: 'linear-gradient(135deg, #2E1065 0%, #5B21B6 58%, #9333EA 100%)',
@@ -2328,6 +2349,7 @@
       },
       {
         id: 'ghoomar', name: 'Ghoomar', country: 'India', state: 'Rajasthan', region: 'South Asia', category: 'Festival',
+        culture: 'Rajasthani Rajput & Bhil Heritage', costume: 'Embroidered Ghagra Skirt, Odhni Veil & Silver Jewelry', musicInstr: 'Dholak, Harmonium, Sarangi & Folk Ballads',
         origin: 'Rajasthan, India', featured: true, level: 'Intermediate', duration: '20 min', bpm: 108, rating: '4.8', art: 'lotus',
         shortDesc: 'Graceful royal pirouettes showcasing swirling embroidered ghagra skirts.',
         grad: 'linear-gradient(135deg, #4A044E 0%, #7E22CE 58%, #A855F7 100%)',
@@ -2341,6 +2363,7 @@
       },
       {
         id: 'bihu', name: 'Bihu', country: 'India', state: 'Assam', region: 'South Asia', category: 'Harvest',
+        culture: 'Assamese Rongali Bihu Spring', costume: 'Muga Silk Mekhela Chador, Gamusa & Red Floral Motif', musicInstr: 'Pepa Horn, Gogona, Dhol & Taal Cymbals',
         origin: 'Assam, India', featured: false, level: 'Beginner', duration: '16 min', bpm: 134, rating: '4.8', art: 'wave',
         shortDesc: 'Springtime festival dance marked by brisk steps and joyful hand flicks.',
         grad: 'linear-gradient(135deg, #1E1B4B 0%, #6D28D9 60%, #C084FC 100%)',
@@ -2354,6 +2377,7 @@
       },
       {
         id: 'karagattam', name: 'Karagattam', country: 'India', state: 'Tamil Nadu', region: 'South Asia', category: 'Devotional',
+        culture: 'Tamil Mariamman Temple Tradition', costume: 'Decorated Floral Pot, Silk Sari & Ankle Ghungroo', musicInstr: 'Thavil Drums, Nadaswaram & Urumi',
         origin: 'Tamil Nadu, India', featured: false, level: 'Advanced', duration: '22 min', bpm: 118, rating: '4.9', art: 'lotus',
         shortDesc: 'Ancient temple dance balancing a floral pot with agile footwork.',
         grad: 'linear-gradient(135deg, #3B0764 0%, #4C1D95 55%, #7C3AED 100%)',
@@ -2366,6 +2390,7 @@
       },
       {
         id: 'thiruvathira', name: 'Thiruvathira', country: 'India', state: 'Kerala', region: 'South Asia', category: 'Ceremonial',
+        culture: 'Malayalam Onam & Thiruvathira', costume: 'Ivory & Gold Kasavu Saree with Jasmine Gajra', musicInstr: 'Kaikottikali Verses, Elathalam Cymbals & Claps',
         origin: 'Kerala, India', featured: false, level: 'Beginner', duration: '14 min', bpm: 92, rating: '4.7', art: 'wave',
         shortDesc: 'Serene lamp-lit circle dance of graceful claps and lotus gestures.',
         grad: 'linear-gradient(135deg, #2E1065 0%, #6D28D9 60%, #A78BFA 100%)',
@@ -2378,6 +2403,7 @@
       },
       {
         id: 'flamenco', name: 'Flamenco', country: 'Spain', state: 'Andalusia', region: 'Europe', category: 'Festival',
+        culture: 'Andalusian Romani & Spanish', costume: 'Ruffled Bata de Cola Dress, Shawl & Hair Comb', musicInstr: 'Acoustic Guitar, Palmas Claps & Cajón',
         origin: 'Andalusia, Spain', featured: true, level: 'Intermediate', duration: '24 min', bpm: 112, rating: '4.8', art: 'fan',
         shortDesc: 'Passionate Spanish expression fusing poetic wrists and percussive heels.',
         grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #A78BFA 100%)',
@@ -2391,6 +2417,7 @@
       },
       {
         id: 'kpanlogo', name: 'Kpanlogo', country: 'Ghana', state: 'Greater Accra', region: 'West Africa', category: 'Social',
+        culture: 'Ga Community Heritage', costume: 'Handwoven Kente Cloth Wrap & Beaded Accents', musicInstr: 'Kpanlogo Drums, Gankogui Bell & Shekere',
         origin: 'Accra, Ghana', featured: true, level: 'Intermediate', duration: '20 min', bpm: 124, rating: '4.8', art: 'drum',
         shortDesc: 'Vibrant West African polyrhythms blending grounded grooves and storytelling.',
         grad: 'linear-gradient(135deg, #22083D 0%, #6D28D9 62%, #C084FC 100%)',
@@ -2404,6 +2431,7 @@
       },
       {
         id: 'bonodori', name: 'Bon Odori', country: 'Japan', state: 'Kyoto', region: 'East Asia', category: 'Ceremonial',
+        culture: 'Japanese Obon Summer Festival', costume: 'Cotton Yukata Robe, Obi Sash & Folding Fan', musicInstr: 'Taiko Drums, Shinobue Flute & Shamisen',
         origin: 'Kyoto, Japan', featured: false, level: 'Beginner', duration: '14 min', bpm: 96, rating: '4.9', art: 'wave',
         shortDesc: 'Serene lantern-lit summer dance inspired by gentle waves and moonlight.',
         grad: 'linear-gradient(135deg, #312E81 0%, #6D28D9 60%, #A78BFA 100%)',
@@ -2416,6 +2444,7 @@
       },
       {
         id: 'folklorico', name: 'Folklórico', country: 'Mexico', state: 'Jalisco', region: 'Latin America', category: 'Festival',
+        culture: 'Mexican Mestizo & Mariachi Heritage', costume: 'Pleated Ribbon Skirt, Charro Suit & Braided Hair', musicInstr: 'Mariachi Violins, Trumpets, Vihuela & Guitarron',
         origin: 'Jalisco, Mexico', featured: false, level: 'Advanced', duration: '26 min', bpm: 132, rating: '4.9', art: 'fan',
         shortDesc: 'Radiant swirling ribbon skirts paired with crisp mariachi heel stamps.',
         grad: 'linear-gradient(135deg, #3B0764 0%, #86198F 45%, #7C3AED 100%)',
@@ -2428,6 +2457,7 @@
       },
       {
         id: 'ceilidh', name: 'Scottish Ceilidh', country: 'Scotland', state: 'Highlands', region: 'Europe', category: 'Social',
+        culture: 'Scottish Gaelic Highland Tradition', costume: 'Tartan Kilt, Sporran, Tartan Sash & Ghillies', musicInstr: 'Fiddle, Accordion, Bagpipes & Snare Drum',
         origin: 'Highlands, Scotland', featured: false, level: 'Beginner', duration: '17 min', bpm: 122, rating: '4.7', art: 'drum',
         shortDesc: 'Lively Highland partner reels with joyful skips and fiddle harmonies.',
         grad: 'linear-gradient(135deg, #1E1B4B 0%, #5B21B6 56%, #8B5CF6 100%)',
@@ -2440,6 +2470,7 @@
       },
       {
         id: 'samba', name: 'Samba de Roda', country: 'Brazil', state: 'Bahia', region: 'Latin America', category: 'Social',
+        culture: 'Afro-Brazilian Bahian Tradition', costume: 'Lace Baiana Dress, Headwrap & Colorful Beads', musicInstr: 'Pandeiro, Berimbau, Atabaque & Vocals',
         origin: 'Bahia, Brazil', featured: false, level: 'Intermediate', duration: '19 min', bpm: 106, rating: '4.8', art: 'wave',
         shortDesc: 'Sunlit Afro-Brazilian circle groove driven by shimmering percussion.',
         grad: 'linear-gradient(135deg, #3B0764 0%, #6D28D9 52%, #D946EF 100%)',
@@ -2551,8 +2582,9 @@
       discoverRegion: 'All',
       discoverCategory: 'All',
       discoverQuery: '',
+      discoverScope: 'all',
       showSuggest: false,
-      recentSearches: JSON.parse(localStorage.getItem('movira_recent') || '["Garba","Rajasthan","Flamenco"]'),
+      recentSearches: JSON.parse(localStorage.getItem('movira_recent') || '["Chaniya Choli","Dhol","Navratri","Japan"]'),
       saved: new Set(['garba', 'flamenco']),
       completedSteps: { garba: new Set([0, 1, 2]) },
       currentDanceId: 'garba',
@@ -2992,7 +3024,16 @@
       }
     }
 
-    const POPULAR_SEARCHES = ['Garba', 'India', 'Harvest', 'Flamenco', 'Japan', 'Devotional', 'Bhangra', 'Festival'];
+    const SEARCH_SCOPES = [
+      ['all', 'All Fields'], ['dance', 'Dance'], ['state', 'State'], ['country', 'Country'],
+      ['culture', 'Culture'], ['costume', 'Costume'], ['music', 'Music'], ['category', 'Category']
+    ];
+    const POPULAR_SEARCHES = ['Garba', 'Chaniya Choli', 'Dhol', 'Navratri', 'Rajasthan', 'Yukata', 'Taiko', 'Flamenco', 'Harvest', 'Kente', 'Mariachi', 'Saree'];
+
+    function openGlobalSearch() {
+      goScreen('discover');
+      setTimeout(() => { const el = document.getElementById('searchInput'); if (el) el.focus(); }, 220);
+    }
 
     function saveRecentSearches() {
       try { localStorage.setItem('movira_recent', JSON.stringify(state.recentSearches)); } catch (_) {}
@@ -3036,40 +3077,67 @@
       if (!q) return [];
       const seen = new Set();
       const out = [];
+      const allow = key => state.discoverScope === 'all' || state.discoverScope === key;
       const push = (label, kind) => {
         const k = kind + ':' + label.toLowerCase();
-        if (!seen.has(k)) { seen.add(k); out.push({ label, kind }); }
+        if (label && !seen.has(k)) { seen.add(k); out.push({ label, kind }); }
       };
-      DANCES.forEach(d => { if (d.name.toLowerCase().includes(q)) push(d.name, 'Dance'); });
       DANCES.forEach(d => {
-        if (d.state.toLowerCase().includes(q)) push(d.state, 'State');
-        if (d.country.toLowerCase().includes(q)) push(d.country, 'Country');
-        if (d.region.toLowerCase().includes(q)) push(d.region, 'Region');
-        if (d.category.toLowerCase().includes(q)) push(d.category, 'Category');
+        if (allow('dance') && d.name.toLowerCase().includes(q)) push(d.name, 'Dance');
+        if (allow('state') && d.state.toLowerCase().includes(q)) push(d.state, 'State');
+        if (allow('country') && d.country.toLowerCase().includes(q)) push(d.country, 'Country');
+        if (allow('culture') && d.culture.toLowerCase().includes(q)) push(d.culture, 'Culture');
+        if (allow('costume') && d.costume.toLowerCase().includes(q)) push(d.costume, 'Costume');
+        if (allow('music') && d.musicInstr.toLowerCase().includes(q)) push(d.musicInstr, 'Music');
+        if (allow('category') && d.category.toLowerCase().includes(q)) push(d.category, 'Category');
       });
-      return out.slice(0, 6);
+      return out.slice(0, 8);
     }
 
-    function scoreDance(d, q) {
-      if (!q) return d.featured ? 50 : 10;
-      let s = 0;
-      const n = d.name.toLowerCase();
-      if (n === q) s += 120;
-      else if (n.startsWith(q)) s += 90;
-      else if (n.includes(q)) s += 65;
-      if (d.state.toLowerCase().startsWith(q) || d.country.toLowerCase().startsWith(q)) s += 55;
-      else if (d.state.toLowerCase().includes(q) || d.country.toLowerCase().includes(q)) s += 40;
-      if (d.category.toLowerCase().includes(q)) s += 38;
-      if (d.region.toLowerCase().includes(q)) s += 30;
-      if (d.shortDesc.toLowerCase().includes(q)) s += 20;
-      if (d.story.toLowerCase().includes(q)) s += 10;
-      return s;
+    function globalMatchDance(d, q) {
+      if (!q) return { s: d.featured ? 60 : 20, field: d.category, snippet: d.shortDesc };
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const fields = [
+        ['dance', 'Dance', d.name, 120],
+        ['state', 'State', d.state, 95],
+        ['country', 'Country', d.country, 90],
+        ['culture', 'Culture', d.culture, 85],
+        ['costume', 'Costume', d.costume, 82],
+        ['music', 'Music', d.musicInstr, 82],
+        ['category', 'Category', d.category, 78],
+        ['all', 'Region', d.region, 60],
+        ['all', 'Story', `${d.shortDesc} ${d.story}`, 35]
+      ];
+      const active = state.discoverScope === 'all' ? fields : fields.filter(f => f[0] === state.discoverScope);
+      let total = 0, bestScore = -1, bestField = '', bestSnippet = d.shortDesc;
+      for (const [, label, val, w] of active) {
+        const low = (val || '').toLowerCase();
+        let fs = 0;
+        if (low === q) fs += w + 40;
+        else if (low.startsWith(q)) fs += w + 20;
+        else if (low.includes(q)) fs += w;
+        else if (tokens.length > 1 && tokens.every(t => low.includes(t))) fs += Math.round(w * 0.8);
+        else {
+          const hitTok = tokens.filter(t => low.includes(t)).length;
+          if (hitTok > 0) fs += hitTok * Math.floor(w / 3);
+        }
+        if (fs > 0) {
+          total += fs;
+          if (fs > bestScore) { bestScore = fs; bestField = label; bestSnippet = val; }
+        }
+      }
+      return { s: total, field: bestField, snippet: bestSnippet };
     }
 
     function renderDiscover() {
       const qRaw = state.discoverQuery || '';
       const q = qRaw.trim().toLowerCase();
       document.getElementById('expClearSearch').style.display = qRaw ? 'inline-block' : 'none';
+
+      // Field scope chips
+      document.getElementById('scopeChips').innerHTML = SEARCH_SCOPES.map(([key, label]) =>
+        `<button class="chip ${state.discoverScope === key ? 'active' : ''}" onclick="state.discoverScope='${key}'; state.showSuggest=(state.discoverQuery||'').trim().length>0; renderDiscover();">${label}</button>`
+      ).join('');
 
       // Suggestions
       const sugEl = document.getElementById('exploreSuggestions');
@@ -3078,7 +3146,7 @@
         sugEl.style.display = 'block';
         sugEl.innerHTML = sug.map(s => `
           <button class="suggest-item" onclick="applyExploreSearch('${s.label.replace(/'/g, "\\'")}', ${s.kind === 'Dance'})">
-            <span>${s.label}</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.label}</span>
             <span class="suggest-tag">${s.kind}</span>
           </button>
         `).join('');
@@ -3129,11 +3197,11 @@
           (state.discoverCategory === 'All' || d.category === state.discoverCategory) &&
           (state.discoverLevel === 'All' || d.level === state.discoverLevel)
         )
-        .map(d => ({ d, s: scoreDance(d, q) }))
+        .map(d => ({ d, ...globalMatchDance(d, q) }))
         .filter(x => !q || x.s > 0)
         .sort((a, b) => b.s - a.s || a.d.name.localeCompare(b.d.name));
 
-      const ac = [q, state.discoverCountry !== 'All', state.discoverState !== 'All', state.discoverRegion !== 'All', state.discoverCategory !== 'All', state.discoverLevel !== 'All'].filter(Boolean).length;
+      const ac = [q, state.discoverScope !== 'all', state.discoverCountry !== 'All', state.discoverState !== 'All', state.discoverRegion !== 'All', state.discoverCategory !== 'All', state.discoverLevel !== 'All'].filter(Boolean).length;
       const rb = document.getElementById('expResetBtn');
       rb.style.display = ac > 0 ? 'inline-block' : 'none';
       rb.textContent = `Reset (${ac})`;
@@ -3142,19 +3210,19 @@
         ? `${scored.length} Relevant Result${scored.length === 1 ? '' : 's'} for "${qRaw.trim()}"`
         : `${scored.length} Folk Dance${scored.length === 1 ? '' : 's'}`;
 
-      document.getElementById('discoverList').innerHTML = scored.length ? scored.map(({ d }) => `
+      document.getElementById('discoverList').innerHTML = scored.length ? scored.map(({ d, field, snippet }) => `
         <div class="dance-row" onclick="openDance('${d.id}')">
           <div class="dance-row-thumb" style="background:${d.grad};"><div style="transform:scale(0.5);">${ARTWORKS[d.art]('#FDE68A')}</div></div>
           <div style="flex:1; min-width:0;">
             <div style="font-size:15px; font-weight:800; color:var(--purple-deep);">${d.name}</div>
             <div class="dance-loc">${d.state}, ${d.country} · ${d.category}</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:2px;">${d.shortDesc}</div>
+            ${q ? `<span class="match-pill">${field}: ${snippet}</span>` : `<div style="font-size:12px; color:var(--muted); margin-top:2px;">${d.shortDesc}</div>`}
           </div>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
         </div>
       `).join('') : `<div class="chart-card" style="text-align:center; padding:26px 16px;">
         <strong style="color:var(--purple-deep);">No relevant dances found</strong>
-        <p style="margin:6px 0 12px; font-size:12px; color:var(--muted);">Try searching by state, country, or clearing filters.</p>
+        <p style="margin:6px 0 12px; font-size:12px; color:var(--muted);">Try searching "Dhol", "Yukata", "Navratri", or switching scope to All Fields.</p>
         <button class="btn-primary" onclick="clearRegionFilter()">Clear Filters</button>
       </div>`;
     }
@@ -3165,6 +3233,7 @@
       state.discoverRegion = 'All';
       state.discoverCategory = 'All';
       state.discoverLevel = 'All';
+      state.discoverScope = 'all';
       state.discoverQuery = '';
       state.showSuggest = false;
       document.getElementById('searchInput').value = '';
