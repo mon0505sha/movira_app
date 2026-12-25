@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7fb795c] - 2026-12-25 22:18:00 IST
+
+### Progression Summary
+- Updated Android `applicationId` and `namespace` to a fresh `com.movira.app` (`version: 1.0.2+2`) so Android performs a clean **Install** instead of conflicting with any earlier cached/debug signature as an **Update**.
+- Removed old `com/movira/folkdance/MainActivity.kt` and `.gradle/` cache files, removed conflicting `drawable-v21/launch_background.xml` in CI, added `aapt dump badging` verification, and configured `v1.0.2` release publishing (`d9f6cd2` -> `98576ac` -> `7fb795c`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [d9f6cd2] - 2026-12-25 22:00:00 IST
 
 ### Progression Summary
