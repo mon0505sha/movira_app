@@ -120,7 +120,7 @@ class _MoviraNotificationCenterScreenState
             child: SwitchListTile(
               contentPadding: EdgeInsets.zero,
               value: widget.masterEnabled,
-              activeThumbColor: const Color(0xFFFDE68A),
+              activeColor: const Color(0xFFFDE68A),
               onChanged: (v) {
                 widget.onMasterChanged(v);
                 setState(() {});
