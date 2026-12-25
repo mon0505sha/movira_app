@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a80aa23] - 2026-12-25 18:29:33 IST
+
+### Progression Summary
+- Configured the complete Android release setup in `flutter-ui/` (`pubspec.yaml`, `android/app/build.gradle`, `AndroidManifest.xml`, `MainActivity.kt`, `launch_background.xml`, `styles.xml`, `key.properties.example`) with app name **MOVIRA**, package ID `com.movira.folkdance`, version `1.0.0+1`, official app icon & splash screen assets, permissions (`INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`, `POST_NOTIFICATIONS`), `movira://` deep-link intent filter, and signed release configuration.
+- Added `.github/workflows/android-release.yml` to automatically build and upload signed release **APK** (`app-release.apk`) and Play Store **AAB** (`app-release.aab`) artifacts on GitHub Actions (`5789efe` -> `ff75901` -> `a80aa23`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [5789efe] - 2026-12-25 18:26:16 IST
 
 ### Progression Summary
