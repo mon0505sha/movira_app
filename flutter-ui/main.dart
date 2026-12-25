@@ -310,6 +310,7 @@ class _MoviraShellState extends State<MoviraShell> {
         savedIds: _saved,
         onOpenDance: _openDetail,
         isGuest: !widget.authController.isAuthenticated,
+        userEmail: widget.authController.user.email,
         onRequestAuth: widget.onRequestAuth,
       ),
       MoviraProfileScreen(

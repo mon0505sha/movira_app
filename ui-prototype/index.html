@@ -2506,14 +2506,15 @@
             </div>
           </section>
 
-          <!-- 7. SAVED -->
-          <section class="screen" id="screen-saved" aria-label="Saved">
+          <!-- 7. MY COLLECTIONS (ACCOUNT-SYNCED) -->
+          <section class="screen" id="screen-saved" aria-label="My Collections">
             <div class="screen-pad">
-              <h2 class="display-font" style="margin:2px 0 4px; font-size:23px; color:var(--purple-deep);">Collection</h2>
-              <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">Your bookmarked dances and curated paths</p>
-              <div class="tab-bar" style="grid-template-columns:1fr 1fr;">
-                <button class="tab-btn active" id="savedTabDances" onclick="setSavedTab('dances')">Saved Dances</button>
-                <button class="tab-btn" id="savedTabPaths" onclick="setSavedTab('paths')">Learning Paths</button>
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <div>
+                  <h2 class="display-font" style="margin:2px 0 3px; font-size:23px; color:var(--purple-deep);">My Collections</h2>
+                  <p style="margin:0; font-size:12.5px; color:var(--muted);">Dances, videos, tutorials, articles &amp; cultural facts</p>
+                </div>
+                <button onclick="colCreatePrompt()" style="padding:7px 11px; border-radius:12px; border:0; background:#22083D; color:#fde68a; font-size:11.5px; font-weight:800; cursor:pointer; flex-shrink:0;">+ New</button>
               </div>
               <div id="savedBody"></div>
             </div>
@@ -5168,53 +5169,141 @@
       renderSaved();
     }
 
+    function getAccountSyncKey() {
+      const id = (state.user && state.user.email) ? state.user.email.toLowerCase() : 'guest';
+      return 'movira_collections_' + id;
+    }
+    function loadAccountCollections() {
+      const raw = localStorage.getItem(getAccountSyncKey());
+      if (raw) { try { return JSON.parse(raw); } catch (_) {} }
+      return [
+        {
+          id: 'col_fav',
+          name: 'Favourite Dances & Videos',
+          items: [
+            { id: 'c_garba', type: 'Dance', title: 'Garba', sub: 'Gujarat, India · Navratri Circle Dance', danceId: 'garba' },
+            { id: 'c_flam_v', type: 'Video', title: 'Seville Tablao Flamenco Showcase', sub: 'YouTube · Cultural Showcase (04:10)', danceId: 'flamenco' },
+            { id: 'c_lav_t', type: 'Tutorial', title: 'Lavani Dholki & Nauvari Tutorial', sub: 'Intermediate · 3 Steps · Maharashtra', danceId: 'lavani' }
+          ]
+        },
+        {
+          id: 'col_cult',
+          name: 'Articles & Cultural Facts',
+          items: [
+            { id: 'c_unesco', type: 'Article', title: 'UNESCO Intangible Heritage Folk Dances', sub: 'Garba (2023), Kalbelia (2010), Flamenco (2010), Tango (2009)', danceId: 'kalbelia' },
+            { id: 'c_kathak', type: 'Fact', title: 'Kathak Tatkar & Flamenco Zapateado', sub: 'Shared Romani–Andalusian percussive footwork lineage', danceId: 'flamenco' }
+          ]
+        }
+      ];
+    }
+    function saveAccountCollections(cols) {
+      localStorage.setItem(getAccountSyncKey(), JSON.stringify(cols));
+      state.colSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    function colCreatePrompt() {
+      if (!state.user.authenticated) { openAuthScreen('signup'); return; }
+      const name = prompt('Enter new collection name:');
+      if (!name || !name.trim()) return;
+      const cols = loadAccountCollections();
+      cols.push({ id: 'col_' + Date.now(), name: name.trim(), items: [] });
+      state.activeColIdx = cols.length - 1;
+      saveAccountCollections(cols);
+      showToast('Collection created & synced');
+      renderSaved();
+    }
+    function colRenamePrompt(idx) {
+      const cols = loadAccountCollections();
+      const c = cols[idx]; if (!c) return;
+      const name = prompt('Rename collection:', c.name);
+      if (!name || !name.trim()) return;
+      c.name = name.trim();
+      saveAccountCollections(cols);
+      showToast('Collection renamed & synced');
+      renderSaved();
+    }
+    function colRemoveItem(colIdx, itemId) {
+      const cols = loadAccountCollections();
+      cols[colIdx].items = cols[colIdx].items.filter(x => x.id !== itemId);
+      saveAccountCollections(cols);
+      showToast('Removed & synced across devices');
+      renderSaved();
+    }
+    function colQuickAdd(colIdx, danceId, type) {
+      const cols = loadAccountCollections();
+      const d = DANCES.find(x => x.id === danceId) || DANCES[0];
+      const id = type.toLowerCase() + '_' + d.id;
+      if (!cols[colIdx].items.some(x => x.id === id)) {
+        cols[colIdx].items.unshift({
+          id, type,
+          title: type === 'Fact' ? `${d.name} Cultural Fact` : (type === 'Article' ? `${d.name} Heritage Guide` : d.name),
+          sub: `${d.origin} · ${d.category}`,
+          danceId: d.id
+        });
+        saveAccountCollections(cols);
+        showToast(`Saved ${type} to ${cols[colIdx].name}`);
+      }
+      renderSaved();
+    }
+    function colSyncNow() {
+      saveAccountCollections(loadAccountCollections());
+      showToast(`Synced to ${state.user.email || 'account'} across devices`);
+      renderSaved();
+    }
+
     function renderSaved() {
       const body = document.getElementById('savedBody');
       if (!state.user.authenticated) {
         body.innerHTML = `<div class="chart-card" style="text-align:center; padding:32px 20px;">
-          <h3 class="display-font" style="margin:0 0 6px; font-size:18px; color:var(--purple-deep);">Save Your Favorites</h3>
-          <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted); line-height:1.5;">You're browsing as a guest. Sign in or create a free account to bookmark folk dances and unlock learning paths.</p>
+          <h3 class="display-font" style="margin:0 0 6px; font-size:18px; color:var(--purple-deep);">Sync Your Collections</h3>
+          <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted); line-height:1.5;">You're browsing as a guest. Sign in or create an account to organize custom collections and sync saved dances, videos, tutorials, articles &amp; facts across devices.</p>
           <button class="btn-primary" style="width:100%;" onclick="openAuthScreen('signup')">Sign In / Create Account</button>
         </div>`;
         return;
       }
-      if (state.savedTab === 'dances') {
-        const list = DANCES.filter(d => state.saved.has(d.id));
-        body.innerHTML = list.length ? list.map(d => `
-          <div class="dance-row" onclick="openDance('${d.id}')">
-            <div class="dance-row-thumb" style="background:${d.grad};"><div style="transform:scale(0.5);">${ARTWORKS[d.art]('#FDE68A')}</div></div>
-            <div style="flex:1;">
-              <div style="font-size:15px; font-weight:800; color:var(--purple-deep);">${d.name}</div>
-              <div style="font-size:12px; color:var(--muted);">${d.origin} · ${d.duration}</div>
-            </div>
-            <button class="icon-btn saved" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Remove">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
-            </button>
+      const cols = loadAccountCollections();
+      const idx = Math.min(state.activeColIdx || 0, cols.length - 1);
+      const col = cols[idx];
+      const tFilter = state.colTypeFilter || 'All';
+      const items = tFilter === 'All' ? col.items : col.items.filter(x => x.type === tFilter);
+      const syncTime = state.colSyncedAt || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      body.innerHTML = `
+        <div style="background:var(--grad-hero); border-radius:18px; padding:11px 13px; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+          <div style="min-width:0;">
+            <div style="font-size:11.5px; font-weight:800;">☁ Synced to ${state.user.email || 'Account'}</div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.78);">Synced across devices · ${syncTime}</div>
           </div>
-        `).join('') : `<div style="text-align:center; padding:44px 20px; color:var(--muted);">
-          <p style="font-size:14px; font-weight:700; color:var(--purple-deep); margin:0 0 6px;">No saved dances yet</p>
-          <p style="font-size:12px; margin:0 0 16px;">Bookmark any dance to keep it ready here.</p>
-          <button class="btn-primary" onclick="goScreen('discover')">Explore Dances</button>
-        </div>`;
-      } else {
-        body.innerHTML = `
-          <div class="chart-card" style="cursor:pointer;" onclick="openDance('garba')">
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-              <strong style="color:var(--purple-deep);">South Asian Classics</strong>
-              <span style="font-size:12px; font-weight:800; color:var(--violet-main);">60%</span>
+          <button onclick="colSyncNow()" style="padding:5px 10px; border-radius:99px; border:0; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800; cursor:pointer; flex-shrink:0;">Sync Now</button>
+        </div>
+        <div class="chip-strip" style="margin-bottom:8px;">
+          ${cols.map((c, i) => `<button class="chip ${i === idx ? 'active' : ''}" onclick="state.activeColIdx=${i}; renderSaved();">${c.name} (${c.items.length})</button>`).join('')}
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <strong style="font-size:14.5px; color:var(--purple-deep);">${col.name}</strong>
+          <button onclick="colRenamePrompt(${idx})" style="background:none; border:0; color:var(--violet-main); font-size:11.5px; font-weight:800; cursor:pointer;">✎ Rename</button>
+        </div>
+        <div class="chip-strip" style="margin-bottom:12px;">
+          ${['All', 'Dance', 'Video', 'Tutorial', 'Article', 'Fact'].map(t => `<button class="chip ${tFilter === t ? 'active' : ''}" onclick="state.colTypeFilter='${t}'; renderSaved();">${t}</button>`).join('')}
+        </div>
+        ${items.length ? items.map(it => `
+          <div class="dance-row" style="align-items:flex-start;" onclick="${it.danceId ? `openDance('${it.danceId}')` : ''}">
+            <div style="width:38px; height:38px; border-radius:12px; background:var(--lavender-soft); color:var(--violet-main); display:grid; place-items:center; font-weight:800; font-size:14px; flex-shrink:0;">${it.type[0]}</div>
+            <div style="flex:1; min-width:0;">
+              <span style="padding:2px 6px; border-radius:6px; background:var(--lavender-soft); color:var(--violet-main); font-size:10px; font-weight:800;">${it.type}</span>
+              <div style="font-size:14px; font-weight:800; color:var(--purple-deep); margin-top:2px;">${it.title}</div>
+              <div style="font-size:11.5px; color:var(--muted);">${it.sub}</div>
             </div>
-            <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Garba · Bhangra · Folk Footwork</p>
-            <div style="height:8px; background:var(--lavender-soft); border-radius:99px; overflow:hidden;"><div style="width:60%; height:100%; background:var(--grad-accent); border-radius:99px;"></div></div>
+            <button class="icon-btn" onclick="event.stopPropagation(); colRemoveItem(${idx}, '${it.id}')" aria-label="Remove item" title="Remove">✕</button>
           </div>
-          <div class="chart-card" style="cursor:pointer;" onclick="openDance('flamenco')">
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-              <strong style="color:var(--purple-deep);">World Festival Energy</strong>
-              <span style="font-size:12px; font-weight:800; color:var(--violet-main);">25%</span>
+        `).join('') : `
+          <div class="chart-card" style="text-align:center; padding:20px;">
+            <strong style="color:var(--purple-deep); font-size:13.5px;">No items here yet</strong>
+            <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+              <button class="chip" onclick="colQuickAdd(${idx}, 'bhangra', 'Dance')">+ Bhangra Dance</button>
+              <button class="chip" onclick="colQuickAdd(${idx}, 'hula', 'Fact')">+ Hula Cultural Fact</button>
             </div>
-            <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Flamenco · Kpanlogo · Folklórico</p>
-            <div style="height:8px; background:var(--lavender-soft); border-radius:99px; overflow:hidden;"><div style="width:25%; height:100%; background:var(--grad-accent); border-radius:99px;"></div></div>
-          </div>`;
-      }
+          </div>
+        `}`;
     }
 
     function renderProfile() {
