@@ -292,3 +292,45 @@ class DanceGridCard extends StatelessWidget {
     );
   }
 }
+
+class MoviraDanceArtwork extends StatelessWidget {
+  const MoviraDanceArtwork({
+    super.key,
+    required this.artworkKey,
+    this.size = 64,
+  });
+
+  final String artworkKey;
+  final double size;
+
+  static const Map<String, IconData> _icons = {
+    'lotus': Icons.spa_rounded,
+    'dhol': Icons.music_note_rounded,
+    'fan': Icons.auto_awesome_rounded,
+    'waves': Icons.waves_rounded,
+    'duo': Icons.favorite_rounded,
+    'shield': Icons.shield_rounded,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = _icons[artworkKey] ?? Icons.auto_awesome_rounded;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white.withValues(alpha: 0.14),
+        border: Border.all(
+          color: const Color(0xFFFDE68A).withValues(alpha: 0.45),
+          width: 1.5,
+        ),
+      ),
+      child: Icon(
+        icon,
+        size: size * 0.52,
+        color: const Color(0xFFFDE68A),
+      ),
+    );
+  }
+}

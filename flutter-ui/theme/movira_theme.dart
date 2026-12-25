@@ -18,6 +18,12 @@ class MoviraColors {
   static const Color ink = Color(0xFF1E0B36);
   static const Color muted = Color(0xFF6C5A82);
 
+  // Semantic aliases used across feature screens
+  static const Color royalViolet = imperialViolet;
+  static const Color lavenderSoft = softLavender;
+  static const Color borderTint = lavenderBorder;
+  static const Color slateMuted = muted;
+
   static const LinearGradient heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
