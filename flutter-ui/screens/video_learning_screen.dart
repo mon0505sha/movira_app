@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
@@ -61,6 +62,8 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
   Timer? _timer;
   bool _isPlaying = false;
   double _speed = 1.0;
+  double _volume = 0.85;
+  bool _muted = false;
   bool _subtitlesOn = true;
   bool _isFullScreen = false;
   int _elapsed = 0;
@@ -759,28 +762,44 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
                 ),
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  MoviraDanceArtwork(
-                    artworkKey: _active.dance.artworkKey,
-                    size: fullScreen ? 150 : 105,
-                  ),
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.45),
-                      shape: BoxShape.circle,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Stack(
+                  fit: StackFit.expand,
+                  alignment: Alignment.center,
+                  children: [
+                    Image.network(
+                      _active.dance.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Center(
+                        child: MoviraDanceArtwork(
+                          artworkKey: _active.dance.artworkKey,
+                          size: fullScreen ? 150 : 105,
+                        ),
+                      ),
                     ),
-                    child: Icon(
-                      _isPlaying
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
-                      color: Colors.white,
-                      size: 34,
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.28),
+                      ),
                     ),
-                  ),
+                    Center(
+                      child: Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.55),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          _isPlaying
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          color: Colors.white,
+                          size: 34,
+                        ),
+                      ),
+                    ),
                   if (_subtitlesOn)
                     Positioned(
                       left: 12,
@@ -914,6 +933,91 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
                         ),
                       ),
                     ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          // Volume Control Bar + Direct YouTube & Cultural Music Buttons
+          Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => _muted = !_muted),
+                icon: Icon(
+                  (_muted || _volume == 0)
+                      ? Icons.volume_off_rounded
+                      : Icons.volume_up_rounded,
+                  color: const Color(0xFFFDE68A),
+                  size: 20,
+                ),
+              ),
+              Expanded(
+                child: Slider(
+                  value: _muted ? 0.0 : _volume,
+                  min: 0.0,
+                  max: 1.0,
+                  activeColor: const Color(0xFFFDE68A),
+                  inactiveColor: Colors.white24,
+                  onChanged: (v) => setState(() {
+                    _volume = v;
+                    _muted = v == 0;
+                  }),
+                ),
+              ),
+              Text(
+                '${((_muted ? 0 : _volume) * 100).round()}%',
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    await launchUrl(
+                      Uri.parse(_active.video.youtubeSearchUrl),
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFDC2626),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                  icon: const Icon(Icons.ondemand_video_rounded, size: 16),
+                  label: const Text(
+                    'Watch on YouTube',
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () async {
+                    final q = Uri.encodeComponent(
+                        '${_active.dance.name} ${_active.dance.music} traditional folk music');
+                    await launchUrl(
+                      Uri.parse(
+                          'https://www.youtube.com/results?search_query=$q'),
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFFFDE68A),
+                    side: const BorderSide(color: Color(0xFFFDE68A)),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                  icon: const Icon(Icons.music_note_rounded, size: 16),
+                  label: const Text(
+                    'Topic Music',
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),

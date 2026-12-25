@@ -73,7 +73,7 @@ jobs:
 
           "$ZIPALIGN" -f -p 4 \
             build/app/outputs/flutter-apk/app-release.apk \
-            MOVIRA-v1.0.2-aligned.apk
+            MOVIRA-v1.0.3-aligned.apk
 
           "$APKSIGNER" sign \
             --ks android/movira-release-key.jks \
@@ -83,39 +83,39 @@ jobs:
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
-            --out MOVIRA-v1.0.2-release.apk \
-            MOVIRA-v1.0.2-aligned.apk
+            --out MOVIRA-v1.0.3-release.apk \
+            MOVIRA-v1.0.3-aligned.apk
 
-          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.2-release.apk
-          "$AAPT" dump badging MOVIRA-v1.0.2-release.apk | head -n 10
+          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.3-release.apk
+          "$AAPT" dump badging MOVIRA-v1.0.3-release.apk | head -n 10
 
       - name: Sign Release AAB
         working-directory: movira_build
         run: |
-          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.2-release.aab
+          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.3-release.aab
           jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore android/movira-release-key.jks \
             -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
             -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-            MOVIRA-v1.0.2-release.aab movira_release
+            MOVIRA-v1.0.3-release.aab movira_release
 
       - name: Upload APK & AAB Workflow Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: movira-android-release-v1.0.2
+          name: movira-android-release-v1.0.3
           path: |
-            movira_build/MOVIRA-v1.0.2-release.apk
-            movira_build/MOVIRA-v1.0.2-release.aab
+            movira_build/MOVIRA-v1.0.3-release.apk
+            movira_build/MOVIRA-v1.0.3-release.aab
 
       - name: Publish GitHub Release with Direct APK & AAB Links
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: MOVIRA v1.0.2 Signed Android Release
+          tag_name: v1.0.3
+          name: MOVIRA v1.0.3 Signed Android Release
           body: |
-            Clean-install signed release APK and Play Store AAB for **MOVIRA** (`com.movira.app`, version `1.0.2+2`).
-            - Tap **MOVIRA-v1.0.2-release.apk** below to download and install directly on Android.
-            - Use **MOVIRA-v1.0.2-release.aab** for Google Play Console publishing.
+            Signed release APK and Play Store AAB for **MOVIRA** (`com.movira.app`, version `1.0.3+3`) with real dance photos, visible Volume controls, YouTube video launch, and traditional music links.
+            - Tap **MOVIRA-v1.0.3-release.apk** below to download and install on Android.
+            - Use **MOVIRA-v1.0.3-release.aab** for Google Play Console publishing.
           files: |
-            movira_build/MOVIRA-v1.0.2-release.apk
-            movira_build/MOVIRA-v1.0.2-release.aab
+            movira_build/MOVIRA-v1.0.3-release.apk
+            movira_build/MOVIRA-v1.0.3-release.aab

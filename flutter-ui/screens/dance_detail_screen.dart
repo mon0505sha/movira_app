@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
@@ -104,8 +105,27 @@ class MoviraDetailScreen extends StatelessWidget {
                       ),
                     ),
                     child: Stack(
+                      fit: StackFit.expand,
                       alignment: Alignment.center,
                       children: [
+                        Image.network(
+                          dance.imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) =>
+                              const Center(child: MoviraEmblem(size: 126)),
+                        ),
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.black.withValues(alpha: 0.22),
+                                dance.gradientColors.first.withValues(alpha: 0.72),
+                              ],
+                            ),
+                          ),
+                        ),
                         Container(
                           width: 210,
                           height: 210,
@@ -912,6 +932,8 @@ class _InAppVideoPlayerSheet extends StatefulWidget {
 class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
   bool _playing = true;
   double _speed = 1.0;
+  double _volume = 0.85;
+  bool _muted = false;
   int _sec = 0;
   Timer? _timer;
 
@@ -1077,7 +1099,42 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => _muted = !_muted),
+                icon: Icon(
+                  (_muted || _volume == 0)
+                      ? Icons.volume_off_rounded
+                      : Icons.volume_up_rounded,
+                  color: const Color(0xFFFDE68A),
+                ),
+              ),
+              Expanded(
+                child: Slider(
+                  value: _muted ? 0.0 : _volume,
+                  min: 0.0,
+                  max: 1.0,
+                  activeColor: const Color(0xFFFDE68A),
+                  inactiveColor: Colors.white24,
+                  onChanged: (v) => setState(() {
+                    _volume = v;
+                    _muted = v == 0;
+                  }),
+                ),
+              ),
+              Text(
+                '${((_muted ? 0 : _volume) * 100).round()}%',
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
           Row(
             children: [
               IconButton.filled(
@@ -1090,7 +1147,26 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
                     ? Icons.pause_rounded
                     : Icons.play_arrow_rounded),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    final uri = Uri.parse(widget.video.youtubeSearchUrl);
+                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFDC2626),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                  icon: const Icon(Icons.ondemand_video_rounded, size: 18),
+                  label: const Text(
+                    'Watch on YouTube',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
               Expanded(
                 child: FilledButton(
                   onPressed: widget.onOpenStudio,
@@ -1100,19 +1176,32 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: const Text(
-                    'Open Full Practice Studio',
-                    style: TextStyle(fontWeight: FontWeight.w800),
+                    'Practice Studio',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 6),
-          Text(
-            'YouTube link ready: ${widget.video.youtubeSearchUrl}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Colors.white54, fontSize: 11),
+          InkWell(
+            onTap: () async {
+              final q = Uri.encodeComponent('${widget.dance.name} ${widget.dance.music} traditional folk music');
+              await launchUrl(
+                Uri.parse('https://www.youtube.com/results?search_query=$q'),
+                mode: LaunchMode.externalApplication,
+              );
+            },
+            child: Text(
+              '♪ Listen to Traditional ${widget.dance.name} Music (${widget.dance.music}) ↗',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Color(0xFFFDE68A),
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ],
       ),

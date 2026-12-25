@@ -61,6 +61,7 @@ class FolkDance {
     this.isFeatured = false,
     this.artworkKey = 'lotus',
     this.kathakComparison,
+    this.photoUrl,
   });
 
   final String id;
@@ -94,6 +95,30 @@ class FolkDance {
   final bool isFeatured;
   final String artworkKey;
   final String? kathakComparison;
+  final String? photoUrl;
+
+  static const Map<String, String> _defaultPhotos = {
+    'garba': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Garba_Dance_Gujarat.jpg/640px-Garba_Dance_Gujarat.jpg',
+    'bhangra': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Bhangra_dance.jpg/640px-Bhangra_dance.jpg',
+    'ghoomar': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ghoomar_dance.jpg/640px-Ghoomar_dance.jpg',
+    'bihu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Bihu_dance_Assam.jpg/640px-Bihu_dance_Assam.jpg',
+    'lavani': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Lavani_Dance.jpg/640px-Lavani_Dance.jpg',
+    'kalbelia': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kalbelia_dance_Rajasthan.jpg/640px-Kalbelia_dance_Rajasthan.jpg',
+    'theyyam': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Theyyam_Kerala.jpg/640px-Theyyam_Kerala.jpg',
+    'flamenco': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Flamenco_dance_Seville.jpg/640px-Flamenco_dance_Seville.jpg',
+    'irish_dance': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Irish_step_dance.jpg/640px-Irish_step_dance.jpg',
+    'hula': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hula_dancers_Hawaii.jpg/640px-Hula_dancers_Hawaii.jpg',
+    'tango': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Tango_Buenos_Aires.jpg/640px-Tango_Buenos_Aires.jpg',
+    'samba': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Samba_Rio_Carnival.jpg/640px-Samba_Rio_Carnival.jpg',
+    'hopak': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Hopak_Virsky.jpg/640px-Hopak_Virsky.jpg',
+    'dragon_dance': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Chinese_Dragon_Dance.jpg/640px-Chinese_Dragon_Dance.jpg',
+    'haka': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Maori_Haka.jpg/640px-Maori_Haka.jpg',
+  };
+
+  String get imageUrl =>
+      photoUrl ??
+      _defaultPhotos[id] ??
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Garba_Dance_Gujarat.jpg/640px-Garba_Dance_Gujarat.jpg';
 
   static const Map<String, String> _countryFlags = {
     'India': '🇮🇳',

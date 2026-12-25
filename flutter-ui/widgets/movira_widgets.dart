@@ -182,8 +182,26 @@ class DanceGridCard extends StatelessWidget {
                   ),
                 ),
                 child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    const Center(child: MoviraEmblem(size: 74)),
+                    Image.network(
+                      dance.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) =>
+                          const Center(child: MoviraEmblem(size: 74)),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.12),
+                            Colors.black.withValues(alpha: 0.45),
+                          ],
+                        ),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       right: 8,
@@ -298,10 +316,12 @@ class MoviraDanceArtwork extends StatelessWidget {
     super.key,
     required this.artworkKey,
     this.size = 64,
+    this.imageUrl,
   });
 
   final String artworkKey;
   final double size;
+  final String? imageUrl;
 
   static const Map<String, IconData> _icons = {
     'lotus': Icons.spa_rounded,

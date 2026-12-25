@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
@@ -16,6 +17,8 @@ class _MoviraPracticeScreenState extends State<MoviraPracticeScreen>
   late final AnimationController _pulse;
   int _step = 0;
   double _speed = 1.0;
+  double _volume = 0.85;
+  bool _muted = false;
   bool _playing = false;
 
   @override
@@ -113,15 +116,22 @@ class _MoviraPracticeScreenState extends State<MoviraPracticeScreen>
                           ],
                         );
                       },
-                      child: Container(
-                        width: 150,
-                        height: 150,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white.withValues(alpha: 0.1),
-                          border: Border.all(color: Colors.white24),
+                      child: ClipOval(
+                        child: Container(
+                          width: 150,
+                          height: 150,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withValues(alpha: 0.1),
+                            border: Border.all(color: Colors.white24),
+                          ),
+                          child: Image.network(
+                            widget.dance.imageUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) =>
+                                const Center(child: MoviraEmblem(size: 86)),
+                          ),
                         ),
-                        child: const Center(child: MoviraEmblem(size: 86)),
                       ),
                     ),
                   ),
@@ -187,7 +197,47 @@ class _MoviraPracticeScreenState extends State<MoviraPracticeScreen>
                           );
                         }).toList(),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          IconButton(
+                            onPressed: () => setState(() => _muted = !_muted),
+                            icon: Icon(
+                              (_muted || _volume == 0)
+                                  ? Icons.volume_off_rounded
+                                  : Icons.volume_up_rounded,
+                              color: MoviraColors.imperialViolet,
+                            ),
+                          ),
+                          Expanded(
+                            child: Slider(
+                              value: _muted ? 0.0 : _volume,
+                              min: 0.0,
+                              max: 1.0,
+                              activeColor: MoviraColors.imperialViolet,
+                              onChanged: (v) => setState(() {
+                                _volume = v;
+                                _muted = v == 0;
+                              }),
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: 'Play Topic Music',
+                            onPressed: () async {
+                              final q = Uri.encodeComponent(
+                                  '${widget.dance.name} ${widget.dance.music} folk music');
+                              await launchUrl(
+                                Uri.parse(
+                                    'https://www.youtube.com/results?search_query=$q'),
+                                mode: LaunchMode.externalApplication,
+                              );
+                            },
+                            icon: const Icon(Icons.music_note_rounded,
+                                color: MoviraColors.deepPurple),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
