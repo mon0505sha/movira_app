@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5c5eb52] - 2026-12-25 20:58:00 IST
+
+### Progression Summary
+- Diagnosed the `v1.0.0` APK install failure (`App not installed as package appears to be invalid`): the APK had been signed with `Android Debug` because `flutter create`'s default Gradle config bypassed `key.properties`.
+- Updated `.github/workflows/android-release.yml` to run `zipalign -f -p 4`, sign with `apksigner` (`--v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true`) using the MOVIRA release keystore (`CN=MOVIRA, O=MOVIRA Heritage`), verify via `apksigner verify --verbose`, sign the AAB with `jarsigner`, and publish `v1.0.1` (`405e292` -> `ba6d867` -> `5c5eb52`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [405e292] - 2026-12-25 20:40:00 IST
 
 ### Progression Summary
