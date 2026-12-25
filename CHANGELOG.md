@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0cebead] - 2026-12-25 18:38:00 IST
+
+### Progression Summary
+- Fixed `SwitchListTile.activeColor` compatibility in `flutter-ui/screens/notifications_screen.dart` for Flutter 3.27.x.
+- Updated `.github/workflows/android-release.yml` to assemble a clean Flutter Android build directory (`movira_build`), generate the signed `MOVIRA-v1.0.0-release.apk` and `MOVIRA-v1.0.0-release.aab`, and publish them to GitHub Releases (`v1.0.0`) with direct download links (`a80aa23` -> `9a92267` -> `0cebead`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [a80aa23] - 2026-12-25 18:29:33 IST
 
 ### Progression Summary
