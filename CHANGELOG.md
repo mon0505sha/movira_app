@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [419f749] - 2026-12-25 12:00:00 IST
+
+- **Progression**: `90f2db3` --> `ebf0a96` --> `419f749`
+- **Old Commit Hash**: `90f2db3`
+- **New Commit Hash**: `419f749`
+- **Timestamp (IST)**: `2026-12-25 12:00:00 IST`
+- **Commit Message**: `feat(search): add global search across dance, state, country, culture, costume, music and category`
+
+### Progression Summary
+Added `culture`, `costume`, and `music` fields to all 12 folk dances in `flutter-ui/models/folk_dance.dart` and `ui-prototype/index.html`.
+Created `flutter-ui/models/global_search.dart` (`MoviraGlobalSearchEngine`) with multi-token, weighted relevance scoring, field-scope filtering (`All Fields`, `Dance`, `State`, `Country`, `Culture`, `Costume`, `Music`, `Category`), live deduplicated suggestions, and matched-field snippet attribution.
+Created `flutter-ui/screens/global_search_screen.dart` and wired quick Global Search triggers from Home and Explore, reusing the shared engine inside `discover_screen.dart` and syncing the full Global Search UI into `ui-prototype/index.html`.
+Total change: 7 files changed (2 new files, +1,051 / -105 lines). Verified JS syntax and live ranking across all 7 requested search fields via Node.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains newer session logs dated `2026-12-24__18-44-40.log` (80 B), `2026-12-25__11-43-53.log` (118 B), and the newest `2026-12-25__11-52-21.log` (0 B).
+The latest log `11-52-21.log` is empty at commit time while earlier logs stay local and untracked per `.gitignore`.
+Raw keylog contents are intentionally omitted to avoid exposing personal typing or credentials.
+
+---
+
 ## [90f2db3] - 2026-12-24 14:49:00 IST
 
 - **Progression**: `5f5382b` --> `3d869fe` --> `90f2db3`
