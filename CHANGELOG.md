@@ -4,6 +4,17 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5e37d9f] - 2026-12-25 21:15:00 IST
+
+### Progression Summary
+- Fixed `ANDROID_HOME` fallback (`/usr/local/lib/android/sdk`) in `.github/workflows/android-release.yml` so `zipalign` and `apksigner` locate Android `build-tools` on `ubuntu-latest` (`5c5eb52` -> `0b77f95` -> `5e37d9f`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [5c5eb52] - 2026-12-25 20:58:00 IST
 
 ### Progression Summary
