@@ -2105,6 +2105,17 @@
                 <button id="homeSearchClear" style="display:none; border:none; background:none; color:var(--muted); font-weight:800; cursor:pointer;" onclick="state.homeQuery=''; document.getElementById('homeSearch').value=''; renderHome();" aria-label="Clear search">✕</button>
               </div>
 
+              <!-- Dedicated Indian Folk Heritage Banner -->
+              <div onclick="goScreen('india')" style="background:linear-gradient(135deg,#2E1065,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(46,16,101,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🪷</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">INDIAN FOLK HERITAGE</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Explore State-Wise Dances</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bhangra, Garba, Lavani, Kalbelia, Theyyam, Kummi &amp; more</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
               <!-- Featured Folk Dances Carousel (India & World) -->
               <div class="section-head">
                 <h3>Featured · India &amp; World</h3>
@@ -2143,6 +2154,28 @@
               </div>
 
               <div id="homeResultsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 3B. INDIAN FOLK DANCES (STATE-WISE) -->
+          <section class="screen" id="screen-india" aria-label="Indian Folk Dances">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 22px; border-radius:0 0 30px 30px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="indiaBadge" style="padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11.5px; font-weight:800;">16 Traditions · 11 States</span>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:24px;">Indian Folk Dances</h2>
+              <p style="margin:4px 0 0; font-size:12.5px; color:rgba(245,242,255,0.86);">Organized state-wise with cultural history, costumes &amp; videos</p>
+            </div>
+            <div class="screen-pad">
+              <div class="search-box" style="margin-bottom:12px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="indiaSearch" type="search" placeholder="Search Garba, Lavani, Kalbelia, Kerala…" oninput="state.indiaQuery=this.value; renderIndia();" />
+              </div>
+              <div class="chip-strip" id="indiaStateChips" style="margin-bottom:16px;"></div>
+              <div id="indiaGroupedBody"></div>
             </div>
           </section>
 
@@ -2686,6 +2719,137 @@
           { title: 'Miudinho Footwork', desc: 'Shuffle light quick steps close to the ground.' },
           { title: 'Hip Pulse Sync', desc: 'Isolate hips gently with relaxed shoulders.' }
         ]
+      },
+      {
+        id: 'lavani', name: 'Lavani', country: 'India', state: 'Maharashtra', region: 'South Asia', category: 'Festival',
+        culture: 'Marathi Dholki & Tamasha Heritage', costume: '9-Yard Nauvari Kashta Saree, Gajra & Kolhapuri Jewellery', musicInstr: 'Dholki, Harmonium, Tabla & Ghungroo',
+        origin: 'Maharashtra, India', featured: true, level: 'Intermediate', duration: '19 min', bpm: 130, rating: '4.9', art: 'fan',
+        shortDesc: 'Expressive Marathi rhythm pairing rapid dholki beats with dramatic abhinaya.',
+        grad: 'linear-gradient(135deg, #4A044E 0%, #701A75 56%, #8B5CF6 100%)',
+        story: 'Named from "Lavanya" (beauty), Lavani blends fierce rhythmic footwork, expressive eye glances, and witty Marathi folk poetry.',
+        music: 'Anchored by crisp dholki improvisations and expressive Marathi vocals.',
+        steps: [
+          { title: 'Nauvari Pallu Set', desc: 'Hold saree edge cleanly with lifted chin and poised shoulders.' },
+          { title: 'Dholki Heel Tatkar', desc: 'Strike crisp alternating heel beats in sync with the dholki.' },
+          { title: 'Chandrakor Glance', desc: 'Coordinate expressive eye and eyebrow accents on beat 4.' }
+        ]
+      },
+      {
+        id: 'dandiya_raas', name: 'Dandiya Raas', country: 'India', state: 'Gujarat', region: 'South Asia', category: 'Devotional',
+        culture: 'Gujarati & Saurashtra Krishna Lila', costume: 'Embroidered Kediyu, Chaniya Choli & Painted Wooden Dandiyas', musicInstr: 'Dhol, Shehnai, Dholak & Stick Clacks',
+        origin: 'Gujarat, India', featured: false, level: 'Beginner', duration: '17 min', bpm: 136, rating: '4.9', art: 'drum',
+        shortDesc: 'Sparkling Navratri stick-dance performed in synchronized partner circles.',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #5B21B6 56%, #A855F7 100%)',
+        story: 'Celebrated alongside Garba during Navratri, Dandiya Raas dramatizes the joyful rhythmic mock-battle of Goddess Durga.',
+        music: 'Crisp wooden stick clicks locked tightly with fast Gujarati dhol grooves.',
+        steps: [
+          { title: 'Four-Beat Stick Cross', desc: 'Strike right sticks high, left sticks low, then double tap.' },
+          { title: 'Partner Circle Swap', desc: 'Spin gracefully on beat 8 to meet the next partner.' }
+        ]
+      },
+      {
+        id: 'kalbelia', name: 'Kalbelia', country: 'India', state: 'Rajasthan', region: 'South Asia', category: 'Festival',
+        culture: 'Thar Desert Kalbelia Nomad Heritage', costume: 'Black Mirror-Worked Ghagra, Angrakhi & Silver Filigree', musicInstr: 'Poongi Windpipe, Khanjari, Dholak & Manjira',
+        origin: 'Rajasthan, India', featured: true, level: 'Advanced', duration: '21 min', bpm: 120, rating: '4.9', art: 'wave',
+        shortDesc: 'UNESCO-listed desert dance mimicking the hypnotic grace of a cobra.',
+        grad: 'linear-gradient(135deg, #1A0633 0%, #581C87 56%, #7C3AED 100%)',
+        story: 'Created by the nomadic Kalbelia community of Rajasthan, translating desert serpentine motion into dazzling acrobatics.',
+        music: 'Hypnotic poongi reed melodies driven by rapid khanjari tambourine rhythms.',
+        steps: [
+          { title: 'Serpentine Torso Wave', desc: 'Undulate ribs and shoulders smoothly without lifting heels.' },
+          { title: 'Thar Whirlwind Spin', desc: 'Spot a fixed point while spinning rapidly in the black ghagra.' }
+        ]
+      },
+      {
+        id: 'theyyam', name: 'Theyyam', country: 'India', state: 'Kerala', region: 'South Asia', category: 'Devotional',
+        culture: 'North Malabar Sacred Kaavu Tradition', costume: 'Towering Mudi Crown, Scarlet Silk & Intricate Face Paint', musicInstr: 'Chenda Drums, Elathalam Cymbals & Kuzhal Windpipe',
+        origin: 'Kerala, India', featured: false, level: 'Advanced', duration: '25 min', bpm: 116, rating: '4.9', art: 'fan',
+        shortDesc: 'Ancient sacred ritual theatre of North Kerala with towering crowns & chenda drums.',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #6B21A8 56%, #C026D3 100%)',
+        story: 'Derived from "Daivam" (God), Theyyam transforms the performer into a living deity blessing villages in sacred forest groves.',
+        music: 'Thundering chenda percussion ensembles and piercing kuzhal windpipes.',
+        steps: [
+          { title: 'Thottam Invocation Stance', desc: 'Ground feet wide with calm, commanding sacred posture.' },
+          { title: 'Chenda Cadence Step', desc: 'Step decisively in sync with rising chenda drum rolls.' }
+        ]
+      },
+      {
+        id: 'kummi', name: 'Kummi', country: 'India', state: 'Tamil Nadu', region: 'South Asia', category: 'Harvest',
+        culture: 'Tamil Pongal & Village Festival Tradition', costume: 'Bright Kanjeevaram Half-Saree, Pavadai & Jasmine Flowers', musicInstr: 'Hand Claps & Nattupura Kummi Padalgal Vocals',
+        origin: 'Tamil Nadu, India', featured: false, level: 'Beginner', duration: '14 min', bpm: 110, rating: '4.8', art: 'lotus',
+        shortDesc: 'Ancient Tamil circle dance driven purely by rhythmic clapping & folk songs.',
+        grad: 'linear-gradient(135deg, #2E1065 0%, #6D28D9 56%, #A78BFA 100%)',
+        story: 'One of Tamil Nadu’s oldest village dances, relying on synchronized hand claps and lyrical folk singing.',
+        music: 'Call-and-response Tamil Nattupura Padalgal melodies paced by crisp claps.',
+        steps: [
+          { title: 'Pongal Circle Sway', desc: 'Step diagonally right and left keeping knees bouncy.' },
+          { title: 'High-Low Clap Arc', desc: 'Clap low toward the earth then high toward the sky.' }
+        ]
+      },
+      {
+        id: 'kolattam', name: 'Kolattam', country: 'India', state: 'Tamil Nadu', region: 'South Asia', category: 'Festival',
+        culture: 'South Indian Stick-Dance Tradition', costume: 'Colorful Silk Pavadai, Temple Jewelry & Painted Kol Sticks', musicInstr: 'Thavil, Udukkai, Harmonium & Kol Stick Beats',
+        origin: 'Tamil Nadu, India', featured: false, level: 'Beginner', duration: '16 min', bpm: 126, rating: '4.8', art: 'drum',
+        shortDesc: 'Energetic South Indian stick dance weaving geometric patterns & crisp rhythms.',
+        grad: 'linear-gradient(135deg, #3B0764 0%, #7C3AED 56%, #8B5CF6 100%)',
+        story: 'From "Kol" (stick) and "Attam" (play), Kolattam unites villages in dazzling geometric stick-clapping patterns.',
+        music: 'Crisp wooden kol strikes anchored by thavil drums and folk chorus.',
+        steps: [
+          { title: 'Self-Strike Warmup', desc: 'Tap your own sticks twice then open outward on beat 3.' },
+          { title: 'Cross-Partner Beat', desc: 'Strike right-to-right then left-to-left with your partner.' }
+        ]
+      },
+      {
+        id: 'chhau', name: 'Chhau', country: 'India', state: 'West Bengal', region: 'South Asia', category: 'Festival',
+        culture: 'Purulia, Seraikela & Mayurbhanj Heritage', costume: 'Ornate Expressive Mask, Brocade Tunic & Towering Plumes', musicInstr: 'Dhol, Dhamsa Kettledrum, Shehnai & Jhumur',
+        origin: 'West Bengal, India', featured: false, level: 'Advanced', duration: '23 min', bpm: 130, rating: '4.9', art: 'fan',
+        shortDesc: 'UNESCO-listed martial-acrobatic mask dance dramatizing Indian epics.',
+        grad: 'linear-gradient(135deg, #1E1B4B 0%, #4C1D95 56%, #7C3AED 100%)',
+        story: 'Blending martial arts, temple storytelling, and soaring acrobatics to dramatize epics like the Ramayana.',
+        music: 'Thunderous dhamsa kettledrums paired with soaring shehnai melodies.',
+        steps: [
+          { title: 'Chauk Martial Stance', desc: 'Set a wide square knee bend with grounded heels.' },
+          { title: 'Ufli Aerial Leap', desc: 'Spring cleanly upward with arms framing a warrior arc.' }
+        ]
+      },
+      {
+        id: 'rouf', name: 'Rouf', country: 'India', state: 'Jammu & Kashmir', region: 'South Asia', category: 'Ceremonial',
+        culture: 'Kashmiri Eid & Spring Blossom Tradition', costume: 'Embroidered Pheran, Kasaba Headgear & Silver Jewellery', musicInstr: 'Kashmiri Choral Poetry & Tumbaknari',
+        origin: 'Jammu & Kashmir, India', featured: false, level: 'Beginner', duration: '13 min', bpm: 94, rating: '4.8', art: 'wave',
+        shortDesc: 'Graceful synchronized row dance celebrating spring blossoms & Eid in Kashmir.',
+        grad: 'linear-gradient(135deg, #312E81 0%, #5B21B6 56%, #A78BFA 100%)',
+        story: 'Performed in two facing rows with linked arms welcoming spring almond blossoms and Eid in Kashmir.',
+        music: 'Lyrical Kashmiri call-and-response chorus with soft tumbaknari beats.',
+        steps: [
+          { title: 'Linked Row Alignment', desc: 'Link arms gently behind shoulders in a straight line.' },
+          { title: 'Breeze Forward Glide', desc: 'Take two soft hopping steps forward on beat 1.' }
+        ]
+      },
+      {
+        id: 'dollu_kunitha', name: 'Dollu Kunitha', country: 'India', state: 'Karnataka', region: 'South Asia', category: 'Devotional',
+        culture: 'Karnataka Kuruba & Beereshwara Heritage', costume: 'Traditional White Dhoti, Black Sash & Decorated Dollu Drum', musicInstr: 'Dollu Drums, Taala Cymbals & Flute',
+        origin: 'Karnataka, India', featured: false, level: 'Intermediate', duration: '18 min', bpm: 136, rating: '4.8', art: 'drum',
+        shortDesc: 'Thunderous Karnataka drum-dance uniting martial stamina & acrobatic formations.',
+        grad: 'linear-gradient(135deg, #22083D 0%, #5B21B6 56%, #9333EA 100%)',
+        story: 'Named after the sacred "Dollu" percussion drum, blending synchronized drumming with athletic leaps.',
+        music: 'Deep synchronized dollu bass rolls accented by brass taala cymbals.',
+        steps: [
+          { title: 'Drum Stride Set', desc: 'Balance stance evenly while cradling the drum weight.' },
+          { title: 'Double Stick Roll', desc: 'Alternate strong right-hand stick beats with crisp left taps.' }
+        ]
+      },
+      {
+        id: 'fugdi', name: 'Fugdi', country: 'India', state: 'Goa', region: 'South Asia', category: 'Festival',
+        culture: 'Konkan Ganesh Chaturthi & Vrata Tradition', costume: 'Dotted Konkan Navvari Saree & Fresh Flower Garland', musicInstr: 'Fugdi Folk Verses & Ghumat Drum',
+        origin: 'Goa, India', featured: false, level: 'Beginner', duration: '14 min', bpm: 138, rating: '4.7', art: 'lotus',
+        shortDesc: 'Exuberant Konkan circle & partner spin dance celebrating Ganesh Chaturthi.',
+        grad: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 56%, #C084FC 100%)',
+        story: 'Performed across Goa and the Konkan coast during Ganesh Chaturthi in rapid whirling circles.',
+        music: 'Playful Konkani folk songs backed by crisp claps and ghumat percussion.',
+        steps: [
+          { title: 'Konkan Circle Sway', desc: 'Step lightly side-to-side chanting the opening verse.' },
+          { title: 'Crossed-Arm Spin', desc: 'Clasp partner’s wrists and lean slightly back to spin smoothly.' }
+        ]
       }
     ];
 
@@ -2765,6 +2929,7 @@
       { id: 'onboarding', label: '02 · Onboarding' },
       { id: 'auth', label: '03 · Login / Auth' },
       { id: 'home', label: '04 · Home Feed' },
+      { id: 'india', label: '04b · Indian Dances' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -2782,6 +2947,8 @@
       homeRegion: 'All',
       homeCategory: 'All',
       homeView: 'grid',
+      indiaState: 'All',
+      indiaQuery: '',
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3025,7 +3192,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3036,6 +3203,7 @@
       document.querySelectorAll('.screen-btn').forEach(b => b.classList.toggle('active', b.dataset.screen === id));
 
       if (id === 'home') renderHome();
+      if (id === 'india') renderIndia();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -3099,6 +3267,75 @@
     function stepOnboard(dir) {
       if (state.onboardIndex + dir >= ONBOARD_SLIDES.length) { openAuthScreen('login'); return; }
       setOnboard(state.onboardIndex + dir);
+    }
+
+    const STATE_TAGLINES = {
+      'Gujarat': 'Navratri Circles & Sparkling Dandiya Sticks',
+      'Punjab': 'Vaisakhi Harvest & Booming Dhol Beats',
+      'Rajasthan': 'Royal Pirouettes & Thar Desert Nomads',
+      'Maharashtra': 'Lavani Rhythm & Nine-Yard Nauvari Grace',
+      'Tamil Nadu': 'Sangam Circle Claps, Sticks & Temple Balance',
+      'Kerala': 'Sacred Malabar Rituals & Lamp-Lit Harmony',
+      'Assam': 'Brahmaputra Springtime & Pepa Horn Melodies',
+      'West Bengal': 'UNESCO Martial Masks & Epic Storytelling',
+      'Jammu & Kashmir': 'Alpine Spring Blossoms & Choral Grace',
+      'Karnataka': 'Dasara Drum Ensembles & Martial Formations',
+      'Goa': 'Konkan Coastal Spins & Festive Folk Chorus'
+    };
+
+    function renderIndia() {
+      const indiaAll = DANCES.filter(d => d.country === 'India');
+      const states = ['All', ...new Set(indiaAll.map(d => d.state))];
+      document.getElementById('indiaBadge').textContent = `${indiaAll.length} Traditions · ${states.length - 1} States`;
+      document.getElementById('indiaStateChips').innerHTML = states.map(s =>
+        `<button class="chip ${state.indiaState === s ? 'active' : ''}" onclick="state.indiaState='${s}'; renderIndia();">${s === 'All' ? 'All States' : s}</button>`
+      ).join('');
+
+      const q = (state.indiaQuery || '').trim().toLowerCase();
+      const filtered = indiaAll.filter(d => {
+        const ms = state.indiaState === 'All' || d.state === state.indiaState;
+        const mq = !q || [d.name, d.state, d.culture, d.costume, d.musicInstr].some(v => (v || '').toLowerCase().includes(q));
+        return ms && mq;
+      });
+
+      const grouped = {};
+      filtered.forEach(d => { if (!grouped[d.state]) grouped[d.state] = []; grouped[d.state].push(d); });
+      const body = document.getElementById('indiaGroupedBody');
+      const entries = Object.entries(grouped);
+      if (!entries.length) {
+        body.innerHTML = `<div class="chart-card" style="text-align:center; padding:28px;"><strong>No Indian folk dances match</strong><p style="font-size:12px;color:var(--muted);">Try selecting All States or clearing your search.</p></div>`;
+        return;
+      }
+      body.innerHTML = entries.map(([st, list]) => `
+        <div style="margin-bottom:18px;">
+          <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
+            <div style="width:4px; height:22px; border-radius:99px; background:var(--gold);"></div>
+            <div style="flex:1;">
+              <strong class="display-font" style="font-size:16px; color:var(--purple-deep); display:block;">${st}</strong>
+              <span style="font-size:11.5px; color:var(--muted);">${STATE_TAGLINES[st] || 'Regional Folk Heritage'}</span>
+            </div>
+            <span style="padding:3px 9px; border-radius:99px; background:var(--lavender-soft); color:var(--violet-main); font-size:11.5px; font-weight:800;">${list.length}</span>
+          </div>
+          ${list.map(d => `
+            <article class="home-list-card" onclick="openDance('${d.id}')">
+              <div class="home-list-thumb" style="background:${d.grad};">
+                <div style="transform:scale(0.62);">${ARTWORKS[d.art]('#FDE68A')}</div>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <strong style="font-size:15px; color:var(--purple-deep);">${d.name}</strong>
+                  <button class="icon-btn ${state.saved.has(d.id) ? 'saved' : ''}" style="width:30px; height:30px; border-radius:10px;" onclick="event.stopPropagation(); toggleSave('${d.id}')" aria-label="Save">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="${state.saved.has(d.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+                  </button>
+                </div>
+                <div class="dance-loc">${d.culture} · ${d.category}</div>
+                <p style="margin:4px 0 6px; font-size:12px; color:var(--muted); line-height:1.36;">${d.shortDesc}</p>
+                <span class="explore-more-link">History, Costumes &amp; Videos →</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `).join('');
     }
 
     function resetHomeFilters() {
@@ -3524,6 +3761,90 @@
           ['Flamenco Basics & Taconeo Practice', 'Practice', '07:05', 425, 'flamenco+basics+for+beginners+tutorial+taconeo']
         ],
         related: ['folklorico', 'samba', 'ghoomar']
+      },
+      lavani: {
+        geo: 'Western India · Pune, Solapur & Kolhapur, Maharashtra (19.7515° N, 75.7139° E)',
+        history: 'Flourishing during the 18th-century Peshwa era in Maharashtra, Lavani evolved as both a spirited entertainment form and an artistic pillar of Marathi Tamasha theatre.',
+        significance: 'Celebrates feminine confidence, poetic storytelling, and Maharashtra’s vibrant musical heritage across Ganeshotsav and cultural stages.',
+        costumeDetails: 'Draped in a nine-yard Nauvari silk saree tucked for agile footwork, paired with thick bangles, crescent chandrakor bindi, and jasmine gajra.',
+        instruments: ['Dholki', 'Harmonium', 'Tabla', 'Manjira', 'Ghungroo'],
+        style: 'Sharp hip accents, lightning-fast ghungroo heel taps, poised pallu holds, and vivid facial expressions synchronized to the dholki.',
+        facts: ['The 9-yard Nauvari saree is draped like trousers for fearless leaps.', 'Splits into Nirguni (philosophical) and Shringari (romantic) styles.'],
+        videos: [
+          ['Authentic Maharashtrian Lavani Showcase', 'Performance', '04:10', 250, 'authentic+maharashtrian+lavani+folk+dance+performance'],
+          ['Lavani Basic Steps & Expressions Practice', 'Practice', '06:10', 370, 'lavani+dance+tutorial+for+beginners+steps']
+        ],
+        related: ['ghoomar', 'garba', 'fugdi']
+      },
+      dandiya_raas: {
+        geo: 'Western India · Saurashtra & Kutch, Gujarat (22.3039° N, 70.8022° E)',
+        history: 'Rooted in ancient Raas traditions of Vrindavan and Saurashtra, the wooden sticks symbolize Goddess Durga’s swords clashing in joyful victory.',
+        significance: 'Builds electric camaraderie as hundreds of partners strike sticks in crisp 4-beat, 8-beat, and 16-beat rotating rings.',
+        costumeDetails: 'Mirror-worked Gujarati Chaniya Cholis and pleated Kediyu jackets paired with lacquered wooden bamboo sticks (dandiyas).',
+        instruments: ['Dhol', 'Dholak', 'Shehnai', 'Manjira', 'Wooden Dandiyas'],
+        style: 'Paired inner and outer circles rotating in opposite directions while striking high, low, and cross-body stick patterns.',
+        facts: ['Dandiya sticks represent the symbolic swords of Goddess Durga.', 'Traditionally begins after the evening Navratri aarti.'],
+        videos: [
+          ['Navratri Dandiya Raas Festival Night', 'Performance', '04:00', 240, 'navratri+dandiya+raas+traditional+performance'],
+          ['Easy Dandiya Raas 8-Beat Stick Drill', 'Practice', '05:20', 320, 'dandiya+raas+steps+tutorial+beginners']
+        ],
+        related: ['garba', 'kolattam', 'ghoomar']
+      },
+      kalbelia: {
+        geo: 'Northwest India · Thar Desert, Jaisalmer & Pushkar (26.9157° N, 70.9083° E)',
+        history: 'Passed orally across generations of Kalbelia snake-charmer families, gaining global acclaim through legend Gulabo Sapera and UNESCO recognition in 2010.',
+        significance: 'Inscribed on UNESCO’s Intangible Cultural Heritage list (2010) as a living expression of Thar desert nomadism.',
+        costumeDetails: 'Jet-black swirling skirts and odhni veils lavishly embroidered with silver threads, tiny mirrors, and red/gold borders.',
+        instruments: ['Poongi', 'Khanjari', 'Dholak', 'Manjira', 'Morchang'],
+        style: 'Sinuous torso ripples, dizzying rapid black-skirt spins, backbends, and astonishing floor feats.',
+        facts: ['UNESCO Intangible Cultural Heritage (2010).', 'No written choreography exists — every performance is improvised live to the poongi.'],
+        videos: [
+          ['UNESCO Kalbelia Dance of Rajasthan', 'Performance', '04:35', 275, 'kalbelia+folk+songs+and+dances+of+rajasthan+unesco'],
+          ['Kalbelia Spins & Torso Waves Tutorial', 'Practice', '05:50', 350, 'kalbelia+dance+steps+tutorial+rajasthan']
+        ],
+        related: ['ghoomar', 'flamenco', 'garba']
+      },
+      theyyam: {
+        geo: 'Southwest India · Kannur & Kasaragod, North Kerala (11.8745° N, 75.3704° E)',
+        history: 'Rooted in over 1,500 years of Dravidian and tribal hero-worship in North Malabar, over 400 distinct Theyyam forms preserve local legends.',
+        significance: 'Transcends social barriers as communities gather in midnight torchlight to receive blessings from the living spirit.',
+        costumeDetails: 'Monumental bamboo-and-cloth mudi crowns up to 20 feet tall, blazing crimson silk layers, and hand-painted natural mineral facial art.',
+        instruments: ['Chenda', 'Elathalam', 'Kuzhal', 'Veekku Chenda'],
+        style: 'Begins with quiet Thottam invocations and builds to thunderous chenda drum crescendos and radiant firelight spins.',
+        facts: ['Over 400 unique Theyyam deities exist.', 'Performers follow strict spiritual preparation before wearing the mudi.'],
+        videos: [
+          ['Theyyam: Sacred Ritual Dance of North Kerala', 'Performance', '05:15', 315, 'theyyam+kerala+traditional+ritual+dance+performance'],
+          ['Theyyam Chenda Rhythm & Movement Study', 'Tutorial', '04:40', 280, 'theyyam+dance+steps+and+chenda+rhythm']
+        ],
+        related: ['thiruvathira', 'karagattam', 'chhau']
+      },
+      kummi: {
+        geo: 'Southern India · Madurai, Coimbatore & Kongu Nadu (11.0168° N, 76.9558° E)',
+        history: 'Mentioned in ancient Tamil Sangam literature, Kummi has been passed down through Pongal harvest gatherings and temple festivals.',
+        significance: 'Celebrates community solidarity, womanhood, and rural storytelling without needing any stage or expensive instruments.',
+        costumeDetails: 'Vibrant silk pavadai-davani half-sarees in violet, gold, and magenta borders, temple bangles, and fresh jasmine garlands.',
+        instruments: ['Hand Claps', 'Vocal Chorus', 'Parai'],
+        style: 'Women form concentric rings, bending softly forward and sideways while clapping high, low, and with partners.',
+        facts: ['Traditional Kummi uses zero instruments — only voice and clapping hands.', 'Variations include Poonthatti Kummi and Deepa Kummi.'],
+        videos: [
+          ['Traditional Tamil Nadu Kummi Performance', 'Performance', '03:55', 235, 'tamil+nadu+folk+dance+kummi+performance'],
+          ['Kummi Basic Claps & Circle Steps', 'Practice', '04:45', 285, 'kummi+dance+steps+for+beginners+tamil']
+        ],
+        related: ['kolattam', 'karagattam', 'thiruvathira']
+      },
+      kolattam: {
+        geo: 'Southern India · Tamil Nadu & Andhra Pradesh (10.7905° N, 78.7047° E)',
+        history: 'Referenced in medieval South Indian temple carvings, Pinnal Kolattam even weaves colorful ribbons around a central maypole while dancing.',
+        significance: 'Symbolizes precision, teamwork, and joyful festival harmony during Navaratri and temple car processions.',
+        costumeDetails: 'Vivid silk pavadai skirts or traditional dhotis paired with lacquered wooden sticks ("kol").',
+        instruments: ['Kol Sticks', 'Thavil', 'Udukkai', 'Harmonium', 'Cymbals'],
+        style: 'Twin lines or counter-rotating circles striking sticks overhead, behind the back, and with neighbors in accelerating rhythms.',
+        facts: ['Pinnal Kolattam braids and unbraids ribbons onto a pole mid-dance.', 'Closely related to Gujarat’s Dandiya Raas.'],
+        videos: [
+          ['Tamil Nadu Pinnal Kolattam Showcase', 'Performance', '04:15', 255, 'tamil+nadu+kolattam+pinnal+kolattam+performance'],
+          ['Kolattam Basic Stick Patterns Tutorial', 'Practice', '05:10', 310, 'kolattam+dance+steps+tutorial+beginners']
+        ],
+        related: ['kummi', 'dandiya_raas', 'karagattam']
       }
     };
 

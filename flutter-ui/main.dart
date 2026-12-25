@@ -6,6 +6,7 @@ import 'screens/dance_detail_screen.dart';
 import 'screens/discover_screen.dart';
 import 'screens/global_search_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/indian_dances_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/saved_profile_screens.dart';
@@ -184,6 +185,18 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openIndianDances() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraIndianDancesScreen(
+          savedIds: _saved,
+          onToggleSave: _toggleSave,
+          onOpenDance: _openDetail,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -194,6 +207,7 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenDiscover: () => setState(() => _tab = 1),
         onOpenPractice: _openPractice,
         onOpenGlobalSearch: () => _openGlobalSearch(),
+        onOpenIndianDances: _openIndianDances,
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,

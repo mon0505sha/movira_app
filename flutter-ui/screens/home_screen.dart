@@ -18,6 +18,7 @@ class MoviraHomeScreen extends StatefulWidget {
     required this.onOpenDiscover,
     required this.onOpenPractice,
     this.onOpenGlobalSearch,
+    this.onOpenIndianDances,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -29,6 +30,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final VoidCallback onOpenDiscover;
   final ValueChanged<FolkDance> onOpenPractice;
   final VoidCallback? onOpenGlobalSearch;
+  final VoidCallback? onOpenIndianDances;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -271,6 +273,73 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
             ),
           ),
           const SizedBox(height: 18),
+
+          // Dedicated Indian Folk Heritage Banner
+          if (widget.onOpenIndianDances != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenIndianDances,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF2E1065), Color(0xFF6D28D9)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    const MoviraEmblem(size: 54),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'INDIAN FOLK HERITAGE',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Explore State-Wise Dances',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 16.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Bhangra, Garba, Lavani, Kalbelia, Theyyam, Kummi & more',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+          ],
 
           // 3. Featured Folk Dances Carousel (India & Around the World)
           Row(
