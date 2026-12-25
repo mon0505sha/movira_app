@@ -8,6 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    .screen { overscroll-behavior-y: contain; }
+    .movira-photo { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+    .movira-state-box { border: 1px solid var(--border); background: var(--lavender-soft); border-radius: 18px; padding: 20px; text-align: center; color: var(--purple-deep); }
     :root {
       --purple-deep: #22083d;
       --purple-mid: #3b0764;
@@ -5860,11 +5864,65 @@
     });
 
     // Init
+    const MOVIRA_API_BASE = (window.MOVIRA_API_BASE || 'http://localhost:5000/api/v1');
+    const DANCE_PHOTOS = {
+      garba: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Garba_Dance_Gujarat.jpg/480px-Garba_Dance_Gujarat.jpg',
+      bhangra: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Bhangra_dance.jpg/480px-Bhangra_dance.jpg',
+      lavani: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Lavani_Dance.jpg/480px-Lavani_Dance.jpg',
+      flamenco: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Flamenco_dance_Seville.jpg/480px-Flamenco_dance_Seville.jpg',
+      hula: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hula_dancers_Hawaii.jpg/480px-Hula_dancers_Hawaii.jpg',
+      tango: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Tango_Buenos_Aires.jpg/480px-Tango_Buenos_Aires.jpg',
+      hopak: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Hopak_Virsky.jpg/480px-Hopak_Virsky.jpg'
+    };
+
+    function renderLazyPhoto(id, artKey) {
+      const url = DANCE_PHOTOS[id];
+      const fallback = ARTWORKS[artKey] ? ARTWORKS[artKey]('#FDE68A') : '';
+      if (!url) return fallback;
+      return `<img class="movira-photo" src="${url}" alt="${id} folk dance" loading="lazy" decoding="async" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" /><div style="display:none; transform:scale(0.68);">${fallback}</div>`;
+    }
+
+    function renderStateBox(kind, title, desc, retryFn) {
+      const icon = kind === 'loading' ? '⏳' : (kind === 'error' ? '⚠️' : '🪷');
+      return `<div class="movira-state-box" role="status" aria-live="polite">
+        <div style="font-size:24px; margin-bottom:4px;">${icon}</div>
+        <strong style="font-size:13.5px; display:block;">${title}</strong>
+        <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">${desc}</p>
+        ${retryFn ? `<button onclick="${retryFn}" style="margin-top:10px; padding:7px 14px; border-radius:99px; border:0; background:#22083D; color:#fde68a; font-size:11.5px; font-weight:800; cursor:pointer;">Retry</button>` : ''}
+      </div>`;
+    }
+
+    const moviraApi = {
+      token: localStorage.getItem('movira_jwt') || '',
+      async call(path, opts = {}) {
+        const res = await fetch(MOVIRA_API_BASE + path, {
+          ...opts,
+          headers: {
+            'Content-Type': 'application/json',
+            ...(this.token ? { Authorization: 'Bearer ' + this.token } : {}),
+            ...(opts.headers || {})
+          }
+        });
+        const json = await res.json();
+        if (!res.ok || json.success === false) throw new Error(json?.error?.message || 'API error');
+        return json;
+      },
+      async syncWithBackend() {
+        try {
+          const health = await this.call('/health');
+          if (health.success) console.log('[MOVIRA API] Connected:', health.database);
+        } catch (_) {
+          // Graceful offline/prototype fallback when local backend is not running
+        }
+      }
+    };
+
     renderSwitcher();
     renderOnboard();
     renderHome();
     renderDiscover();
     renderSaved();
+    moviraApi.syncWithBackend();
   </script>
 </body>
 </html>
