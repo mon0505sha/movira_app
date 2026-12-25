@@ -2161,12 +2161,34 @@
               </div>
 
               <!-- Dedicated AI Learning Assistant Banner -->
-              <div onclick="goScreen('assistant')" style="background:linear-gradient(135deg,#2E1065,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(46,16,101,0.45);">
+              <div onclick="goScreen('assistant')" style="background:linear-gradient(135deg,#2E1065,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(46,16,101,0.45);">
                 <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">✨</div>
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">AI LEARNING ASSISTANT</div>
                   <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Ask MOVIRA Cultural Guide</div>
                   <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Verified history, costumes, instruments &amp; quiz help</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated Learning Progress Dashboard Banner -->
+              <div onclick="goScreen('progress')" style="background:linear-gradient(135deg,#1E1B4B,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(30,27,75,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">📊</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">PROGRESS DASHBOARD</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Track Streaks, Stats &amp; Mastery</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Weekly charts, achievements &amp; next recommendations</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated Notification Center Banner -->
+              <div onclick="goScreen('notifications')" style="background:linear-gradient(135deg,#3B0764,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(59,7,100,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🔔</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">NOTIFICATION CENTER</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Reminders &amp; Cultural Events</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Daily practice, unfinished tutorials &amp; quiz alerts</div>
                 </div>
                 <span style="color:#fde68a; font-weight:800;">→</span>
               </div>
@@ -2336,6 +2358,36 @@
               <input id="aiInput" type="text" placeholder="Ask about dances, costumes, instruments, history…" onkeydown="if(event.key==='Enter') askAssistantFromInput();" style="flex:1; padding:10px 14px; border-radius:99px; border:1px solid var(--border); background:var(--lavender-soft); font-size:12.5px; outline:none;" />
               <button onclick="askAssistantFromInput()" style="width:40px; height:40px; border-radius:50%; border:0; background:#22083D; color:#fde68a; font-size:15px; font-weight:800; cursor:pointer;">➤</button>
             </div>
+          </section>
+
+          <!-- 3H. LEARNING PROGRESS DASHBOARD -->
+          <section class="screen" id="screen-progress" aria-label="Learning Progress Dashboard">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 18px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="progStreakBadge" style="padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800;">7-Day Streak 🔥</span>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:23px;">Learning Progress</h2>
+              <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">Streaks, Activity Charts, Mastery &amp; Recommendations</p>
+            </div>
+            <div class="screen-pad" id="progressBody"></div>
+          </section>
+
+          <!-- 3I. NOTIFICATION CENTER -->
+          <section class="screen" id="screen-notifications" aria-label="Notification Center">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 18px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button onclick="markAllNotifsRead()" style="padding:5px 10px; border-radius:99px; border:0; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800; cursor:pointer;">Mark all read</button>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:23px;">Notification Center</h2>
+              <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">Daily Reminders, Tutorials, Discoveries &amp; Cultural Events</p>
+            </div>
+            <div class="screen-pad" id="notifBody"></div>
           </section>
 
           <!-- 4. EXPLORE / GLOBAL SEARCH -->
@@ -3193,6 +3245,8 @@
       { id: 'tutorials', label: '04e · Tutorials' },
       { id: 'quiz', label: '04f · Quiz' },
       { id: 'assistant', label: '04g · AI Assistant' },
+      { id: 'progress', label: '04h · Progress' },
+      { id: 'notifications', label: '04i · Notifications' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -3245,6 +3299,11 @@
       quizBoard: JSON.parse(localStorage.getItem('movira_quiz_board') || '[]'),
       quizBadges: new Set(JSON.parse(localStorage.getItem('movira_quiz_badges') || '[]')),
       aiHistory: JSON.parse(localStorage.getItem('movira_ai_chat') || '[]'),
+      exploredIds: new Set(JSON.parse(localStorage.getItem('movira_explored') || '["garba","flamenco","bhangra"]')),
+      notifMaster: JSON.parse(localStorage.getItem('movira_notif_master') ?? 'true'),
+      notifPrefs: JSON.parse(localStorage.getItem('movira_notif_prefs') || '{"Daily":true,"Tutorial":true,"Discovery":true,"Quiz":true,"Event":true}'),
+      notifFilter: 'All',
+      notifRead: new Set(),
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3488,7 +3547,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'quiz', 'assistant', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'quiz', 'assistant', 'progress', 'notifications', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3505,6 +3564,8 @@
       if (id === 'tutorials') renderTutorials();
       if (id === 'quiz') renderQuiz();
       if (id === 'assistant') renderAssistant();
+      if (id === 'progress') renderProgress();
+      if (id === 'notifications') renderNotifications();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -4327,6 +4388,115 @@
           ${m.actionQuiz ? `<button onclick="goScreen('quiz')" style="margin-top:8px; padding:5px 10px; border-radius:99px; border:0; background:#22083D; color:#fde68a; font-size:11px; font-weight:800; cursor:pointer;">Open Timed Quiz →</button>` : ''}
         </div>
       `).join('');
+    }
+
+    function renderProgress() {
+      const totalD = DANCES.length;
+      const expC = Math.min(state.exploredIds.size, totalD);
+      const totTut = DANCES.reduce((s, d) => s + d.steps.length, 0);
+      const doneTut = DANCES.reduce((s, d) => s + (state.tutDone[d.id] || []).length, 0);
+      const vidsWatched = Object.values(state.videoProgress || {}).filter(v => v > 0).length;
+      const quizzesTaken = (state.quizBoard || []).length;
+      const pct = totTut ? Math.round((doneTut / totTut) * 100) : 0;
+      const wk = [18, 26, 15, 30, 22, 34, 24], days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const recs = DANCES.filter(d => !state.exploredIds.has(d.id)).slice(0, 3);
+      const recList = recs.length ? recs : DANCES.slice(0, 3);
+
+      document.getElementById('progressBody').innerHTML = `
+        <div style="background:var(--grad-hero); border-radius:20px; padding:14px; color:#fff; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <div style="font-size:10px; font-weight:800; color:#fde68a;">DAILY LEARNING STREAK</div>
+            <div class="display-font" style="font-size:20px; font-weight:700;">7 Days Active 🔥</div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.8);">${doneTut}/${totTut} tutorial steps mastered</div>
+          </div>
+          <div style="padding:10px 12px; border-radius:14px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:18px; font-weight:800;">${pct}%</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+          <div class="chart-card" style="padding:11px; margin:0;"><strong style="font-size:17px; color:var(--purple-deep);">${expC}/${totalD}</strong><div style="font-size:11px; color:var(--muted);">Dances Explored</div></div>
+          <div class="chart-card" style="padding:11px; margin:0;"><strong style="font-size:17px; color:var(--purple-deep);">${doneTut}</strong><div style="font-size:11px; color:var(--muted);">Tutorials Completed</div></div>
+          <div class="chart-card" style="padding:11px; margin:0;"><strong style="font-size:17px; color:var(--purple-deep);">${vidsWatched}</strong><div style="font-size:11px; color:var(--muted);">Videos Watched</div></div>
+          <div class="chart-card" style="padding:11px; margin:0;"><strong style="font-size:17px; color:var(--purple-deep);">${quizzesTaken}</strong><div style="font-size:11px; color:var(--muted);">Quizzes Attempted</div></div>
+        </div>
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin-bottom:7px;">Weekly Activity (Minutes)</strong>
+        <div class="chart-card" style="padding:12px;">
+          <div style="display:flex; align-items:flex-end; justify-content:space-around; height:98px;">
+            ${wk.map((m, i) => `<div style="text-align:center;"><div style="font-size:9.5px; color:var(--muted); margin-bottom:3px;">${m}m</div><div style="width:22px; height:${Math.round((m / 36) * 64)}px; border-radius:7px; background:${m === 34 ? '#E8B949' : 'var(--violet-main)'}; margin:0 auto;"></div><div style="font-size:10.5px; font-weight:800; color:var(--purple-deep); margin-top:4px;">${days[i]}</div></div>`).join('')}
+          </div>
+        </div>
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin:12px 0 7px;">Mastery by Level</strong>
+        <div class="chart-card" style="padding:12px; display:grid; gap:8px;">
+          ${['Beginner', 'Intermediate', 'Advanced'].map(l => {
+            const ld = DANCES.filter(d => d.level === l);
+            const lt = ld.reduce((s, d) => s + d.steps.length, 0);
+            const ldn = ld.reduce((s, d) => s + (state.tutDone[d.id] || []).length, 0);
+            const lp = lt ? Math.round((ldn / lt) * 100) : 0;
+            return `<div><div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:3px;"><span>${l}</span><span>${ldn}/${lt}</span></div><div style="height:6px; border-radius:99px; background:var(--lavender-soft); overflow:hidden;"><div style="width:${lp}%; height:100%; background:var(--violet-main);"></div></div></div>`;
+          }).join('')}
+        </div>
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin:12px 0 7px;">Personalized Recommendations</strong>
+        ${recList.map(d => `
+          <div class="dance-row" onclick="state.exploredIds.add('${d.id}'); localStorage.setItem('movira_explored', JSON.stringify([...state.exploredIds])); openDance('${d.id}')">
+            <div style="width:38px; height:38px; border-radius:12px; background:var(--lavender-soft); display:grid; place-items:center; font-size:18px; flex-shrink:0;">${getFlag(d.country)}</div>
+            <div style="flex:1;"><strong style="font-size:13px; color:var(--purple-deep);">Try ${d.name} (${d.level})</strong><div style="font-size:11px; color:var(--muted);">${d.origin} · ${d.duration}</div></div>
+            <span style="color:var(--violet-main); font-weight:800;">→</span>
+          </div>
+        `).join('')}`;
+    }
+
+    const NOTIF_ITEMS = [
+      { id: 'n1', cat: 'Daily', ic: '⏰', title: 'Daily Learning Reminder', msg: 'Keep your 7-day streak alive with a 10-minute Garba or Lavani warm-up!', time: '6:30 PM', target: 'practice' },
+      { id: 'n2', cat: 'Tutorial', ic: '🎓', title: 'Unfinished Tutorial: Garba', msg: 'You completed Step 1 — finish "Dodhiyu Pivot" next.', time: '2h ago', target: 'tutorials' },
+      { id: 'n3', cat: 'Discovery', ic: '🪷', title: 'New Folk Dance Discovery', msg: 'Explore Kerala’s sacred Theyyam & Rajasthan’s UNESCO Kalbelia!', time: 'Today', target: 'india' },
+      { id: 'n4', cat: 'Quiz', ic: '🏆', title: 'Quiz Challenge Ready', msg: 'Take the Intermediate Folk Dance Quiz to unlock Heritage Master.', time: 'Today', target: 'quiz' },
+      { id: 'n5', cat: 'Event', ic: '🎭', title: 'Cultural Event Highlight', msg: 'Navratri & Merrie Monarch showcases are featured in Video Studio.', time: 'This Week', target: 'videos' }
+    ];
+    const NOTIF_LABELS = { Daily: 'Daily Learning Reminders', Tutorial: 'Unfinished Tutorials', Discovery: 'New Folk Dance Discoveries', Quiz: 'Quiz Challenges', Event: 'Cultural Events' };
+    function toggleNotifMaster() {
+      state.notifMaster = !state.notifMaster;
+      localStorage.setItem('movira_notif_master', JSON.stringify(state.notifMaster));
+      showToast(state.notifMaster ? 'Reminders enabled' : 'Reminders paused');
+      renderNotifications();
+    }
+    function toggleNotifPref(cat) {
+      state.notifPrefs[cat] = !state.notifPrefs[cat];
+      localStorage.setItem('movira_notif_prefs', JSON.stringify(state.notifPrefs));
+      showToast(`${NOTIF_LABELS[cat]} ${state.notifPrefs[cat] ? 'enabled' : 'disabled'}`);
+      renderNotifications();
+    }
+    function markAllNotifsRead() {
+      NOTIF_ITEMS.forEach(n => state.notifRead.add(n.id));
+      showToast('All notifications marked read');
+      renderNotifications();
+    }
+    function renderNotifications() {
+      const visible = NOTIF_ITEMS.filter(n => (state.notifPrefs[n.cat] !== false) && (state.notifFilter === 'All' || n.cat === state.notifFilter));
+      document.getElementById('notifBody').innerHTML = `
+        <div style="background:var(--grad-hero); border-radius:18px; padding:12px 14px; color:#fff; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:13.5px; display:block;">Enable MOVIRA Reminders</strong>
+            <span style="font-size:11px; color:rgba(255,255,255,0.8);">${state.notifMaster ? 'Active learning & cultural alerts' : 'All reminders paused'}</span>
+          </div>
+          <button class="toggle ${state.notifMaster ? 'on' : ''}" onclick="toggleNotifMaster()"></button>
+        </div>
+        <div class="chip-strip" style="margin-bottom:12px;">
+          ${['All', 'Daily', 'Tutorial', 'Discovery', 'Quiz', 'Event'].map(c => `<button class="chip ${state.notifFilter === c ? 'active' : ''}" onclick="state.notifFilter='${c}'; renderNotifications();">${c}</button>`).join('')}
+        </div>
+        ${!state.notifMaster ? `<div class="chart-card" style="text-align:center; padding:22px;"><strong style="color:var(--purple-deep);">Reminders are paused</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Turn on reminders above to resume notifications.</p></div>` : (
+          visible.length ? visible.map(n => `
+            <div class="dance-row" style="align-items:flex-start; ${state.notifRead.has(n.id) ? '' : 'border-color:var(--violet-main); background:var(--lavender-soft);'}" onclick="state.notifRead.add('${n.id}'); goScreen('${n.target === 'practice' ? 'tutorials' : n.target}')">
+              <div style="width:38px; height:38px; border-radius:12px; background:#22083D; color:#fde68a; display:grid; place-items:center; font-size:16px; flex-shrink:0;">${n.ic}</div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; gap:6px;"><strong style="font-size:13px; color:var(--purple-deep);">${n.title}</strong><span style="font-size:10.5px; color:var(--muted);">${n.time}</span></div>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${n.msg}</div>
+              </div>
+            </div>`).join('') : '<p style="text-align:center; font-size:12px; color:var(--muted);">No notifications in this category.</p>'
+        )}
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin:14px 0 8px;">Customize Preferences</strong>
+        ${Object.entries(NOTIF_LABELS).map(([k, lbl]) => `
+          <div class="setting-row">
+            <strong style="font-size:12.5px;">${lbl}</strong>
+            <button class="toggle ${(state.notifMaster && state.notifPrefs[k]) ? 'on' : ''}" onclick="if(state.notifMaster) toggleNotifPref('${k}')"></button>
+          </div>`).join('')}`;
     }
 
     function resetHomeFilters() {

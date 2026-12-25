@@ -12,6 +12,8 @@ import 'screens/video_learning_screen.dart';
 import 'screens/tutorial_hub_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/assistant_screen.dart';
+import 'screens/progress_dashboard_screen.dart';
+import 'screens/notifications_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/saved_profile_screens.dart';
@@ -103,6 +105,52 @@ class _MoviraShellState extends State<MoviraShell> {
   final List<QuizScoreRecord> _quizScoreboard = [];
   final Set<String> _quizBadges = {};
   List<AssistantChatMessage> _assistantMessages = [];
+  final Set<String> _exploredDanceIds = {'garba', 'flamenco', 'bhangra'};
+  bool _notificationsMasterEnabled = true;
+  final Map<String, bool> _notificationPrefs = {
+    'Daily': true,
+    'Tutorial': true,
+    'Discovery': true,
+    'Quiz': true,
+    'Event': true,
+  };
+  final List<MoviraNotificationItem> _notifications = [
+    MoviraNotificationItem(
+      id: 'n1',
+      category: 'Daily',
+      title: 'Daily Learning Reminder',
+      message: 'Keep your 7-day streak alive with a 10-minute Garba or Lavani warm-up!',
+      timeLabel: '6:30 PM',
+    ),
+    MoviraNotificationItem(
+      id: 'n2',
+      category: 'Tutorial',
+      title: 'Unfinished Tutorial: Garba',
+      message: 'You completed Step 1 of 4 — finish "Dodhiyu Pivot" next.',
+      timeLabel: '2h ago',
+    ),
+    MoviraNotificationItem(
+      id: 'n3',
+      category: 'Discovery',
+      title: 'New Folk Dance Discovery',
+      message: 'Explore Kerala’s sacred Theyyam & Rajasthan’s UNESCO Kalbelia!',
+      timeLabel: 'Today',
+    ),
+    MoviraNotificationItem(
+      id: 'n4',
+      category: 'Quiz',
+      title: 'Quiz Challenge Ready',
+      message: 'Test your knowledge in the Intermediate Folk Dance Quiz to unlock Heritage Master.',
+      timeLabel: 'Today',
+    ),
+    MoviraNotificationItem(
+      id: 'n5',
+      category: 'Event',
+      title: 'Cultural Event Highlight',
+      message: 'Navratri & Merrie Monarch Festival folk showcases are featured in Video Studio.',
+      timeLabel: 'This Week',
+    ),
+  ];
 
   bool _requireAccountFor(String feature) {
     if (widget.authController.isAuthenticated) return true;
@@ -168,6 +216,7 @@ class _MoviraShellState extends State<MoviraShell> {
   }
 
   void _openDetail(FolkDance dance) {
+    setState(() => _exploredDanceIds.add(dance.id));
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => MoviraDetailScreen(
@@ -285,6 +334,56 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openProgressDashboard() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraProgressDashboardScreen(
+          exploredDanceIds: _exploredDanceIds,
+          completedTutorialSteps: _completedTutorialSteps,
+          videoProgress: _videoProgress,
+          quizScoreboard: _quizScoreboard,
+          unlockedBadges: _quizBadges,
+          streakDays: 7,
+          onOpenDance: _openDetail,
+          onOpenTutorials: _openTutorials,
+          onOpenQuiz: _openQuiz,
+        ),
+      ),
+    );
+  }
+
+  void _openNotifications() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraNotificationCenterScreen(
+          notifications: _notifications,
+          preferences: _notificationPrefs,
+          masterEnabled: _notificationsMasterEnabled,
+          onMasterChanged: (v) =>
+              setState(() => _notificationsMasterEnabled = v),
+          onPreferenceChanged: (cat, v) =>
+              setState(() => _notificationPrefs[cat] = v),
+          onMarkAllRead: () => setState(() {
+            for (final n in _notifications) {
+              n.isRead = true;
+            }
+          }),
+          onNotificationTap: (n) {
+            if (n.category == 'Tutorial') {
+              _openTutorials();
+            } else if (n.category == 'Quiz') {
+              _openQuiz();
+            } else if (n.category == 'Discovery') {
+              _openIndianDances();
+            } else if (n.category == 'Event') {
+              _openVideoLearning();
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -301,6 +400,8 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenTutorials: _openTutorials,
         onOpenQuiz: _openQuiz,
         onOpenAssistant: _openAssistant,
+        onOpenProgress: _openProgressDashboard,
+        onOpenNotifications: _openNotifications,
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,
