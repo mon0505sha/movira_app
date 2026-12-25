@@ -2139,12 +2139,34 @@
               </div>
 
               <!-- Dedicated Interactive Tutorials Banner -->
-              <div onclick="goScreen('tutorials')" style="background:linear-gradient(135deg,#22083D,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(34,8,61,0.45);">
+              <div onclick="goScreen('tutorials')" style="background:linear-gradient(135deg,#22083D,#6D28D9); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(34,8,61,0.45);">
                 <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🎓</div>
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">INTERACTIVE TUTORIALS</div>
                   <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Beginner, Intermediate &amp; Advanced</div>
                   <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Step images, videos, instructions &amp; progress tracker</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated Folk Dance Quiz Banner -->
+              <div onclick="goScreen('quiz')" style="background:linear-gradient(135deg,#4C1D95,#8B5CF6); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(76,29,149,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🏆</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">CULTURAL QUIZ CHALLENGE</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Folk Dance Quiz &amp; Badges</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">History, costumes, instruments, timers &amp; scoreboard</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated AI Learning Assistant Banner -->
+              <div onclick="goScreen('assistant')" style="background:linear-gradient(135deg,#2E1065,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(46,16,101,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">✨</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">AI LEARNING ASSISTANT</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Ask MOVIRA Cultural Guide</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Verified history, costumes, instruments &amp; quiz help</div>
                 </div>
                 <span style="color:#fde68a; font-weight:800;">→</span>
               </div>
@@ -2278,6 +2300,41 @@
               <div class="chip-strip" id="tutDanceChips" style="margin-bottom:14px;"></div>
               <div id="tutStepCard"></div>
               <div id="tutChecklist" style="margin-top:14px;"></div>
+            </div>
+          </section>
+
+          <!-- 3F. INTERACTIVE FOLK DANCE QUIZ -->
+          <section class="screen" id="screen-quiz" aria-label="Folk Dance Quiz">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 18px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="quizExit()" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="quizHeaderBadge" style="padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800;">3 Levels · Timed</span>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:23px;">Folk Dance Quiz</h2>
+              <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">History, States, Countries, Costumes, Instruments &amp; Badges</p>
+            </div>
+            <div class="screen-pad" id="quizBody"></div>
+          </section>
+
+          <!-- 3G. AI-POWERED MOVIRA LEARNING ASSISTANT -->
+          <section class="screen" id="screen-assistant" aria-label="MOVIRA AI Learning Assistant">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 16px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button onclick="clearAssistantChat()" style="padding:5px 10px; border-radius:99px; border:0; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800; cursor:pointer;">Clear Chat</button>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:22px;">MOVIRA AI Assistant</h2>
+              <p style="margin:3px 0 0; font-size:11.5px; color:rgba(245,242,255,0.86);">Grounded in verified cultural archives · No invented facts</p>
+            </div>
+            <div class="chip-strip" id="aiSuggestChips" style="padding:10px 14px 4px;"></div>
+            <div id="aiChatBody" style="padding:8px 14px 14px; display:grid; gap:10px;"></div>
+            <div style="padding:8px 14px 20px; display:flex; gap:8px; align-items:center; border-top:1px solid var(--border); background:#fff;">
+              <input id="aiInput" type="text" placeholder="Ask about dances, costumes, instruments, history…" onkeydown="if(event.key==='Enter') askAssistantFromInput();" style="flex:1; padding:10px 14px; border-radius:99px; border:1px solid var(--border); background:var(--lavender-soft); font-size:12.5px; outline:none;" />
+              <button onclick="askAssistantFromInput()" style="width:40px; height:40px; border-radius:50%; border:0; background:#22083D; color:#fde68a; font-size:15px; font-weight:800; cursor:pointer;">➤</button>
             </div>
           </section>
 
@@ -3130,6 +3187,8 @@
       { id: 'world', label: '04c · World Dances' },
       { id: 'videos', label: '04d · Video Studio' },
       { id: 'tutorials', label: '04e · Tutorials' },
+      { id: 'quiz', label: '04f · Quiz' },
+      { id: 'assistant', label: '04g · AI Assistant' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -3167,6 +3226,21 @@
       tutStep: 0,
       tutRepeat: 0,
       tutDone: JSON.parse(localStorage.getItem('movira_tut_done') || '{"garba":[0]}'),
+      quizMode: 'lobby',
+      quizLevel: 'Beginner',
+      quizIdx: 0,
+      quizPicked: null,
+      quizTimedOut: false,
+      quizScore: 0,
+      quizCorrect: 0,
+      quizStreak: 0,
+      quizBestStreak: 0,
+      quizSec: 25,
+      quizSavedSec: 0,
+      quizTimer: null,
+      quizBoard: JSON.parse(localStorage.getItem('movira_quiz_board') || '[]'),
+      quizBadges: new Set(JSON.parse(localStorage.getItem('movira_quiz_badges') || '[]')),
+      aiHistory: JSON.parse(localStorage.getItem('movira_ai_chat') || '[]'),
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3410,7 +3484,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'tutorials', 'quiz', 'assistant', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3425,6 +3499,8 @@
       if (id === 'world') renderWorld();
       if (id === 'videos') renderVideos();
       if (id === 'tutorials') renderTutorials();
+      if (id === 'quiz') renderQuiz();
+      if (id === 'assistant') renderAssistant();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -3964,6 +4040,289 @@
             <div style="min-width:0;"><strong style="font-size:12.5px; color:var(--purple-deep); display:block;">${s.title}</strong><span style="font-size:11px; color:var(--muted);">${s.desc}</span></div>
           </div>`;
         }).join('')}`;
+    }
+
+    const QUIZ_BANK = [
+      { level: 'Beginner', topic: 'States & Countries', q: 'Which Indian state is the birthplace of Garba and Dandiya Raas?', opts: ['Punjab', 'Gujarat', 'Rajasthan', 'Maharashtra'], ans: 1, exp: 'Garba and Dandiya Raas originate from Gujarat and are celebrated across nine nights of Navratri.' },
+      { level: 'Beginner', topic: 'Costumes', q: 'What traditional nine-yard saree is worn by Lavani performers in Maharashtra?', opts: ['Pheran', 'Nauvari Saree', 'Chaniya Choli', 'Mekhela Chador'], ans: 1, exp: 'Lavani dancers drape the nine-yard Nauvari (Kashta) saree paired with ghungroo ankle bells.' },
+      { level: 'Beginner', topic: 'Instruments', q: 'Which double-headed barrel drum drives Punjab’s harvest dance Bhangra?', opts: ['Dhol', 'Bandoneón', 'Ipu Heke', 'Mijwiz'], ans: 0, exp: 'The booming Dhol sets the infectious 8-beat pulse for Bhangra during Vaisakhi.' },
+      { level: 'Beginner', topic: 'States & Countries', q: 'Hula is the sacred storytelling dance tradition of which region?', opts: ['New Zealand', 'Hawaiian Islands (USA)', 'Ireland', 'Lebanon'], ans: 1, exp: 'Hula originated in Hawaii as living oral history expressed through hand gestures (lima) and chant.' },
+      { level: 'Beginner', topic: 'Cultural Traditions', q: 'During which Assamese spring festival is the Bihu folk dance performed?', opts: ['Onam', 'Bohag (Rongali) Bihu', 'Pongal', 'Ganeshotsav'], ans: 1, exp: 'Bohag Bihu marks the Assamese New Year and spring harvest along the Brahmaputra.' },
+      { level: 'Beginner', topic: 'History', q: 'What does the Sanskrit word "Garbha Deep" behind Garba refer to?', opts: ['Bamboo sticks', 'A lamp inside a perforated clay pot', 'A palace courtyard', 'A temple bell'], ans: 1, exp: 'Garba dancers circle a glowing clay pot lamp ("garbha deep") symbolizing cosmic unity.' },
+      { level: 'Intermediate', topic: 'Instruments', q: 'Which buffalo-horn wind instrument is signature to Assam’s Bihu dance?', opts: ['Pepa', 'Poongi', 'Bandura', 'Bodhrán'], ans: 0, exp: 'The Pepa (buffalo horn) and Gogona (bamboo jaw harp) create Bihu’s springtime timbre.' },
+      { level: 'Intermediate', topic: 'States & Countries', q: 'Kalbelia, inscribed by UNESCO in 2010, comes from which Indian state?', opts: ['Kerala', 'Rajasthan', 'Karnataka', 'West Bengal'], ans: 1, exp: 'Kalbelia is performed by the nomadic snake-charmer community of Rajasthan’s Thar Desert.' },
+      { level: 'Intermediate', topic: 'Costumes', q: 'What footwear helps Irish stepdancers produce crisp audible rhythms?', opts: ['Leather Ghillies', 'Fiberglass-tipped Hard Shoes', 'Taconeo heels', 'Cossack boots'], ans: 1, exp: 'Irish hard shoes use fiberglass tips and heels to amplify rapid treble clicks.' },
+      { level: 'Intermediate', topic: 'History', q: 'Which 1994 Eurovision interval act brought Irish stepdance to global fame?', opts: ['Celtic Tiger', 'Riverdance', 'Highland Fling', 'Celtic Storm'], ans: 1, exp: 'Riverdance debuted at Eurovision 1994 in Dublin and sparked a worldwide Irish dance renaissance.' },
+      { level: 'Intermediate', topic: 'Cultural Traditions', q: 'In Tamil Nadu’s Kummi, what replaces musical instruments in traditional circles?', opts: ['Synchronized hand claps & songs', 'Bamboo poles', 'War drums', 'Accordions'], ans: 0, exp: 'Kummi is driven purely by rhythmic hand claps and lyrical folk chorus.' },
+      { level: 'Intermediate', topic: 'Instruments', q: 'Which accordion-family instrument gives Argentine Tango its melancholic voice?', opts: ['Bandoneón', 'Harmonium', 'Uilleann Pipes', 'Sopilka'], ans: 0, exp: 'The Bandoneón leads Buenos Aires milongas and tango orchestras.' },
+      { level: 'Advanced', topic: 'History', q: 'Which 16th-century warrior community originated the athletic Ukrainian Hopak?', opts: ['Zaporozhian Cossacks', 'Andalusian Gitanos', 'Kuruba Shepherds', 'Han Scholars'], ans: 0, exp: 'Hopak began as a celebratory victory dance among Zaporozhian Cossacks along the Dnipro.' },
+      { level: 'Advanced', topic: 'Cultural Traditions', q: 'In Argentine social milongas, what is the "cabeceo"?', opts: ['A foot sweep', 'Inviting a partner with eye contact & nod', 'A guitar strum', 'A lei exchange'], ans: 1, exp: 'The cabeceo is a respectful unspoken invitation via eye contact and a slight nod.' },
+      { level: 'Advanced', topic: 'States & Countries', q: 'Which UNESCO-recognized Levantine line dance originated on village mud rooftops?', opts: ['Dabke (Lebanon & Levant)', 'Rouf (Kashmir)', 'Fugdi (Goa)', 'Ceilidh (Scotland)'], ans: 0, exp: 'Dabke began when villagers linked shoulders to pack mud roofs before winter rains.' },
+      { level: 'Advanced', topic: 'Costumes', q: 'What is the woven flax skirt worn by Māori Kapa Haka performers called?', opts: ['Piupiu', 'Plakhta', 'Pavadai', 'Paʻu'], ans: 0, exp: 'The dried flax strands of the Piupiu rattle percussively with every takahi foot stomp.' },
+      { level: 'Advanced', topic: 'Instruments', q: 'Which percussive instruments accompany Kerala’s ritual Theyyam?', opts: ['Chenda, Elathalam & Kuzhal', 'Dholak & Manjira', 'Bandura & Bubon', 'Tanggu & Suona'], ans: 0, exp: 'The thunderous Chenda drum, Elathalam cymbals, and Kuzhal wind pipe accompany Theyyam.' },
+      { level: 'Advanced', topic: 'History', q: 'Which Indian classical tradition shares Romani rhythmic roots with Spanish Flamenco?', opts: ['Kathak', 'Manipuri', 'Sattriya', 'Odissi'], ans: 0, exp: 'Kathak’s percussive footwork (tatkar) and spins (chakkars) share deep parallels with Flamenco zapateado.' }
+    ];
+    const QUIZ_SECS = { Beginner: 25, Intermediate: 20, Advanced: 15 };
+    const QUIZ_BADGES = [
+      { id: 'first_quiz', icon: '🌱', title: 'First Step Scholar', desc: 'Complete your first quiz' },
+      { id: 'rhythm_streak', icon: '🔥', title: 'Rhythm Streak', desc: '3+ correct in a row' },
+      { id: 'heritage_master', icon: '🏆', title: 'Heritage Master', desc: 'Score 80%+ on any level' },
+      { id: 'speed_virtuoso', icon: '⚡', title: 'Speed Virtuoso', desc: 'Avg 10s+ left per question' },
+      { id: 'grand_sage', icon: '👑', title: 'Grand Cultural Sage', desc: '80%+ on Advanced level' }
+    ];
+
+    function quizExit() { clearInterval(state.quizTimer); state.quizMode = 'lobby'; goScreen('home'); }
+    function quizStart(lvl) {
+      clearInterval(state.quizTimer);
+      state.quizLevel = lvl; state.quizMode = 'active';
+      state.quizIdx = 0; state.quizPicked = null; state.quizTimedOut = false;
+      state.quizScore = 0; state.quizCorrect = 0; state.quizStreak = 0; state.quizBestStreak = 0; state.quizSavedSec = 0;
+      state.quizSec = QUIZ_SECS[lvl] || 20;
+      renderQuiz();
+      quizStartTick();
+    }
+    function quizStartTick() {
+      clearInterval(state.quizTimer);
+      state.quizTimer = setInterval(() => {
+        if (state.screen !== 'quiz' || state.quizMode !== 'active' || state.quizPicked !== null || state.quizTimedOut) return;
+        if (state.quizSec <= 1) {
+          clearInterval(state.quizTimer);
+          state.quizSec = 0; state.quizTimedOut = true; state.quizStreak = 0;
+          renderQuiz();
+        } else {
+          state.quizSec -= 1;
+          renderQuiz();
+        }
+      }, 1000);
+    }
+    function quizPick(i) {
+      if (state.quizPicked !== null || state.quizTimedOut) return;
+      clearInterval(state.quizTimer);
+      const qs = QUIZ_BANK.filter(x => x.level === state.quizLevel);
+      const q = qs[state.quizIdx];
+      state.quizPicked = i;
+      if (i === q.ans) {
+        state.quizCorrect += 1;
+        state.quizStreak += 1;
+        if (state.quizStreak > state.quizBestStreak) state.quizBestStreak = state.quizStreak;
+        state.quizSavedSec += state.quizSec;
+        state.quizScore += 100 + (state.quizSec * 4) + (state.quizStreak * 15);
+      } else {
+        state.quizStreak = 0;
+      }
+      renderQuiz();
+    }
+    function quizNext() {
+      const qs = QUIZ_BANK.filter(x => x.level === state.quizLevel);
+      if (state.quizIdx + 1 < qs.length) {
+        state.quizIdx += 1; state.quizPicked = null; state.quizTimedOut = false;
+        state.quizSec = QUIZ_SECS[state.quizLevel] || 20;
+        renderQuiz(); quizStartTick();
+      } else {
+        clearInterval(state.quizTimer);
+        const acc = state.quizCorrect / qs.length;
+        const avgS = state.quizSavedSec / qs.length;
+        state.quizBadges.add('first_quiz');
+        if (state.quizBestStreak >= 3) state.quizBadges.add('rhythm_streak');
+        if (acc >= 0.8) state.quizBadges.add('heritage_master');
+        if (avgS >= 10) state.quizBadges.add('speed_virtuoso');
+        if (state.quizLevel === 'Advanced' && acc >= 0.8) state.quizBadges.add('grand_sage');
+        state.quizBoard.unshift({ level: state.quizLevel, score: state.quizScore, ok: state.quizCorrect, tot: qs.length, streak: state.quizBestStreak });
+        state.quizBoard = state.quizBoard.slice(0, 8);
+        localStorage.setItem('movira_quiz_board', JSON.stringify(state.quizBoard));
+        localStorage.setItem('movira_quiz_badges', JSON.stringify([...state.quizBadges]));
+        state.quizMode = 'summary';
+        renderQuiz();
+      }
+    }
+    function renderQuiz() {
+      const body = document.getElementById('quizBody');
+      const badge = document.getElementById('quizHeaderBadge');
+      if (state.quizMode === 'active') {
+        const qs = QUIZ_BANK.filter(x => x.level === state.quizLevel);
+        const q = qs[state.quizIdx];
+        const maxS = QUIZ_SECS[state.quizLevel] || 20;
+        const answered = state.quizPicked !== null || state.quizTimedOut;
+        badge.textContent = `${state.quizLevel} · Q${state.quizIdx + 1}/${qs.length}`;
+        body.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="padding:4px 10px; border-radius:99px; background:${state.quizSec <= 5 ? '#FEE2E2' : '#FEF3C7'}; color:${state.quizSec <= 5 ? '#B91C1C' : '#92400E'}; font-size:11.5px; font-weight:800;">⏱ ${state.quizSec}s</span>
+            <span style="font-size:12.5px; font-weight:800; color:var(--violet-main);">${state.quizScore} pts · 🔥${state.quizStreak}</span>
+          </div>
+          <div style="height:6px; border-radius:99px; background:var(--lavender-soft); overflow:hidden; margin-bottom:14px;"><div style="width:${Math.round((state.quizSec / maxS) * 100)}%; height:100%; background:${state.quizSec <= 5 ? '#DC2626' : 'var(--violet-main)'};"></div></div>
+          <div style="background:var(--grad-hero); color:#fff; border-radius:20px; padding:15px; margin-bottom:12px;">
+            <span style="padding:3px 8px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:10px; font-weight:800;">${q.topic.toUpperCase()}</span>
+            <p style="margin:8px 0 0; font-size:15.5px; font-weight:700; line-height:1.38;">${q.q}</p>
+          </div>
+          <div style="display:grid; gap:8px; margin-bottom:12px;">
+            ${q.opts.map((opt, i) => {
+              let bg = '#fff', bd = 'var(--border)';
+              if (answered) {
+                if (i === q.ans) { bg = '#ECFDF5'; bd = '#059669'; }
+                else if (i === state.quizPicked) { bg = '#FEF2F2'; bd = '#DC2626'; }
+              }
+              return `<button onclick="quizPick(${i})" ${answered ? 'disabled' : ''} style="display:flex; align-items:center; gap:10px; padding:12px; border-radius:15px; border:1.5px solid ${bd}; background:${bg}; text-align:left; cursor:pointer;">
+                <span style="width:26px; height:26px; border-radius:50%; background:var(--lavender-soft); color:var(--purple-deep); display:grid; place-items:center; font-size:12px; font-weight:800; flex-shrink:0;">${String.fromCharCode(65 + i)}</span>
+                <span style="font-size:13px; font-weight:700; color:var(--purple-deep);">${opt}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div style="background:var(--lavender-soft); border:1px solid var(--border); border-radius:15px; padding:12px; margin-bottom:12px;">
+              <div style="font-size:10.5px; font-weight:800; color:var(--violet-main);">${state.quizTimedOut ? 'TIME UP · EXPLANATION' : (state.quizPicked === q.ans ? 'CORRECT! · EXPLANATION' : 'EXPLANATION')}</div>
+              <div style="font-size:12px; color:var(--purple-deep); font-weight:600; margin-top:3px; line-height:1.4;">${q.exp}</div>
+            </div>
+            <button onclick="quizNext()" style="width:100%; padding:12px; border-radius:14px; border:0; background:#22083D; color:#fff; font-size:13px; font-weight:800; cursor:pointer;">${state.quizIdx + 1 < qs.length ? 'Next Question →' : 'View Scoreboard & Badges →'}</button>
+          ` : ''}`;
+        return;
+      }
+      if (state.quizMode === 'summary') {
+        const qs = QUIZ_BANK.filter(x => x.level === state.quizLevel);
+        const pct = Math.round((state.quizCorrect / qs.length) * 100);
+        badge.textContent = `${state.quizLevel} Complete`;
+        body.innerHTML = `
+          <div style="background:var(--grad-hero); color:#fff; border-radius:22px; padding:20px; text-align:center; margin-bottom:14px;">
+            <div style="font-size:40px;">🏆</div>
+            <h3 class="display-font" style="margin:4px 0; font-size:20px;">${state.quizLevel} Quiz Complete!</h3>
+            <div style="font-size:13px; font-weight:800; color:#fde68a;">${state.quizScore} Points · ${state.quizCorrect}/${qs.length} (${pct}%) · Streak ${state.quizBestStreak}</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button onclick="state.quizMode='lobby'; renderQuiz();" style="padding:11px; border-radius:13px; border:1px solid var(--border); background:#fff; color:var(--purple-deep); font-weight:800; cursor:pointer;">Scoreboard &amp; Badges</button>
+            <button onclick="quizStart('${state.quizLevel}')" style="padding:11px; border-radius:13px; border:0; background:#22083D; color:#fff; font-weight:800; cursor:pointer;">Play Again</button>
+          </div>`;
+        return;
+      }
+      badge.textContent = `${state.quizBadges.size}/${QUIZ_BADGES.length} Badges`;
+      body.innerHTML = `
+        <strong style="font-size:14.5px; color:var(--purple-deep); display:block; margin-bottom:8px;">Choose Difficulty Level</strong>
+        <div style="display:grid; gap:8px; margin-bottom:16px;">
+          ${['Beginner', 'Intermediate', 'Advanced'].map(l => `
+            <div style="display:flex; align-items:center; gap:10px; padding:12px; border-radius:16px; background:var(--lavender-soft); border:1px solid var(--border);">
+              <div style="width:36px; height:36px; border-radius:50%; background:var(--violet-main); color:#fde68a; display:grid; place-items:center; font-weight:800;">${l[0]}</div>
+              <div style="flex:1;"><strong style="font-size:14px; color:var(--purple-deep); display:block;">${l} Level</strong><span style="font-size:11px; color:var(--muted);">6 Questions · ${QUIZ_SECS[l]}s Timer</span></div>
+              <button onclick="quizStart('${l}')" style="padding:8px 14px; border-radius:11px; border:0; background:#22083D; color:#fff; font-size:12px; font-weight:800; cursor:pointer;">Start</button>
+            </div>`).join('')}
+        </div>
+        <strong style="font-size:14.5px; color:var(--purple-deep); display:block; margin-bottom:8px;">Achievement Badges</strong>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
+          ${QUIZ_BADGES.map(b => {
+            const ok = state.quizBadges.has(b.id);
+            return `<div style="padding:10px; border-radius:14px; border:1px solid ${ok ? 'var(--violet-main)' : 'var(--border)'}; background:${ok ? '#FAF5FF' : '#F8FAFC'};">
+              <div style="font-size:20px;">${ok ? b.icon : '🔒'}</div>
+              <strong style="font-size:11.5px; color:${ok ? 'var(--purple-deep)' : 'var(--muted)'}; display:block;">${b.title}</strong>
+              <span style="font-size:10.5px; color:var(--muted);">${b.desc}</span>
+            </div>`;
+          }).join('')}
+        </div>
+        <strong style="font-size:14.5px; color:var(--purple-deep); display:block; margin-bottom:8px;">Scoreboard</strong>
+        ${state.quizBoard.length ? state.quizBoard.map(r => `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:13px; border:1px solid var(--border); background:#fff; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:700; color:var(--purple-deep);">${r.level} · ${r.ok}/${r.tot} · 🔥${r.streak}</span>
+            <strong style="font-size:13px; color:var(--violet-main);">${r.score} pts</strong>
+          </div>`).join('') : '<p style="font-size:12px; color:var(--muted);">Complete a quiz round to post your first score!</p>'}`;
+    }
+
+    const AI_SUGGESTIONS = [
+      'Tell me about Garba history',
+      'What instruments are used in Bihu?',
+      'Describe Lavani costume',
+      'Compare Kathak & Flamenco',
+      'Suggest a beginner dance',
+      'Give me a quiz question'
+    ];
+    function ensureAiWelcome() {
+      if (!state.aiHistory.length) {
+        state.aiHistory = [{
+          u: false,
+          src: 'MOVIRA Verified Cultural Archive',
+          text: 'Namaste! I am the MOVIRA Learning Assistant. Ask about any folk dance, history, costume, instrument, learning suggestion, or quiz question. Every answer uses verified reference material.'
+        }];
+      }
+    }
+    function buildGroundedAiReply(raw) {
+      const q = (raw || '').trim().toLowerCase();
+      if (q.includes('quiz') || q.includes('question') || q.includes('test me')) {
+        const item = QUIZ_BANK[state.aiHistory.length % QUIZ_BANK.length];
+        return {
+          u: false,
+          src: `MOVIRA Verified Quiz Bank · ${item.level}`,
+          text: `${item.level} Quiz (${item.topic}):\n${item.q}\n• A: ${item.opts[0]}\n• B: ${item.opts[1]}\n• C: ${item.opts[2]}\n• D: ${item.opts[3]}\n\nAnswer: ${item.opts[item.ans]} — ${item.exp}`,
+          actionQuiz: true
+        };
+      }
+      if (q.includes('suggest') || q.includes('recommend') || q.includes('beginner') || q.includes('intermediate') || q.includes('advanced')) {
+        const lvl = q.includes('advanced') ? 'Advanced' : (q.includes('intermediate') ? 'Intermediate' : 'Beginner');
+        const picks = DANCES.filter(d => d.level === lvl).slice(0, 3);
+        const p = picks[0];
+        return {
+          u: false,
+          src: 'MOVIRA Curriculum · Verified Reference',
+          text: `Learning Suggestion (${lvl}): Try ${picks.map(d => `${d.name} (${d.country})`).join(', ')}.\n\nFirst step in ${p.name}: "${p.steps[0].title}" — ${p.steps[0].desc} (${p.bpm} BPM).`,
+          danceId: p.id
+        };
+      }
+      if (q.includes('kathak')) {
+        const bridged = DANCES.filter(d => d.kathakBridge).slice(0, 3);
+        return {
+          u: false,
+          src: 'MOVIRA Comparative Heritage Archive',
+          text: bridged.map(d => `• ${d.name} (${d.country}): ${d.kathakBridge}`).join('\n\n'),
+          danceId: bridged[0]?.id
+        };
+      }
+      const dance = DANCES.find(d => q.includes(d.name.toLowerCase()) || q.includes(d.id.replace('_', ' ')) || q.includes(d.country.toLowerCase()) || q.includes(d.state.toLowerCase()));
+      if (dance) {
+        const det = getDetails(dance);
+        if (q.includes('costume') || q.includes('dress') || q.includes('wear')) {
+          return { u: false, src: `Verified Reference · ${dance.country}`, text: `${dance.name} Costume (${dance.origin}): ${det.costumeDetails || dance.costume}`, danceId: dance.id };
+        }
+        if (q.includes('instrument') || q.includes('music') || q.includes('drum')) {
+          return { u: false, src: `Verified Reference · ${dance.country}`, text: `${dance.name} Instruments: ${(det.instruments || [dance.musicInstr]).join(', ')}.\n\nMusical Note: ${dance.music}`, danceId: dance.id };
+        }
+        if (q.includes('history') || q.includes('origin') || q.includes('unesco')) {
+          return { u: false, src: `Verified Reference · ${dance.country}`, text: `${dance.name} History (${dance.origin}): ${det.history}\n\nCultural Significance: ${det.significance}`, danceId: dance.id };
+        }
+        return { u: false, src: `MOVIRA Verified Cultural Archive · ${dance.country}`, text: `${getFlag(dance.country)} ${dance.name} (${dance.origin} · ${dance.level}): ${dance.story}\n\n• Costume: ${dance.costume}\n• Instruments: ${dance.musicInstr}`, danceId: dance.id };
+      }
+      return {
+        u: false,
+        src: 'MOVIRA Grounded Reference Guardrail',
+        text: 'I only share verified cultural facts from MOVIRA’s reference archive and will not invent details.\n\nTry asking about Garba, Bhangra, Lavani, Bihu, Kalbelia, Theyyam, Kummi, Flamenco, Irish Dance, Hula, Tango, Hopak, or Dragon Dance—or ask for a learning suggestion or quiz question!'
+      };
+    }
+    function askAssistant(prompt) {
+      const txt = (prompt || '').trim();
+      if (!txt) return;
+      ensureAiWelcome();
+      state.aiHistory.push({ u: true, text: txt });
+      state.aiHistory.push(buildGroundedAiReply(txt));
+      localStorage.setItem('movira_ai_chat', JSON.stringify(state.aiHistory.slice(-30)));
+      renderAssistant();
+    }
+    function askAssistantFromInput() {
+      const inp = document.getElementById('aiInput');
+      const v = inp.value; inp.value = '';
+      askAssistant(v);
+    }
+    function clearAssistantChat() {
+      state.aiHistory = [];
+      localStorage.removeItem('movira_ai_chat');
+      ensureAiWelcome();
+      renderAssistant();
+    }
+    function renderAssistant() {
+      ensureAiWelcome();
+      document.getElementById('aiSuggestChips').innerHTML = AI_SUGGESTIONS.map(s =>
+        `<button class="chip" onclick="askAssistant('${s.replace(/'/g, "\\'")}')">${s}</button>`
+      ).join('');
+      document.getElementById('aiChatBody').innerHTML = state.aiHistory.map(m => `
+        <div style="justify-self:${m.u ? 'end' : 'start'}; max-width:86%; padding:11px 13px; border-radius:17px; ${m.u ? 'background:var(--grad-hero); color:#fff;' : 'background:var(--lavender-soft); border:1px solid var(--border); color:var(--purple-deep);'}">
+          ${!m.u ? `<div style="font-size:10px; font-weight:800; color:var(--violet-main); margin-bottom:4px;">✓ ${m.src || 'MOVIRA Reference'}</div>` : ''}
+          <div style="font-size:12.5px; line-height:1.42; white-space:pre-line;">${m.text}</div>
+          ${m.danceId ? `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;"><button onclick="openDance('${m.danceId}')" style="padding:5px 10px; border-radius:99px; border:1px solid var(--border); background:#fff; color:var(--purple-deep); font-size:11px; font-weight:800; cursor:pointer;">Open Dance Guide →</button><button onclick="state.tutDanceId='${m.danceId}'; goScreen('tutorials')" style="padding:5px 10px; border-radius:99px; border:0; background:var(--violet-main); color:#fff; font-size:11px; font-weight:800; cursor:pointer;">Practice Steps →</button></div>` : ''}
+          ${m.actionQuiz ? `<button onclick="goScreen('quiz')" style="margin-top:8px; padding:5px 10px; border-radius:99px; border:0; background:#22083D; color:#fde68a; font-size:11px; font-weight:800; cursor:pointer;">Open Timed Quiz →</button>` : ''}
+        </div>
+      `).join('');
     }
 
     function resetHomeFilters() {

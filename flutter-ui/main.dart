@@ -10,6 +10,8 @@ import 'screens/indian_dances_screen.dart';
 import 'screens/world_dances_screen.dart';
 import 'screens/video_learning_screen.dart';
 import 'screens/tutorial_hub_screen.dart';
+import 'screens/quiz_screen.dart';
+import 'screens/assistant_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/saved_profile_screens.dart';
@@ -98,6 +100,9 @@ class _MoviraShellState extends State<MoviraShell> {
   final Map<String, Set<int>> _completedTutorialSteps = {
     'garba': {0},
   };
+  final List<QuizScoreRecord> _quizScoreboard = [];
+  final Set<String> _quizBadges = {};
+  List<AssistantChatMessage> _assistantMessages = [];
 
   bool _requireAccountFor(String feature) {
     if (widget.authController.isAuthenticated) return true;
@@ -250,6 +255,36 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openQuiz() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraQuizScreen(
+          scoreboard: _quizScoreboard,
+          unlockedBadges: _quizBadges,
+          onQuizCompleted: (record, newBadges) => setState(() {
+            _quizScoreboard.insert(0, record);
+            _quizBadges.addAll(newBadges);
+          }),
+        ),
+      ),
+    );
+  }
+
+  void _openAssistant() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraAssistantScreen(
+          messages: _assistantMessages,
+          onMessagesChanged: (msgs) =>
+              setState(() => _assistantMessages = msgs),
+          onOpenDance: _openDetail,
+          onOpenTutorials: _openTutorials,
+          onOpenQuiz: _openQuiz,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -264,6 +299,8 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenWorldDances: _openWorldDances,
         onOpenVideoLearning: _openVideoLearning,
         onOpenTutorials: _openTutorials,
+        onOpenQuiz: _openQuiz,
+        onOpenAssistant: _openAssistant,
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,

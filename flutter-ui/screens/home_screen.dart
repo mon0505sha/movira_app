@@ -22,6 +22,8 @@ class MoviraHomeScreen extends StatefulWidget {
     this.onOpenWorldDances,
     this.onOpenVideoLearning,
     this.onOpenTutorials,
+    this.onOpenQuiz,
+    this.onOpenAssistant,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -37,6 +39,8 @@ class MoviraHomeScreen extends StatefulWidget {
   final VoidCallback? onOpenWorldDances;
   final VoidCallback? onOpenVideoLearning;
   final VoidCallback? onOpenTutorials;
+  final VoidCallback? onOpenQuiz;
+  final VoidCallback? onOpenAssistant;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -563,6 +567,164 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                           ),
                           Text(
                             'Step images, videos, instructions & progress tracker',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // Dedicated Folk Dance Quiz Banner
+          if (widget.onOpenQuiz != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenQuiz,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF4C1D95), Color(0xFF8B5CF6)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.emoji_events_rounded,
+                        color: Color(0xFFFDE68A),
+                        size: 30,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'CULTURAL QUIZ CHALLENGE',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Folk Dance Quiz & Badges',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'History, costumes, instruments, timers & scoreboard',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // Dedicated AI-Powered Learning Assistant Banner
+          if (widget.onOpenAssistant != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenAssistant,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF2E1065), Color(0xFF7C3AED)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.auto_awesome_rounded,
+                        color: Color(0xFFFDE68A),
+                        size: 30,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'AI LEARNING ASSISTANT',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Ask MOVIRA Cultural Guide',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Verified history, costumes, instruments & quiz help',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
