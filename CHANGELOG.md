@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0d90d87] - 2026-12-25 17:11:28 IST
+
+### Progression Summary
+- Upgraded **My Collections** across `flutter-ui/` (`MoviraSavedScreen` in `saved_profile_screens.dart` and account-tied wiring in `main.dart`) and both interactive HTML prototypes (`ui-prototype/index.html` and `movira_app_ui_prototype.html`).
+- Added support for saving, filtering, and removing **Dances**, **Videos**, **Tutorials**, **Articles**, and **Cultural Facts**, plus creating and renaming custom collections.
+- Added account-keyed persistence and cross-device **Sync Now** status indicators tied to the signed-in user's email (`531d569` -> `a204de3` -> `0d90d87`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__17-00-01.log` (0 bytes), `2026-12-25__16-47-39.log` (1908 bytes), `2026-12-25__13-34-44.log` (358 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [531d569] - 2026-12-25 17:04:46 IST
 
 ### Progression Summary
