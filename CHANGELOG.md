@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7cb837c] - 2026-12-25 17:47:13 IST
+
+### Progression Summary
+- Added the **Offline Learning** feature across `flutter-ui/` (`MoviraOfflineLearningScreen` in `offline_learning_screen.dart`, Home banner & download state in `home_screen.dart` and `main.dart`) and both interactive HTML prototypes (`ui-prototype/index.html` and `movira_app_ui_prototype.html`).
+- Enabled downloading dance articles, artwork images, and step-by-step learning materials, with a separate **Downloaded** section and an integrated **Offline Reader**.
+- Included **Community & Offline Guidelines**, moderation safety notes, and **Privacy Controls** (`Download on Wi-Fi Only`, `Keep Private to This Device`) (`c4944d4` -> `a10df06` -> `7cb837c`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__17-00-01.log` (0 bytes), `2026-12-25__16-47-39.log` (1908 bytes), `2026-12-25__13-34-44.log` (358 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [c4944d4] - 2026-12-25 17:43:26 IST
 
 ### Progression Summary
