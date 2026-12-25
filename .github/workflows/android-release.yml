@@ -61,8 +61,17 @@ jobs:
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings || true
-          flutter build apk --release
-          flutter build appbundle --release
+          flutter build apk --release 2>&1 | tee build_output.log
+          test "${PIPESTATUS[0]}" -eq 0
+          flutter build appbundle --release 2>&1 | tee -a build_output.log
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Upload Build Log on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-debug-log-v1.0.3
+          path: movira_build/build_output.log
 
       - name: Zipalign, Sign & Verify Release APK (v1+v2+v3)
         working-directory: movira_build
