@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0078ece] - 2026-12-25 18:45:00 IST
+
+### Progression Summary
+- Replaced `Iterable.firstOrNull` in `flutter-ui/screens/dance_detail_screen.dart` with `dart:core` `firstWhere(..., orElse: () => null)` for full Dart 3 compatibility.
+- Updated `.github/workflows/android-release.yml` to retain `flutter create`'s native Gradle configuration and populate all mipmap densities (`mdpi`–`xxxhdpi`) for `MOVIRA-v1.0.0-release.apk` and `MOVIRA-v1.0.0-release.aab` (`0cebead` -> `b084426` -> `0078ece`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [0cebead] - 2026-12-25 18:38:00 IST
 
 ### Progression Summary
