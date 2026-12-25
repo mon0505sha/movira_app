@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0d0fdf5] - 2026-12-25 12:18:00 IST
+
+- **Progression**: `419f749` --> `8a81fa0` --> `0d0fdf5`
+- **Old Commit Hash**: `419f749`
+- **New Commit Hash**: `0d0fdf5`
+- **Timestamp (IST)**: `2026-12-25 12:18:00 IST`
+- **Commit Message**: `feat(detail): add folk dance encyclopedia page, expandable cards, in-app video player and related dances`
+
+### Progression Summary
+Enriched all 12 folk dances in `flutter-ui/models/folk_dance.dart` with `history`, `culturalSignificance`, `geoLocation`, `costumeDetails`, `instruments`, `performanceStyle`, `interestingFacts`, `videos` (`DanceVideo`), and `relatedDanceIds`.
+Redesigned `flutter-ui/screens/dance_detail_screen.dart` with an illustrated hero banner, quick stat strip, Visual Highlights gallery, 7 expandable Dance Encyclopedia cards, Watch & Practice Videos section, step-by-step breakdown, and Related Folk Dances carousel.
+Built a zero-error In-App Video Player modal (`_InAppVideoPlayerSheet` in Flutter and `#videoModal` in `ui-prototype/index.html`) featuring animated stage playback, synchronized step captions, seek scrubber, playback speed controls, Practice Studio handoff, and verified YouTube search links.
+Wired `onOpenRelated` navigation in `flutter-ui/main.dart` and mirrored all features into `ui-prototype/index.html` (4 files, +1,825 / -63 lines).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-25__11-52-21.log` grew to 1,203 B during the previous session, and `2026-12-25__12-07-03.log` (0 B) is the newest session file.
+All `.log` files remain local and untracked per `.gitignore`.
+Raw keylog contents are intentionally omitted to avoid exposing personal typing or credentials.
+
+---
+
 ## [419f749] - 2026-12-25 12:00:00 IST
 
 - **Progression**: `90f2db3` --> `ebf0a96` --> `419f749`
