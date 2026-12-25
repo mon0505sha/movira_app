@@ -15,6 +15,7 @@ import 'screens/assistant_screen.dart';
 import 'screens/progress_dashboard_screen.dart';
 import 'screens/notifications_screen.dart';
 import 'screens/community_screen.dart';
+import 'screens/offline_learning_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/saved_profile_screens.dart';
@@ -107,6 +108,7 @@ class _MoviraShellState extends State<MoviraShell> {
   final Set<String> _quizBadges = {};
   List<AssistantChatMessage> _assistantMessages = [];
   final Set<String> _exploredDanceIds = {'garba', 'flamenco', 'bhangra'};
+  final Set<String> _offlineDownloadedIds = {'off_garba', 'off_flamenco'};
   bool _notificationsMasterEnabled = true;
   final Map<String, bool> _notificationPrefs = {
     'Daily': true,
@@ -397,6 +399,22 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openOfflineLearning() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraOfflineLearningScreen(
+          downloadedIds: _offlineDownloadedIds,
+          onToggleDownload: (id) => setState(() {
+            if (!_offlineDownloadedIds.add(id)) {
+              _offlineDownloadedIds.remove(id);
+            }
+          }),
+          onOpenDance: _openDetail,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -416,6 +434,7 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenProgress: _openProgressDashboard,
         onOpenNotifications: _openNotifications,
         onOpenCommunity: _openCommunity,
+        onOpenOffline: _openOfflineLearning,
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,

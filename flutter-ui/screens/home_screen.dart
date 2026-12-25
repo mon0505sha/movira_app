@@ -27,6 +27,7 @@ class MoviraHomeScreen extends StatefulWidget {
     this.onOpenProgress,
     this.onOpenNotifications,
     this.onOpenCommunity,
+    this.onOpenOffline,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -47,6 +48,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final VoidCallback? onOpenProgress;
   final VoidCallback? onOpenNotifications;
   final VoidCallback? onOpenCommunity;
+  final VoidCallback? onOpenOffline;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -968,6 +970,85 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                           ),
                           Text(
                             'Likes, comments, guidelines, moderation & privacy',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // Dedicated Offline Learning Banner
+          if (widget.onOpenOffline != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenOffline,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF22083D), Color(0xFF5B21B6)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.offline_pin_rounded,
+                        color: Color(0xFFFDE68A),
+                        size: 28,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'OFFLINE LEARNING',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Downloaded Guides & Packs',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Save dance articles, images & steps for offline study',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
