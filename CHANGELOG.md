@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2eb0265] - 2026-12-25 12:43:16 IST
+
+### Progression Summary
+- Added a dedicated World Folk Dance section across `flutter-ui/` (`MoviraWorldDancesScreen` in `world_dances_screen.dart`, Home banner & callback in `home_screen.dart` and `main.dart`) and both interactive HTML prototypes (`ui-prototype/index.html` and `movira_app_ui_prototype.html`).
+- Expanded `kMoviraDances` and `DANCES` with 7 new global traditions (**Irish Dance**, **Hula**, **Argentine Tango**, **Dragon Dance (Wu Long)**, **Ukrainian Hopak**, **Māori Haka**, and **Dabke**) alongside **Flamenco**, **Samba**, **Kpanlogo**, **Bon Odori**, **Jarabe Tapatío**, and **Ceilidh** — 13 world traditions across 13 countries.
+- Added country flags, origins, cultural information, custom artwork thumbnails, continent filters, and **Kathak-Inspired Cultural Bridges** comparing Kathak (*tatkar*, *mudras*, *chakkars*, *jugalbandi*) with Flamenco, Irish Dance, Hula, Tango, and Hopak (`e69508f` -> `b5a303a` -> `2eb0265`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__12-07-03.log` (0 bytes), `2026-12-25__11-52-21.log` (1203 bytes), `2026-12-25__11-43-53.log` (118 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [e69508f] - 2026-12-25 12:29:39 IST
 
 ### Progression Summary
