@@ -8,6 +8,7 @@ import 'screens/global_search_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/indian_dances_screen.dart';
 import 'screens/world_dances_screen.dart';
+import 'screens/video_learning_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/saved_profile_screens.dart';
@@ -91,6 +92,8 @@ class MoviraShell extends StatefulWidget {
 class _MoviraShellState extends State<MoviraShell> {
   int _tab = 0;
   final Set<String> _saved = {'garba', 'flamenco'};
+  final Set<String> _savedVideos = {'garba_v0', 'flamenco_v0'};
+  final Map<String, int> _videoProgress = {'garba_v0': 68};
 
   bool _requireAccountFor(String feature) {
     if (widget.authController.isAuthenticated) return true;
@@ -210,6 +213,24 @@ class _MoviraShellState extends State<MoviraShell> {
     );
   }
 
+  void _openVideoLearning([String? initialVideoId]) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MoviraVideoLearningScreen(
+          savedVideoIds: _savedVideos,
+          videoProgress: _videoProgress,
+          initialVideoId: initialVideoId,
+          onToggleBookmark: (vid) => setState(() {
+            if (!_savedVideos.add(vid)) _savedVideos.remove(vid);
+          }),
+          onProgressChanged: (vid, sec) {
+            _videoProgress[vid] = sec;
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -222,6 +243,7 @@ class _MoviraShellState extends State<MoviraShell> {
         onOpenGlobalSearch: () => _openGlobalSearch(),
         onOpenIndianDances: _openIndianDances,
         onOpenWorldDances: _openWorldDances,
+        onOpenVideoLearning: _openVideoLearning,
         userName: widget.authController.user.name,
         isGuest: !widget.authController.isAuthenticated,
         onRequestAuth: widget.onRequestAuth,

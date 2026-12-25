@@ -20,6 +20,7 @@ class MoviraHomeScreen extends StatefulWidget {
     this.onOpenGlobalSearch,
     this.onOpenIndianDances,
     this.onOpenWorldDances,
+    this.onOpenVideoLearning,
     this.userName = 'Guest Explorer',
     this.isGuest = false,
     this.onRequestAuth,
@@ -33,6 +34,7 @@ class MoviraHomeScreen extends StatefulWidget {
   final VoidCallback? onOpenGlobalSearch;
   final VoidCallback? onOpenIndianDances;
   final VoidCallback? onOpenWorldDances;
+  final VoidCallback? onOpenVideoLearning;
   final String userName;
   final bool isGuest;
   final VoidCallback? onRequestAuth;
@@ -401,6 +403,85 @@ class _MoviraHomeScreenState extends State<MoviraHomeScreen> {
                           ),
                           Text(
                             'Flamenco, Irish, Hula, Tango, Samba, Hopak, Dragon Dance',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: Color(0xFFFDE68A)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // Dedicated Video Learning Studio Banner
+          if (widget.onOpenVideoLearning != null) ...[
+            GestureDetector(
+              onTap: widget.onOpenVideoLearning,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF3B0764), Color(0xFF7C3AED)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: MoviraColors.deepPurple.withValues(alpha: 0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.play_circle_filled_rounded,
+                        color: Color(0xFFFDE68A),
+                        size: 32,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'VIDEO LEARNING STUDIO',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFFDE68A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Performances, Tutorials & Demos',
+                            style: TextStyle(
+                              fontFamily: 'Cinzel',
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Subtitles, speed control, bookmarks & resume watching',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

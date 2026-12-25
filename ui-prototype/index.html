@@ -2117,12 +2117,23 @@
               </div>
 
               <!-- Dedicated World Folk Heritage Banner -->
-              <div onclick="goScreen('world')" style="background:linear-gradient(135deg,#1E1B4B,#5B21B6); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(30,27,75,0.45);">
+              <div onclick="goScreen('world')" style="background:linear-gradient(135deg,#1E1B4B,#5B21B6); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:12px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(30,27,75,0.45);">
                 <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">🌍</div>
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">WORLD FOLK HERITAGE</div>
                   <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Explore Global Traditions</div>
                   <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Flamenco, Irish, Hula, Tango, Samba, Hopak, Dragon Dance</div>
+                </div>
+                <span style="color:#fde68a; font-weight:800;">→</span>
+              </div>
+
+              <!-- Dedicated Video Learning Studio Banner -->
+              <div onclick="goScreen('videos')" style="background:linear-gradient(135deg,#3B0764,#7C3AED); border-radius:22px; padding:14px 16px; color:#fff; display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:pointer; box-shadow:0 12px 24px -12px rgba(59,7,100,0.45);">
+                <div style="width:48px; height:48px; border-radius:15px; background:rgba(255,255,255,0.14); display:grid; place-items:center; flex-shrink:0; font-size:22px;">▶</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10.5px; font-weight:800; letter-spacing:0.1em; color:#fde68a;">VIDEO LEARNING STUDIO</div>
+                  <div class="display-font" style="font-size:15.5px; font-weight:700; margin:1px 0;">Performances, Tutorials &amp; Demos</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.84); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Subtitles, speed control, bookmarks &amp; resume watching</div>
                 </div>
                 <span style="color:#fde68a; font-weight:800;">→</span>
               </div>
@@ -2210,6 +2221,31 @@
               <div class="chip-strip" id="worldRegionChips" style="margin-bottom:14px;"></div>
               <div id="kathakBridgeBox" style="margin-bottom:16px;"></div>
               <div id="worldBody"></div>
+            </div>
+          </section>
+
+          <!-- 3D. VIDEO LEARNING STUDIO -->
+          <section class="screen" id="screen-videos" aria-label="Video Learning Studio">
+            <div style="background:var(--grad-hero); color:#fff; padding:42px 18px 18px; border-radius:0 0 26px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <button class="icon-btn glass" onclick="goScreen('home')" aria-label="Back to Home">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span style="padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); color:#fde68a; font-size:11px; font-weight:800;">Legally Curated Cultural Archive</span>
+              </div>
+              <h2 class="display-font" style="margin:0; font-size:23px;">Video Learning Studio</h2>
+              <p style="margin:3px 0 0; font-size:12px; color:rgba(245,242,255,0.86);">Performances, Tutorials &amp; Demonstrations with Subtitles &amp; Resume</p>
+            </div>
+            <div class="screen-pad">
+              <div id="vlPlayerCard"></div>
+              <div id="vlContinueBox" style="margin-top:14px;"></div>
+              <div id="vlRelatedBox" style="margin-top:14px;"></div>
+              <div class="search-box" style="margin:14px 0 10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="vlSearch" type="search" placeholder="Search performances, tutorials, demonstrations…" oninput="state.videoQuery=this.value; renderVideoList();" />
+              </div>
+              <div class="chip-strip" id="vlCatChips" style="margin-bottom:12px;"></div>
+              <div id="vlListBody"></div>
             </div>
           </section>
 
@@ -3060,6 +3096,7 @@
       { id: 'home', label: '04 · Home Feed' },
       { id: 'india', label: '04b · Indian Dances' },
       { id: 'world', label: '04c · World Dances' },
+      { id: 'videos', label: '04d · Video Studio' },
       { id: 'discover', label: '05 · Explore' },
       { id: 'detail', label: '06 · Dance Detail' },
       { id: 'practice', label: '07 · Practice Studio' },
@@ -3082,6 +3119,16 @@
       worldRegion: 'All',
       worldQuery: '',
       showKathakBridge: true,
+      videoCat: 'All',
+      videoQuery: '',
+      videoBookmarks: new Set(JSON.parse(localStorage.getItem('movira_v_bm') || '["garba_v0","flamenco_v0"]')),
+      videoProgress: JSON.parse(localStorage.getItem('movira_v_prog') || '{"garba_v0":68}'),
+      vlActiveId: 'garba_v0',
+      vlPlaying: false,
+      vlSpeed: 1,
+      vlSubtitles: true,
+      vlFull: false,
+      vlTimer: null,
       discoverLevel: 'All',
       discoverCountry: 'All',
       discoverState: 'All',
@@ -3325,7 +3372,7 @@
       if (target) target.classList.add('active');
 
       const statusBar = document.getElementById('statusBar');
-      const lightInk = ['splash', 'auth', 'india', 'world', 'detail', 'practice', 'profile'].includes(id);
+      const lightInk = ['splash', 'auth', 'india', 'world', 'videos', 'detail', 'practice', 'profile'].includes(id);
       statusBar.className = 'android-status ' + (lightInk ? 'light-ink' : 'dark-ink');
 
       const navWrap = document.getElementById('bottomNavWrap');
@@ -3338,6 +3385,7 @@
       if (id === 'home') renderHome();
       if (id === 'india') renderIndia();
       if (id === 'world') renderWorld();
+      if (id === 'videos') renderVideos();
       if (id === 'discover') renderDiscover();
       if (id === 'saved') renderSaved();
       if (id === 'profile') renderProfile();
@@ -3567,6 +3615,202 @@
           </div>
         </article>
       `).join('');
+    }
+
+    function getVideoCatalog() {
+      const list = [];
+      DANCES.forEach(d => {
+        const det = getDetails(d);
+        (det.videos || []).forEach((v, idx) => {
+          const cat = v[1] === 'Performance' ? 'Performance' : (idx % 2 === 1 ? 'Tutorial' : 'Demonstration');
+          list.push({
+            id: `${d.id}_v${idx}`,
+            dance: d,
+            title: v[0],
+            category: cat,
+            durLabel: v[2],
+            durSec: v[3],
+            ytQuery: v[4],
+            license: v[0].includes('UNESCO') ? 'UNESCO ICH Public Cultural Archive' : 'Official Cultural / Educational YouTube Source',
+            subtitles: [
+              `${d.name} (${d.country}) · ${d.musicInstr}`,
+              ...(d.steps || []).map(s => `${s.title}: ${s.desc}`),
+              d.music
+            ]
+          });
+        });
+      });
+      return list;
+    }
+
+    function saveVideoState() {
+      localStorage.setItem('movira_v_bm', JSON.stringify([...state.videoBookmarks]));
+      localStorage.setItem('movira_v_prog', JSON.stringify(state.videoProgress));
+    }
+
+    function renderVideos() {
+      renderVlPlayer();
+      renderVlContinue();
+      renderVlRelated();
+      renderVideoList();
+    }
+
+    function renderVlPlayer() {
+      const cat = getVideoCatalog();
+      const item = cat.find(x => x.id === state.vlActiveId) || cat[0];
+      state.vlActiveId = item.id;
+      const sec = state.videoProgress[item.id] || 0;
+      const subIdx = Math.floor(sec / 6) % item.subtitles.length;
+      const isBm = state.videoBookmarks.has(item.id);
+      const box = document.getElementById('vlPlayerCard');
+      box.innerHTML = `
+        <div style="background:#1A0833; border-radius:22px; padding:13px; color:#fff; ${state.vlFull ? 'position:fixed; inset:16px; z-index:90; display:flex; flex-direction:column; justify-content:center;' : ''}">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="padding:3px 9px; border-radius:99px; background:rgba(255,255,255,0.14); color:#fde68a; font-size:11px; font-weight:800;">${item.category} · ${getFlag(item.dance.country)} ${item.dance.name}</span>
+            <div style="display:flex; gap:6px;">
+              <button onclick="vlToggleBookmark('${item.id}')" style="background:rgba(255,255,255,0.12); border:0; color:#fde68a; border-radius:9px; padding:4px 8px; font-size:12px; cursor:pointer;">${isBm ? '★ Saved' : '☆ Save'}</button>
+              <button onclick="vlToggleFull()" style="background:rgba(255,255,255,0.12); border:0; color:#fff; border-radius:9px; padding:4px 8px; font-size:12px; cursor:pointer;">${state.vlFull ? '✕ Exit' : '⛶ Full'}</button>
+            </div>
+          </div>
+          <div onclick="vlTogglePlay()" style="height:${state.vlFull ? '280px' : '168px'}; border-radius:16px; background:${item.dance.grad}; position:relative; display:grid; place-items:center; cursor:pointer; overflow:hidden;">
+            <div style="transform:scale(${state.vlFull ? '1.1' : '0.88'});">${ARTWORKS[item.dance.art]('#FDE68A')}</div>
+            <div style="position:absolute; width:48px; height:48px; border-radius:50%; background:rgba(0,0,0,0.46); display:grid; place-items:center; font-size:18px; color:#fff;">${state.vlPlaying ? '❚❚' : '▶'}</div>
+            ${state.vlSubtitles ? `<div style="position:absolute; left:10px; right:10px; bottom:8px; background:rgba(0,0,0,0.74); padding:6px 10px; border-radius:9px; font-size:11px; text-align:center; line-height:1.35;">${item.subtitles[subIdx]}</div>` : ''}
+          </div>
+          <div style="margin-top:9px; font-size:13.5px; font-weight:800;">${item.title}</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.72); display:flex; justify-content:space-between; align-items:center;">
+            <span>${item.license}</span>
+            <a href="https://www.youtube.com/results?search_query=${item.ytQuery}" target="_blank" rel="noopener" style="color:#fde68a; font-weight:700; text-decoration:none;">Official Source ↗</a>
+          </div>
+          <input type="range" min="0" max="${item.durSec}" value="${sec}" oninput="vlSeek(this.value)" style="width:100%; accent-color:#fde68a; margin:8px 0 4px;" />
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button onclick="vlTogglePlay()" style="background:#fde68a; color:#22083D; border:0; border-radius:99px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer;">${state.vlPlaying ? 'Pause' : 'Play'}</button>
+            <span style="font-size:11px; font-weight:700;">${fmtTime(sec)} / ${item.durLabel}</span>
+            <button onclick="vlToggleCC()" style="background:${state.vlSubtitles ? '#fde68a' : 'rgba(255,255,255,0.14)'}; color:${state.vlSubtitles ? '#22083D' : '#fff'}; border:0; border-radius:8px; padding:3px 7px; font-size:10.5px; font-weight:800; cursor:pointer;">CC</button>
+            <div style="margin-left:auto; display:flex; gap:3px;">
+              ${[0.5, 0.75, 1, 1.25, 1.5].map(sp => `<button onclick="vlSetSpeed(${sp})" style="background:${state.vlSpeed === sp ? '#7C3AED' : 'rgba(255,255,255,0.14)'}; color:#fff; border:0; border-radius:7px; padding:3px 6px; font-size:10.5px; font-weight:700; cursor:pointer;">${sp}×</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function vlStartLoop() {
+      clearInterval(state.vlTimer);
+      state.vlTimer = setInterval(() => {
+        if (!state.vlPlaying || state.screen !== 'videos') return;
+        const cat = getVideoCatalog();
+        const item = cat.find(x => x.id === state.vlActiveId) || cat[0];
+        const next = ((state.videoProgress[item.id] || 0) + 1) % item.durSec;
+        state.videoProgress[item.id] = next;
+        saveVideoState();
+        renderVlPlayer();
+      }, Math.round(1000 / state.vlSpeed));
+    }
+
+    function vlTogglePlay() {
+      state.vlPlaying = !state.vlPlaying;
+      if (state.vlPlaying) vlStartLoop(); else clearInterval(state.vlTimer);
+      renderVlPlayer();
+      renderVlContinue();
+    }
+    function vlSetSpeed(sp) { state.vlSpeed = sp; if (state.vlPlaying) vlStartLoop(); renderVlPlayer(); }
+    function vlToggleCC() { state.vlSubtitles = !state.vlSubtitles; renderVlPlayer(); }
+    function vlToggleFull() { state.vlFull = !state.vlFull; renderVlPlayer(); }
+    function vlSeek(v) { state.videoProgress[state.vlActiveId] = Number(v); saveVideoState(); renderVlPlayer(); }
+    function vlToggleBookmark(id) {
+      if (state.videoBookmarks.has(id)) state.videoBookmarks.delete(id); else state.videoBookmarks.add(id);
+      saveVideoState(); renderVideos();
+    }
+    function vlSelect(id) {
+      state.vlActiveId = id;
+      state.vlPlaying = true;
+      vlStartLoop();
+      renderVideos();
+    }
+
+    function renderVlContinue() {
+      const cat = getVideoCatalog();
+      const cont = cat.filter(x => (state.videoProgress[x.id] || 0) > 0);
+      const box = document.getElementById('vlContinueBox');
+      if (!cont.length) { box.innerHTML = ''; return; }
+      box.innerHTML = `
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin-bottom:7px;">Continue Watching</strong>
+        <div style="display:flex; gap:9px; overflow-x:auto; padding-bottom:4px;">
+          ${cont.map(c => {
+            const sec = state.videoProgress[c.id] || 0;
+            const pct = Math.max(6, Math.round((sec / c.durSec) * 100));
+            return `<div onclick="vlSelect('${c.id}')" style="min-width:195px; padding:9px 11px; border-radius:14px; background:var(--lavender-soft); border:1px solid var(--border); cursor:pointer;">
+              <div style="font-size:12px; font-weight:800; color:var(--purple-deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.title}</div>
+              <div style="font-size:10.5px; color:var(--violet-main); font-weight:700; margin:3px 0 6px;">Resume at ${fmtTime(sec)} / ${c.durLabel}</div>
+              <div style="height:4px; border-radius:99px; background:#fff; overflow:hidden;"><div style="width:${pct}%; height:100%; background:var(--violet-main);"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderVlRelated() {
+      const cat = getVideoCatalog();
+      const cur = cat.find(x => x.id === state.vlActiveId) || cat[0];
+      const rel = cat.filter(x => x.id !== cur.id && (x.dance.id === cur.dance.id || x.dance.region === cur.dance.region)).slice(0, 5);
+      document.getElementById('vlRelatedBox').innerHTML = `
+        <strong style="font-size:14px; color:var(--purple-deep); display:block; margin-bottom:7px;">Related Videos</strong>
+        <div style="display:flex; gap:9px; overflow-x:auto; padding-bottom:4px;">
+          ${rel.map(r => `
+            <div onclick="vlSelect('${r.id}')" style="min-width:188px; padding:9px 10px; border-radius:14px; border:1px solid var(--border); background:#fff; display:flex; gap:8px; align-items:center; cursor:pointer;">
+              <div style="width:36px; height:36px; border-radius:10px; background:${r.dance.grad}; color:#fff; display:grid; place-items:center; flex-shrink:0;">▶</div>
+              <div style="min-width:0;">
+                <div style="font-size:11.5px; font-weight:800; color:var(--purple-deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.title}</div>
+                <div style="font-size:10.5px; color:var(--muted);">${r.category} · ${r.durLabel}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderVideoList() {
+      const cats = ['All', 'Performances', 'Tutorials', 'Demonstrations', 'Bookmarked'];
+      document.getElementById('vlCatChips').innerHTML = cats.map(c =>
+        `<button class="chip ${state.videoCat === c ? 'active' : ''}" onclick="state.videoCat='${c}'; renderVideoList();">${c}</button>`
+      ).join('');
+      const q = (state.videoQuery || '').trim().toLowerCase();
+      const filtered = getVideoCatalog().filter(item => {
+        const mc = state.videoCat === 'All' ||
+          (state.videoCat === 'Performances' && item.category === 'Performance') ||
+          (state.videoCat === 'Tutorials' && item.category === 'Tutorial') ||
+          (state.videoCat === 'Demonstrations' && item.category === 'Demonstration') ||
+          (state.videoCat === 'Bookmarked' && state.videoBookmarks.has(item.id));
+        const mq = !q || [item.title, item.dance.name, item.dance.country, item.category].some(v => v.toLowerCase().includes(q));
+        return mc && mq;
+      });
+      const body = document.getElementById('vlListBody');
+      if (!filtered.length) {
+        body.innerHTML = `<div class="chart-card" style="text-align:center; padding:24px;"><strong>No videos match</strong></div>`;
+        return;
+      }
+      body.innerHTML = filtered.map(item => {
+        const isBm = state.videoBookmarks.has(item.id);
+        const prog = state.videoProgress[item.id] || 0;
+        const active = item.id === state.vlActiveId;
+        return `
+          <article class="home-list-card" style="${active ? 'border-color:var(--violet-main); background:var(--lavender-soft);' : ''}" onclick="vlSelect('${item.id}')">
+            <div class="home-list-thumb" style="background:${item.dance.grad}; position:relative;">
+              <div style="transform:scale(0.55);">${ARTWORKS[item.dance.art]('#FDE68A')}</div>
+              <span style="position:absolute; width:24px; height:24px; border-radius:50%; background:rgba(0,0,0,0.48); color:#fff; display:grid; place-items:center; font-size:10px;">▶</span>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                <span style="font-size:10.5px; font-weight:800; color:var(--violet-main);">${item.category} · ${getFlag(item.dance.country)} ${item.dance.name}</span>
+                <button class="icon-btn ${isBm ? 'saved' : ''}" style="width:28px; height:28px; border-radius:9px;" onclick="event.stopPropagation(); vlToggleBookmark('${item.id}')">★</button>
+              </div>
+              <strong style="font-size:13.5px; color:var(--purple-deep); display:block;">${item.title}</strong>
+              <div style="font-size:11px; color:var(--muted); margin-top:2px;">${prog > 0 ? `Stopped at ${fmtTime(prog)} · ` : ''}${item.durLabel} · ${item.license}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function resetHomeFilters() {
