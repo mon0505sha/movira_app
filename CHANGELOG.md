@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [31daeff] - 2026-12-25 17:32:15 IST
+
+### Progression Summary
+- Added the **Learning Progress Dashboard** (`MoviraProgressDashboardScreen` in `progress_dashboard_screen.dart` and `#screen-progress` / `#ms-progress`) tracking dances explored, tutorials completed, videos watched, quizzes attempted, daily streaks, weekly activity charts, level mastery bars, achievements, and personalized recommendations.
+- Added the **MOVIRA Notification Center** (`MoviraNotificationCenterScreen` in `notifications_screen.dart` and `#screen-notifications` / `#ms-notifications`) with reminders for daily learning, unfinished tutorials, new folk dance discoveries, quiz challenges, and cultural events, plus master and per-category enable/disable toggles (`9b9e805` -> `d7dccfd` -> `31daeff`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__17-00-01.log` (0 bytes), `2026-12-25__16-47-39.log` (1908 bytes), `2026-12-25__13-34-44.log` (358 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [9b9e805] - 2026-12-25 17:21:38 IST
 
 ### Progression Summary
