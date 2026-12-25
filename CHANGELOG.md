@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b812ffa] - 2026-12-25 22:36:00 IST
+
+### Progression Summary
+- Added real folk dance photographs (`FolkDance.imageUrl`) across `DanceGridCard`, `MoviraDetailScreen`, `MoviraVideoLearningScreen`, and `MoviraPracticeScreen` with graceful offline fallback.
+- Added visible **Volume Controls** (mute toggle + `0%`–`100%` slider) in `MoviraDetailScreen`, `MoviraVideoLearningScreen`, and `MoviraPracticeScreen`.
+- Added `url_launcher` + Android `<queries>` HTTPS intent support for one-tap **Watch on YouTube** and **Topic Music** playback without embed errors, bumped version to `1.0.3+3`, and updated `.github/workflows/android-release.yml` to publish `v1.0.3` (`7fb795c` -> `feb90f2` -> `b812ffa`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [7fb795c] - 2026-12-25 22:18:00 IST
 
 ### Progression Summary
