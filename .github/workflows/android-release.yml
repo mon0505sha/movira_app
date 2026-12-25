@@ -60,7 +60,8 @@ jobs:
           flutter build apk --release
           flutter build appbundle --release
 
-          BUILD_TOOLS=$(ls -d "$ANDROID_SDK_ROOT/build-tools/"* | sort -V | tail -n 1)
+          ANDROID_SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS=$(ls -d "$ANDROID_SDK/build-tools/"* | sort -V | tail -n 1)
           echo "Using Android build-tools: $BUILD_TOOLS"
 
           "$BUILD_TOOLS/zipalign" -f -p 4 \
