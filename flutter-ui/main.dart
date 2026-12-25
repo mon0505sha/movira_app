@@ -161,6 +161,7 @@ class _MoviraShellState extends State<MoviraShell> {
           isSaved: _saved.contains(dance.id),
           onToggleSave: () => _toggleSave(dance.id),
           onStartPractice: () => _openPractice(dance),
+          onOpenRelated: _openDetail,
         ),
       ),
     );

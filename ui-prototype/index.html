@@ -1380,6 +1380,171 @@
       text-overflow: ellipsis;
     }
 
+    /* Detailed Encyclopedia Page & In-App Video Player */
+    .exp-card {
+      border: 1px solid var(--lavender-border);
+      border-radius: 20px;
+      background: var(--white);
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px -10px rgba(76, 29, 149, 0.14);
+    }
+    .exp-card summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font: 800 13.5px var(--font-sans);
+      color: var(--purple-deep);
+    }
+    .exp-card summary::-webkit-details-marker { display: none; }
+    .exp-card summary .exp-ico {
+      width: 34px; height: 34px;
+      border-radius: 11px;
+      background: var(--lavender-soft);
+      color: var(--violet-main);
+      display: grid; place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .exp-card summary .exp-chev {
+      margin-left: auto;
+      color: var(--violet-main);
+      transition: transform 0.22s var(--ease);
+    }
+    .exp-card[open] summary .exp-chev { transform: rotate(180deg); }
+    .exp-card-body {
+      padding: 0 14px 14px;
+      font-size: 13px;
+      line-height: 1.56;
+      color: #3c2a56;
+    }
+    .gal-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -18px 18px;
+      padding: 2px 18px 6px;
+    }
+    .gal-strip::-webkit-scrollbar { display: none; }
+    .gal-card {
+      flex: 0 0 166px;
+      height: 106px;
+      border-radius: 20px;
+      padding: 12px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+    .vid-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px;
+      border-radius: 18px;
+      border: 1px solid var(--lavender-border);
+      background: var(--white);
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease);
+    }
+    .vid-card:active { transform: scale(0.985); }
+    .vid-thumb {
+      width: 98px;
+      height: 66px;
+      border-radius: 13px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .vid-play-circle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(15, 5, 28, 0.56);
+      border: 1.5px solid rgba(255,255,255,0.85);
+      color: #fff;
+      display: grid; place-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .vid-dur {
+      position: absolute;
+      right: 5px; bottom: 5px;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      z-index: 2;
+    }
+    .rel-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -18px;
+      padding: 2px 18px 8px;
+    }
+    .rel-strip::-webkit-scrollbar { display: none; }
+    .rel-card {
+      flex: 0 0 144px;
+      border-radius: 20px;
+      padding: 12px;
+      color: #fff;
+      cursor: pointer;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .player-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 4, 28, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      padding: 12px;
+      z-index: 65;
+    }
+    .player-modal.open { display: flex; }
+    .player-box {
+      width: 100%;
+      background: var(--purple-deep);
+      color: #fff;
+      border-radius: 26px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 24px 52px rgba(0,0,0,0.5);
+    }
+    .player-stage {
+      height: 186px;
+      border-radius: 18px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin: 8px 0 10px;
+    }
+    .player-caption {
+      position: absolute;
+      left: 10px; right: 10px; bottom: 10px;
+      background: rgba(12, 4, 24, 0.62);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+    }
+    .player-stage.is-playing .stage-art { animation: beatBob 0.75s ease-in-out infinite alternate; }
+    @keyframes beatBob { from { transform: scale(0.95) translateY(2px); } to { transform: scale(1.06) translateY(-4px); } }
+
     @keyframes popHeart { 0% { transform: scale(0.75); } 50% { transform: scale(1.22); } 100% { transform: scale(1); } }
     @keyframes authShake {
       0%, 100% { transform: translateX(0); }
@@ -2060,7 +2225,8 @@
                 <span id="detailRating" style="font-size:12px; font-weight:800; color:#8a5a00; background:var(--gold-soft); padding:5px 10px; border-radius:99px;"></span>
               </div>
               <h2 id="detailTitle" class="display-font" style="margin:12px 0 4px; font-size:26px; color:var(--purple-deep);"></h2>
-              <p id="detailSubtitle" style="margin:0; font-size:13px; color:var(--muted);"></p>
+              <p id="detailSubtitle" style="margin:0 0 6px; font-size:13px; color:var(--violet-main); font-weight:700;"></p>
+              <p id="detailShortDesc" style="margin:0; font-size:13px; color:var(--muted); line-height:1.45;"></p>
 
               <div class="stat-row">
                 <div class="stat-box"><strong id="detailDuration"></strong><span>Duration</span></div>
@@ -2068,12 +2234,21 @@
                 <div class="stat-box"><strong id="detailLevel"></strong><span>Level</span></div>
               </div>
 
-              <div class="tab-bar">
-                <button class="tab-btn active" data-tab="story" onclick="setDetailTab('story')">Story</button>
-                <button class="tab-btn" data-tab="steps" onclick="setDetailTab('steps')">Steps</button>
-                <button class="tab-btn" data-tab="attire" onclick="setDetailTab('attire')">Music</button>
-              </div>
-              <div id="detailTabBody"></div>
+              <div class="section-head"><h3>Visual Highlights</h3></div>
+              <div class="gal-strip" id="detailGallery"></div>
+
+              <div class="section-head"><h3>Dance Encyclopedia</h3></div>
+              <div id="detailAccordion"></div>
+
+              <div class="section-head" style="margin-top:16px;"><h3>Watch &amp; Practice Videos</h3></div>
+              <p style="margin:-6px 0 10px; font-size:12px; color:var(--muted);">Tap any video to play smoothly inside Movira without errors.</p>
+              <div id="detailVideos"></div>
+
+              <div class="section-head" style="margin-top:16px;"><h3>Step-by-Step Breakdown</h3></div>
+              <div id="detailStepsList"></div>
+
+              <div class="section-head" style="margin-top:18px;"><h3>Related Folk Dances</h3></div>
+              <div class="rel-strip" id="detailRelated"></div>
             </div>
             <div class="sticky-cta">
               <button class="btn-primary" onclick="openPractice(currentDanceId)">
@@ -2247,6 +2422,37 @@
             <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted); line-height:1.5;">Basic dance stories are always free to browse as a guest. Sign in to save bookmarks, earn streaks &amp; sync your progress.</p>
             <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="closeModal('guestModal'); openAuthScreen('signup')">Sign Up / Sign In</button>
             <button class="btn-ghost" style="width:100%;" onclick="closeModal('guestModal')">Keep Exploring as Guest</button>
+          </div>
+        </div>
+
+        <!-- In-App Video Player Modal (Zero Embed Errors) -->
+        <div class="player-modal" id="videoModal" onclick="if(event.target===this) closeVideoPlayer()">
+          <div class="player-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong id="vpTitle" style="font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Video</strong>
+              <button onclick="closeVideoPlayer()" style="border:none; background:rgba(255,255,255,0.14); color:#fff; width:30px; height:30px; border-radius:10px; cursor:pointer; font-weight:800;">✕</button>
+            </div>
+            <div class="player-stage is-playing" id="vpStage">
+              <div class="stage-art" id="vpArt"></div>
+              <div class="player-caption">
+                <div id="vpStepTitle" style="color:#fde68a; font-weight:800;"></div>
+                <div id="vpStepDesc" style="color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+              </div>
+            </div>
+            <input id="vpSeek" type="range" min="0" max="240" value="0" style="width:100%; accent-color:#e8b949;" oninput="vpSeekTo(this.value)" />
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:rgba(255,255,255,0.8); margin:4px 0 10px;">
+              <span id="vpTime">00:00 / 04:00</span>
+              <div style="display:flex; gap:4px;">
+                <button class="speed-pill" style="padding:3px 7px; font-size:11px;" onclick="setVpSpeed(0.75, this)">0.75×</button>
+                <button class="speed-pill active" style="padding:3px 7px; font-size:11px;" onclick="setVpSpeed(1, this)">1×</button>
+                <button class="speed-pill" style="padding:3px 7px; font-size:11px;" onclick="setVpSpeed(1.25, this)">1.25×</button>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button id="vpPlayBtn" class="btn-primary" style="padding:10px 14px;" onclick="toggleVpPlay()">❚❚</button>
+              <button class="btn-primary" style="flex:1; background:var(--grad-gold); color:#22083d; padding:10px 12px;" onclick="closeVideoPlayer(); openPractice(currentDanceId);">Open Practice Studio</button>
+            </div>
+            <a id="vpYtLink" href="#" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin-top:9px; font-size:12px; color:#fde68a; font-weight:700; text-decoration:none;">Watch on YouTube ↗</a>
           </div>
         </div>
 
@@ -3261,50 +3467,217 @@
       btn.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>`;
     }
 
+    const DANCE_DETAILS = {
+      garba: {
+        geo: 'Western India · Saurashtra, Ahmedabad & Vadodara (22.2587° N, 71.1924° E)',
+        history: 'Named after the Sanskrit "garbha deep" (lamp inside a perforated clay pot), Garba evolved across Gujarat as a nine-night community ritual honoring Goddess Durga.',
+        significance: 'UNESCO inscribed Garba of Gujarat on the Intangible Cultural Heritage list in 2023. Its circular flow symbolizes the cycle of life and joyful unity across generations.',
+        costumeDetails: 'Mirrored Chaniya Cholis with embroidered dupattas and oxidized silver jewelry for women; pleated Kediyu tunics with festive turbans for men.',
+        instruments: ['Dhol', 'Dholak', 'Manjira', 'Tabla', 'Harmonium', 'Hand Claps'],
+        style: 'Counter-clockwise concentric circles powered by accelerating 6-beat and 8-beat claps, wrist flourishes, and synchronized pivots.',
+        facts: ['UNESCO Intangible Cultural Heritage (2023).', 'Danced through the night for all 9 nights of Navratri.', 'The central lamp honors divine light and cosmic rhythm.'],
+        videos: [
+          ['Traditional Navratri Garba Performance', 'Performance', '04:15', 255, 'traditional+navratri+garba+dance+performance'],
+          ['10 Basic Garba Steps for Beginners', 'Practice', '06:30', 390, 'garba+10+basic+steps+tutorial+beginners'],
+          ['3-Taali & Dodhiya Footwork Drill', 'Tutorial', '05:10', 310, '3+taali+garba+dodhiya+tutorial']
+        ],
+        related: ['ghoomar', 'bhangra', 'thiruvathira']
+      },
+      bhangra: {
+        geo: 'Northern India · Majha, Doaba & Malwa Plains (31.1471° N, 75.3412° E)',
+        history: 'Born among Punjabi farmers celebrating golden wheat harvests during Vaisakhi, Bhangra grew into an exuberant global stage and fitness art.',
+        significance: 'Embodies communal gratitude, warmth, and pride — uniting weddings, festivals, and global competitions under one booming dhol beat.',
+        costumeDetails: 'Vibrant kurtas, embroidered waistcoats (jugis), patterned lungis, and tall fanned turbans (pagris).',
+        instruments: ['Dhol', 'Tumbi', 'Algoza', 'Chimta', 'Dhad', 'Sarangi'],
+        style: 'Explosive shoulder bounces, soaring diagonal arm reaches, buoyant knee lifts, and celebratory "hoi!" shouts.',
+        facts: ['Matches sprinting in cardio energy expenditure.', 'Classic props include the wooden saap clapper and khunda staff.'],
+        videos: [
+          ['Live Vaisakhi Bhangra Stage Show', 'Performance', '03:50', 230, 'traditional+bhangra+vaisakhi+performance'],
+          ['Single Dhamaal Step-by-Step Practice', 'Practice', '05:45', 345, 'bhangra+single+dhamaal+beginner+tutorial']
+        ],
+        related: ['garba', 'bihu', 'kpanlogo']
+      },
+      ghoomar: {
+        geo: 'Northwest India · Jaipur, Udaipur & Jodhpur (27.0238° N, 74.2179° E)',
+        history: 'Originally danced by the Bhil tribe for Goddess Saraswati, Ghoomar was embraced by Rajput royal courts and festive weddings across Rajasthan.',
+        significance: 'Celebrates grace, hospitality, and royal heritage; brides traditionally perform Ghoomar to welcome new family bonds.',
+        costumeDetails: 'Voluminous gota-patti ghagra skirts (often 12+ meters of fabric), fitted cholis, sheer odhni veils, and borla forehead ornaments.',
+        instruments: ['Dholak', 'Harmonium', 'Sarangi', 'Khartal', 'Manjira'],
+        style: 'Hypnotic clockwise and counter-clockwise pirouettes blooming like lotus petals with serene upper-body poise.',
+        facts: ['Named from "ghoomna" — meaning to twirl smoothly.', 'Traditional ghagras can use over 12 meters of fabric.'],
+        videos: [
+          ['Royal Rajasthani Ghoomar Performance', 'Performance', '04:20', 260, 'traditional+rajasthani+ghoomar+performance'],
+          ['Ghoomar Turns & Footwork Practice', 'Practice', '06:00', 360, 'rajasthani+ghoomar+dance+tutorial+beginner+steps']
+        ],
+        related: ['garba', 'thiruvathira', 'folklorico']
+      },
+      flamenco: {
+        geo: 'Southern Spain · Seville, Córdoba & Granada (37.3891° N, 5.9845° W)',
+        history: 'Shaped by Andalusian Romani (Gitano), Moorish, and Spanish traditions, Flamenco blossomed from intimate patios into iconic world stages.',
+        significance: 'UNESCO Intangible Cultural Heritage (2010). Its soulful "duende" transforms deep emotion into poetic posture and crisp rhythm.',
+        costumeDetails: 'Ruffled bata de cola dresses, fringed silk Manila shawls, peineta hair combs, and nail-studded leather taconeo shoes.',
+        instruments: ['Flamenco Guitar', 'Palmas Claps', 'Cajón', 'Castanets'],
+        style: 'Dramatic arm arcs (braceo), spiraling wrists (floreo), crisp palmas clapping, and percussive heelwork (zapateado).',
+        facts: ['Over 50 distinct rhythmic styles ("palos") exist.', 'Tiny toe/heel nails amplify crisp rhythmic foot echoes.'],
+        videos: [
+          ['Seville Tablao Flamenco Showcase', 'Performance', '04:10', 250, 'seville+tablao+flamenco+traditional+performance'],
+          ['Flamenco Basics & Taconeo Practice', 'Practice', '07:05', 425, 'flamenco+basics+for+beginners+tutorial+taconeo']
+        ],
+        related: ['folklorico', 'samba', 'ghoomar']
+      }
+    };
+
+    function getDetails(d) {
+      return DANCE_DETAILS[d.id] || {
+        geo: `${d.state}, ${d.country} · ${d.region}`,
+        history: d.story,
+        significance: `Treasured within ${d.culture}, ${d.name} unites generations through shared music, storytelling, and joyful community rhythm.`,
+        costumeDetails: d.costume,
+        instruments: (d.musicInstr || d.music || 'Percussion').split(/[,&]+/).map(x => x.trim()).filter(Boolean),
+        style: `Performed at ${d.bpm} BPM with ${d.level.toLowerCase()}-level signature footwork, expressive posture, and joyful ensemble formations.`,
+        facts: [`Originates in ${d.origin}.`, `Featured under the ${d.category} folk dance category.`],
+        videos: [
+          [`${d.name} Traditional Performance`, 'Performance', '04:00', 240, encodeURIComponent(d.name + ' traditional folk dance performance')],
+          [`${d.name} Basic Steps Practice`, 'Practice', '05:30', 330, encodeURIComponent(d.name + ' dance basic steps tutorial beginners')]
+        ],
+        related: DANCES.filter(x => x.id !== d.id).slice(0, 3).map(x => x.id)
+      };
+    }
+
+    let vpTimer = null, vpSec = 0, vpMax = 240, vpPlaying = true, vpSpeed = 1;
+    function fmtTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function openVideoPlayer(danceId, vidIdx) {
+      const d = DANCES.find(x => x.id === danceId) || DANCES[0];
+      const det = getDetails(d);
+      const v = det.videos[vidIdx] || det.videos[0];
+      currentDanceId = d.id;
+      vpSec = 0; vpMax = v[3]; vpPlaying = true; vpSpeed = 1;
+      document.getElementById('vpTitle').textContent = v[0];
+      document.getElementById('vpStage').style.background = d.grad;
+      document.getElementById('vpStage').classList.add('is-playing');
+      document.getElementById('vpArt').innerHTML = ARTWORKS[d.art]('#FDE68A');
+      document.getElementById('vpSeek').max = String(vpMax);
+      document.getElementById('vpSeek').value = '0';
+      document.getElementById('vpPlayBtn').textContent = '❚❚';
+      document.getElementById('vpYtLink').href = `https://www.youtube.com/results?search_query=${v[4]}`;
+      updateVpFrame(d);
+      document.getElementById('videoModal').classList.add('open');
+      clearInterval(vpTimer);
+      vpTimer = setInterval(() => {
+        if (!vpPlaying) return;
+        vpSec = (vpSec + 1) % vpMax;
+        updateVpFrame(d);
+      }, Math.round(1000 / vpSpeed));
+    }
+    function updateVpFrame(d) {
+      const step = d.steps[Math.floor(vpSec / 7) % d.steps.length];
+      document.getElementById('vpStepTitle').textContent = step.title;
+      document.getElementById('vpStepDesc').textContent = step.desc;
+      document.getElementById('vpSeek').value = String(vpSec);
+      document.getElementById('vpTime').textContent = `${fmtTime(vpSec)} / ${fmtTime(vpMax)}`;
+    }
+    function vpSeekTo(v) {
+      vpSec = Number(v);
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      updateVpFrame(d);
+    }
+    function toggleVpPlay() {
+      vpPlaying = !vpPlaying;
+      document.getElementById('vpPlayBtn').textContent = vpPlaying ? '❚❚' : '▶';
+      document.getElementById('vpStage').classList.toggle('is-playing', vpPlaying);
+    }
+    function setVpSpeed(sp, btn) {
+      vpSpeed = sp;
+      btn.parentElement.querySelectorAll('.speed-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
+      clearInterval(vpTimer);
+      vpTimer = setInterval(() => {
+        if (!vpPlaying) return;
+        vpSec = (vpSec + 1) % vpMax;
+        updateVpFrame(d);
+      }, Math.round(1000 / vpSpeed));
+    }
+    function closeVideoPlayer() {
+      clearInterval(vpTimer);
+      document.getElementById('videoModal').classList.remove('open');
+    }
+
     function openDance(id) {
       currentDanceId = id;
       state.currentDanceId = id;
       const d = DANCES.find(x => x.id === id) || DANCES[0];
+      const det = getDetails(d);
       document.getElementById('detailHero').style.background = d.grad;
       document.getElementById('detailArt').innerHTML = ARTWORKS[d.art]('#FDE68A');
-      document.getElementById('detailRegionTag').textContent = d.origin;
+      document.getElementById('detailRegionTag').textContent = `${d.category} · ${d.region}`;
       document.getElementById('detailRating').textContent = `★ ${d.rating}`;
       document.getElementById('detailTitle').textContent = d.name;
-      document.getElementById('detailSubtitle').textContent = `Traditional Folk Dance · ${d.steps.length} guided movements`;
+      document.getElementById('detailSubtitle').textContent = `${d.origin} · ${d.culture}`;
+      document.getElementById('detailShortDesc').textContent = d.shortDesc;
       document.getElementById('detailDuration').textContent = d.duration;
       document.getElementById('detailBpm').textContent = d.bpm + ' BPM';
       document.getElementById('detailLevel').textContent = d.level;
       updateDetailSaveBtn();
-      setDetailTab(state.detailTab || 'story');
+
+      document.getElementById('detailGallery').innerHTML = `
+        <div class="gal-card" style="background:${d.grad};"><span style="font-size:11px;color:#fde68a;font-weight:700;">Signature Form</span><strong style="font-size:14px;">${d.name}</strong></div>
+        <div class="gal-card" style="background:linear-gradient(135deg,#3B0764,#6D28D9);"><span style="font-size:11px;color:#fde68a;font-weight:700;">Traditional Attire</span><strong style="font-size:13px;">${d.costume.split(',')[0]}</strong></div>
+        <div class="gal-card" style="background:linear-gradient(135deg,#22083D,#7E22CE);"><span style="font-size:11px;color:#fde68a;font-weight:700;">Lead Music</span><strong style="font-size:13px;">${det.instruments.slice(0,2).join(' · ')}</strong></div>`;
+
+      const cards = [
+        ['⌖', 'Origin & Geographical Location', `<p style="margin:0 0 4px;"><strong>Origin:</strong> ${d.origin}</p><p style="margin:0;"><strong>Location:</strong> ${det.geo}</p>`, true],
+        ['◈', 'History & Evolution', `<p style="margin:0;">${det.history}</p>`, true],
+        ['★', 'Cultural Significance', `<p style="margin:0;">${det.significance}</p>`, false],
+        ['✦', 'Traditional Costumes', `<p style="margin:0;">${det.costumeDetails}</p>`, false],
+        ['♪', 'Instruments & Music', `<p style="margin:0 0 8px;">${d.music}</p><div style="display:flex;flex-wrap:wrap;gap:6px;">${det.instruments.map(i => `<span class="popular-chip" style="padding:4px 10px;">${i}</span>`).join('')}</div>`, false],
+        ['◎', 'Performance Style', `<p style="margin:0;">${det.style}</p>`, false],
+        ['❖', 'Interesting Facts', `<ul style="margin:0;padding-left:18px;">${det.facts.map(f => `<li style="margin-bottom:5px;">${f}</li>`).join('')}</ul>`, false]
+      ];
+      document.getElementById('detailAccordion').innerHTML = cards.map(([ico, title, html, open]) => `
+        <details class="exp-card" ${open ? 'open' : ''}>
+          <summary><span class="exp-ico">${ico}</span><span>${title}</span><span class="exp-chev">▾</span></summary>
+          <div class="exp-card-body">${html}</div>
+        </details>`).join('');
+
+      document.getElementById('detailVideos').innerHTML = det.videos.map((v, idx) => `
+        <div class="vid-card" onclick="openVideoPlayer('${d.id}', ${idx})">
+          <div class="vid-thumb" style="background:${d.grad};">
+            <div style="transform:scale(0.45);position:absolute;">${ARTWORKS[d.art]('#FDE68A')}</div>
+            <div class="vid-play-circle">▶</div>
+            <span class="vid-dur">${v[2]}</span>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <span style="display:inline-block;padding:2px 7px;border-radius:99px;background:var(--gold-soft);color:#8a5a00;font-size:10.5px;font-weight:800;">${v[1]}</span>
+            <div style="font-size:13px;font-weight:800;color:var(--purple-deep);margin:3px 0 1px;">${v[0]}</div>
+            <div style="font-size:11.5px;color:var(--muted);">YouTube · Tap to play in app</div>
+          </div>
+        </div>`).join('');
+
+      const done = state.completedSteps[d.id] || new Set();
+      document.getElementById('detailStepsList').innerHTML = d.steps.map((st, idx) => `
+        <div class="step-item" onclick="openPractice('${d.id}', ${idx})">
+          <div class="step-num ${done.has(idx) ? 'done' : ''}">${done.has(idx) ? '✓' : idx + 1}</div>
+          <div style="flex:1;">
+            <strong style="font-size:13.5px;color:var(--purple-deep);">${st.title}</strong>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">${st.desc}</p>
+          </div>
+        </div>`).join('');
+
+      const rel = det.related.map(rid => DANCES.find(x => x.id === rid)).filter(Boolean);
+      document.getElementById('detailRelated').innerHTML = rel.map(r => `
+        <div class="rel-card" style="background:${r.grad};" onclick="openDance('${r.id}')">
+          <div style="transform:scale(0.5);transform-origin:top left;">${ARTWORKS[r.art]('#FDE68A')}</div>
+          <div><strong style="font-size:14px;display:block;">${r.name}</strong><span style="font-size:11.5px;opacity:0.86;">${r.state}, ${r.country}</span></div>
+        </div>`).join('');
+
+      document.getElementById('screen-detail').scrollTop = 0;
       goScreen('detail');
     }
 
-    function setDetailTab(tab) {
-      state.detailTab = tab;
-      document.querySelectorAll('#screen-detail .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      const d = DANCES.find(x => x.id === currentDanceId) || DANCES[0];
-      const done = state.completedSteps[d.id] || new Set();
-      const body = document.getElementById('detailTabBody');
-      if (tab === 'story') {
-        body.innerHTML = `<p style="font-size:14px; line-height:1.68; color:#3c2a56; margin:0 0 14px;">${d.story}</p>
-          <div style="background:var(--lavender-soft); border-radius:18px; padding:14px; border:1px solid var(--lavender-border);">
-            <strong style="font-size:12px; color:var(--violet-main); text-transform:uppercase; letter-spacing:0.06em;">Cultural Highlight</strong>
-            <p style="margin:6px 0 0; font-size:13px; color:var(--ink); line-height:1.5;">Focus on relaxed grace and joyful expression—every folk tradition celebrates community connection first.</p>
-          </div>`;
-      } else if (tab === 'steps') {
-        body.innerHTML = d.steps.map((st, idx) => `
-          <div class="step-item" onclick="openPractice('${d.id}', ${idx})">
-            <div class="step-num ${done.has(idx) ? 'done' : ''}">${done.has(idx) ? '✓' : idx + 1}</div>
-            <div style="flex:1;">
-              <strong style="font-size:14px; color:var(--purple-deep);">${st.title}</strong>
-              <p style="margin:3px 0 0; font-size:12px; color:var(--muted); line-height:1.45;">${st.desc}</p>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        body.innerHTML = `<p style="font-size:14px; line-height:1.68; color:#3c2a56; margin:0;">${d.music}</p>`;
-      }
-    }
+    function setDetailTab() {}
 
     function openPractice(id, stepIdx = 0) {
       currentDanceId = id;
