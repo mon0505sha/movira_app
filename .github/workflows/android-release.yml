@@ -97,7 +97,7 @@ jobs:
             MOVIRA-v1.0.5-aligned.apk
 
           "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.5-release.apk
-          "$AAPT" dump badging MOVIRA-v1.0.5-release.apk | head -n 10
+          "$AAPT" dump badging MOVIRA-v1.0.5-release.apk | grep -E "package:|application-label:|sdkVersion:" || true
 
       - name: Sign Release AAB
         working-directory: movira_build
