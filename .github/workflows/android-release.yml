@@ -51,6 +51,7 @@ jobs:
           cp flutter-ui/android/app/src/main/kotlin/com/movira/folk/MainActivity.kt movira_build/android/app/src/main/kotlin/com/movira/folk/MainActivity.kt
 
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/' movira_build/android/app/build.gradle* || true
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/' movira_build/android/app/build.gradle* || true
 
           keytool -genkey -v -keystore movira_build/android/movira-release-key.jks \
             -keyalg RSA -keysize 2048 -validity 10000 -alias movira_release \
@@ -62,11 +63,9 @@ jobs:
         working-directory: movira_build
         run: |
           flutter pub get
-          flutter analyze --no-fatal-infos --no-fatal-warnings || true
-          flutter build apk --release 2>&1 | tee build_output.log
-          test "${PIPESTATUS[0]}" -eq 0
-          flutter build appbundle --release 2>&1 | tee -a build_output.log
-          test "${PIPESTATUS[0]}" -eq 0
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter build apk --release 2>&1 | tee build_output.log || { cat build_output.log; exit 1; }
+          flutter build appbundle --release 2>&1 | tee -a build_output.log || { tail -n 80 build_output.log; exit 1; }
 
       - name: Upload Build Log on Failure
         if: failure()
