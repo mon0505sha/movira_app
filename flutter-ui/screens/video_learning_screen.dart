@@ -981,10 +981,26 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
               Expanded(
                 child: FilledButton.icon(
                   onPressed: () async {
-                    await launchUrl(
-                      Uri.parse(_active.video.youtubeSearchUrl),
-                      mode: LaunchMode.externalApplication,
-                    );
+                    final url = _active.video.youtubeVideoId != null
+                        ? 'https://www.youtube.com/watch?v=${_active.video.youtubeVideoId}'
+                        : _active.video.youtubeSearchUrl;
+                    final uri = Uri.parse(url);
+                    try {
+                      final ok = await launchUrl(
+                        uri,
+                        mode: LaunchMode.externalApplication,
+                      );
+                      if (!ok) {
+                        await launchUrl(uri, mode: LaunchMode.platformDefault);
+                      }
+                    } catch (_) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content: Text('Unable to open YouTube right now')),
+                        );
+                      }
+                    }
                   },
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFFDC2626),
@@ -1004,11 +1020,17 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
                   onPressed: () async {
                     final q = Uri.encodeComponent(
                         '${_active.dance.name} ${_active.dance.music} traditional folk music');
-                    await launchUrl(
-                      Uri.parse(
-                          'https://www.youtube.com/results?search_query=$q'),
-                      mode: LaunchMode.externalApplication,
-                    );
+                    final uri = Uri.parse(
+                        'https://www.youtube.com/results?search_query=$q');
+                    try {
+                      final ok = await launchUrl(
+                        uri,
+                        mode: LaunchMode.externalApplication,
+                      );
+                      if (!ok) {
+                        await launchUrl(uri, mode: LaunchMode.platformDefault);
+                      }
+                    } catch (_) {}
                   },
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFFFDE68A),

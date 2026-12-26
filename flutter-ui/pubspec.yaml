@@ -1,7 +1,7 @@
 name: movira
 description: MOVIRA — Discover, Learn & Experience Traditional Folk Dances from India and Around the World.
 publish_to: 'none'
-version: 1.0.3+3
+version: 1.0.4+4
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

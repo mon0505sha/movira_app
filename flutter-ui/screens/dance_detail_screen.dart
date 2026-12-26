@@ -1151,8 +1151,24 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
               Expanded(
                 child: FilledButton.icon(
                   onPressed: () async {
-                    final uri = Uri.parse(widget.video.youtubeSearchUrl);
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    final url = widget.video.youtubeVideoId != null
+                        ? 'https://www.youtube.com/watch?v=${widget.video.youtubeVideoId}'
+                        : widget.video.youtubeSearchUrl;
+                    final uri = Uri.parse(url);
+                    try {
+                      final ok = await launchUrl(uri,
+                          mode: LaunchMode.externalApplication);
+                      if (!ok) {
+                        await launchUrl(uri, mode: LaunchMode.platformDefault);
+                      }
+                    } catch (_) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content: Text('Unable to open YouTube right now')),
+                        );
+                      }
+                    }
                   },
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFFDC2626),
@@ -1187,10 +1203,13 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
           InkWell(
             onTap: () async {
               final q = Uri.encodeComponent('${widget.dance.name} ${widget.dance.music} traditional folk music');
-              await launchUrl(
-                Uri.parse('https://www.youtube.com/results?search_query=$q'),
-                mode: LaunchMode.externalApplication,
-              );
+              final uri = Uri.parse('https://www.youtube.com/results?search_query=$q');
+              try {
+                final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+                if (!ok) {
+                  await launchUrl(uri, mode: LaunchMode.platformDefault);
+                }
+              } catch (_) {}
             },
             child: Text(
               '♪ Listen to Traditional ${widget.dance.name} Music (${widget.dance.music}) ↗',
