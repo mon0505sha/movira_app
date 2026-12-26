@@ -4,12 +4,12 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
-## [v1.0.6] - 2026-12-26 12:34:00 IST
+## [v1.0.6] - 2026-12-26 13:18:00 IST
 
 ### Progression Summary
 - Migrated MOVIRA mobile frontend to **React.js 18 + Vite 5 + Capacitor Android 6** (`react-app/`, package ID `com.movira.react`, version `1.0.6`) with direct in-app YouTube `<iframe>` playback and unique real dance thumbnails across all 29 Indian and World folk dances.
 - Removed obsolete `flutter-ui/`, `ui-prototype/`, `apk/`, `assets/`, and `Source-Code/` directories so the repository stays clean and React-only.
-- Updated `README.md` with Application ID, Name, Description, Tech Stack Used, End Users, Technical Flow, and 31 complete AI prompts.
+- Updated `README.md` with Application ID, Name, Description, Tech Stack Used, End Users, Technical Flow Mermaid diagram, Setup & Release Method, and 31 complete AI prompts.
 
 ### Keylogger Report
 - Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked; raw keylog contents omitted per security policy and all `.log` files remain excluded from Git tracking via `.gitignore`.
