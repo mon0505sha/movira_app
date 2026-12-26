@@ -1,10 +1,10 @@
-name: Build Signed MOVIRA Android APK & AAB
+name: Build Signed MOVIRA React Android APK
 
 on:
   push:
     branches: [ main ]
     paths:
-      - 'flutter-ui/**'
+      - 'react-app/**'
       - '.github/workflows/android-release.yml'
   workflow_dispatch:
 
@@ -18,128 +18,80 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.27.4'
-          channel: 'stable'
-
-      - name: Assemble clean Flutter Android project & release keystore
+      - name: Build React.js Web Bundle & Capacitor Android Project
+        working-directory: react-app
         run: |
-          flutter create movira_build --org com.movira --project-name folk --platforms android
-          rm -rf movira_build/lib/* movira_build/test
-          cp -r flutter-ui/main.dart flutter-ui/models flutter-ui/screens flutter-ui/services flutter-ui/theme flutter-ui/widgets movira_build/lib/
-          cp flutter-ui/pubspec.yaml movira_build/pubspec.yaml
-          mkdir -p movira_build/assets/branding
-          cp -r flutter-ui/assets/branding/* movira_build/assets/branding/
+          npm install
+          npm run build
+          npx cap add android
+          npx cap sync android
 
-          cp flutter-ui/android/app/src/main/AndroidManifest.xml movira_build/android/app/src/main/AndroidManifest.xml
-          rm -f movira_build/android/app/src/main/res/drawable-v21/launch_background.xml || true
-          cp -r flutter-ui/android/app/src/main/res/* movira_build/android/app/src/main/res/
-          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
+          cp ../branding/android/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          cp ../branding/android/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          cp ../branding/android/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          cp ../branding/android/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          cp ../branding/android/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
-          mkdir -p movira_build/android/app/src/main/kotlin/com/movira/folk
-          cp flutter-ui/android/app/src/main/kotlin/com/movira/folk/MainActivity.kt movira_build/android/app/src/main/kotlin/com/movira/folk/MainActivity.kt
+      - name: Build Release APK with Gradle
+        working-directory: react-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease
 
-          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/' movira_build/android/app/build.gradle* || true
-          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/' movira_build/android/app/build.gradle* || true
-
-          keytool -genkey -v -keystore movira_build/android/movira-release-key.jks \
+      - name: Zipalign, Sign & Verify Release APK (v1+v2+v3)
+        working-directory: react-app
+        run: |
+          keytool -genkey -v -keystore android/movira-release-key.jks \
             -keyalg RSA -keysize 2048 -validity 10000 -alias movira_release \
             -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
             -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
             -dname "CN=MOVIRA, OU=Mobile, O=MOVIRA Heritage, L=Bengaluru, S=KA, C=IN"
 
-      - name: Build Release APK & AAB
-        working-directory: movira_build
-        run: |
-          flutter pub get
-          flutter analyze --no-fatal-infos --no-fatal-warnings || true
-          flutter build apk --release
-          test -f build/app/outputs/flutter-apk/app-release.apk
-          flutter build appbundle --release || echo "AAB build skipped"
-
-      - name: Upload Build Log on Failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-debug-log-v1.0.5
-          path: |
-            movira_build/build_output.log
-            movira_build/sign_output.log
-
-      - name: Zipalign, Sign & Verify Release APK (v1+v2+v3)
-        working-directory: movira_build
-        run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           ZIPALIGN=$(find "$SDK_ROOT/build-tools" -name zipalign | grep -v rc | sort -V | tail -n 1)
           APKSIGNER=$(find "$SDK_ROOT/build-tools" -name apksigner | grep -v rc | sort -V | tail -n 1)
-          AAPT=$(find "$SDK_ROOT/build-tools" -name aapt | grep -v rc | sort -V | tail -n 1)
 
-          {
-            echo "SDK_ROOT=$SDK_ROOT"
-            echo "ZIPALIGN=$ZIPALIGN"
-            echo "APKSIGNER=$APKSIGNER"
-            ls -la build/app/outputs/flutter-apk/
+          "$ZIPALIGN" -f -p 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            MOVIRA-v1.0.6-aligned.apk
 
-            "$ZIPALIGN" -f -p 4 \
-              build/app/outputs/flutter-apk/app-release.apk \
-              MOVIRA-v1.0.5-aligned.apk
+          "$APKSIGNER" sign \
+            --ks android/movira-release-key.jks \
+            --ks-key-alias movira_release \
+            --ks-pass "pass:${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
+            --key-pass "pass:${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out MOVIRA-v1.0.6-release.apk \
+            MOVIRA-v1.0.6-aligned.apk
 
-            "$APKSIGNER" sign \
-              --ks android/movira-release-key.jks \
-              --ks-key-alias movira_release \
-              --ks-pass "pass:${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
-              --key-pass "pass:${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-              --v1-signing-enabled true \
-              --v2-signing-enabled true \
-              --v3-signing-enabled true \
-              --out MOVIRA-v1.0.5-release.apk \
-              MOVIRA-v1.0.5-aligned.apk
+          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.6-release.apk
 
-            "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.5-release.apk
-            "$AAPT" dump badging MOVIRA-v1.0.5-release.apk | grep -E "package:|application-label:|sdkVersion:" || true
-          } 2>&1 | tee sign_output.log
-
-      - name: Sign Release AAB
-        working-directory: movira_build
-        run: |
-          if [ -f build/app/outputs/bundle/release/app-release.aab ]; then
-            cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.5-release.aab
-            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
-              -keystore android/movira-release-key.jks \
-              -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
-              -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-              MOVIRA-v1.0.5-release.aab movira_release || true
-          fi
-
-      - name: Upload APK & AAB Workflow Artifacts
+      - name: Upload APK Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: movira-android-release-v1.0.5
-          path: |
-            movira_build/MOVIRA-v1.0.5-release.apk
-            movira_build/MOVIRA-v1.0.5-release.aab
-          if-no-files-found: ignore
+          name: movira-android-release-v1.0.6
+          path: react-app/MOVIRA-v1.0.6-release.apk
 
-      - name: Publish GitHub Release with Direct APK & AAB Links
+      - name: Publish GitHub Release with Direct APK Link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.5
-          name: MOVIRA v1.0.5 Signed Android Release
+          tag_name: v1.0.6
+          name: MOVIRA v1.0.6 React Android Release
           body: |
-            Clean-install signed release APK for **MOVIRA** (`com.movira.folk`, version `1.0.5+5`).
-            - Tap **MOVIRA-v1.0.5-release.apk** below to download and install cleanly on Android without package conflicts.
-          files: |
-            movira_build/MOVIRA-v1.0.5-release.apk
-            movira_build/MOVIRA-v1.0.5-release.aab
-          fail_on_unmatched_files: false
+            Signed release APK for **MOVIRA** built with **React.js + Vite + Capacitor Android** (`com.movira.react`, version `1.0.6`).
+            - Tap **MOVIRA-v1.0.6-release.apk** below to download and install directly on Android.
+          files: react-app/MOVIRA-v1.0.6-release.apk

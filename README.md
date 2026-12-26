@@ -1,32 +1,47 @@
 # MOVIRA — Discover, Learn & Experience Traditional Folk Dances
 
-**MOVIRA** is a full-featured, production-ready Android mobile application and Node.js/MongoDB backend dedicated to discovering, learning, and experiencing traditional folk dances from India and around the world.
+## Application Overview
 
-- **Package ID:** `com.movira.folk`
-- **Version:** `1.0.5+5`
-- **Tech Stack:** Flutter (Dart), `webview_flutter` (direct in-app YouTube video playback), `url_launcher`, Node.js, Express.js, MongoDB, GitHub Actions CI/CD (signed APK & Play Store AAB)
-
----
-
-## Key Features
-
-- **Brand Identity & Animated Splash:** Custom purple/violet/gold dancing silhouette emblem, Android adaptive icons, animated splash screen (`Discover • Learn • Experience Culture`), and 3-screen onboarding.
-- **Authentication & Guest Mode:** Login, Sign Up, Forgot Password, OTP verification, Google Sign-In, form validation, and guest exploration.
-- **Home, Explore & Global Search:** Personalized greetings, grid/list toggles, instant search across dance names, states, countries, costumes, instruments, and categories with recent & popular searches.
-- **29+ Authentic Folk Dances (India & World):**
-  - **India:** Garba, Bhangra, Ghoomar, Bihu, Karagattam, Thiruvathira, Lavani, Dandiya Raas, Kalbelia, Theyyam, Kummi, Kolattam, Chhau, Rouf, Dollu Kunitha, Fugdi.
-  - **World:** Flamenco (Spain), Kpanlogo (Ghana), Bon Odori (Japan), Ballet Folklórico (Mexico), Ceilidh (Scotland), Samba (Brazil), Irish Step Dance (Ireland), Hula (Hawaii), Tango (Argentina), Dragon Dance (China), Hopak (Ukraine), Haka (New Zealand), Dabke (Levant).
-- **Direct In-App Video Playback:** Embedded YouTube WebView player (`MoviraEmbeddedYoutubePlayer`) streaming real folk dance performances and tutorials directly inside the app, with unique real thumbnails for every dance, playback speed controls, volume controls, and synchronized subtitles.
-- **Interactive Practice, Quizzes & AI Assistant:** Step-by-step Beginner/Intermediate/Advanced practice studio, timed cultural quizzes with badges, and an AI Learning Assistant with curated cultural knowledge.
-- **Collections, Progress, Community, Offline & Sharing:** Custom collections, learning analytics dashboard, notification center, community posts with moderation, offline downloads, and branded share cards.
+- **Application Name:** MOVIRA
+- **Application ID:** `com.movira.react`
+- **Version:** `1.0.6`
+- **Description:** MOVIRA is a modern, cultural-heritage mobile application built with **React.js + Vite + Capacitor Android** and a **Node.js + Express + MongoDB** backend. It enables users to discover, watch, and learn 29+ authentic traditional folk dances from India and around the world with real dance imagery, direct in-app embedded YouTube video playback, interactive step-by-step practice tutorials, timed cultural quizzes, an AI learning assistant, collections, community sharing, and offline learning.
 
 ---
 
-## Android APK & Play Store AAB
+## Tech Stack Used
+
+- **Mobile Frontend:** React.js 18, Vite 5, Lucide React Icons, CSS3 (Purple/Violet/Gold/White design system)
+- **Android Native Packaging:** Capacitor 6 (`@capacitor/core`, `@capacitor/android`), Gradle, `zipalign`, `apksigner` (v1+v2+v3 APK signing)
+- **Backend API & Database:** Node.js, Express.js, MongoDB, Mongoose, JWT Authentication, bcryptjs
+- **Video & Media:** Direct in-app YouTube `<iframe>` streaming (`playsinline=1`) + verified `img.youtube.com/vi/<id>/hqdefault.jpg` thumbnails
+- **CI/CD & Release:** GitHub Actions automated React build, Capacitor Android compilation, APK signing, and GitHub Releases publishing
+
+---
+
+## End Users
+
+- **Cultural Learners & Students:** Explore regional dance history, costumes, instruments, and folk traditions across India and globally.
+- **Amateur & Aspiring Dancers:** Practice step-by-step Beginner, Intermediate, and Advanced choreography with tempo controls (`0.75x`, `1.0x`, `1.25x`) and in-app video demonstrations.
+- **Educators & Researchers:** Use organized state-wise and country-wise cultural profiles, quizzes, and reference facts for teaching.
+- **Global Dance Enthusiasts:** Save collections, track daily learning streaks, share branded heritage cards, and discuss discoveries in the community feed.
+
+---
+
+## Technical Flow
+
+1. **App Launch & Onboarding:** Opens with the animated MOVIRA brand splash screen (`Discover • Learn • Experience Culture`), transitions into a 3-slide cultural onboarding flow, and presents Authentication (Login, Sign Up, Forgot Password, OTP, Google Sign-In, or Guest Exploration).
+2. **Discovery & Global Search:** The Home Dashboard and Explore tabs load 29+ Indian and World folk dances with real YouTube-sourced thumbnails and instant client-side + backend-synced search across dance name, state, country, costume, instruments, and category.
+3. **Direct In-App Video & Cultural Detail:** Tapping any dance opens `Detail` with expandable cultural sections, related dances, and an **embedded YouTube player** that streams directly inside the app without forcing users to an external app.
+4. **Practice, Quiz & AI Assistant:** Users step through interactive choreography in `Practice Studio`, test cultural knowledge in `Quiz` (with explanations and badges), and query the `AI Learning Assistant`.
+5. **Sync, Offline & Packaging:** Collections, offline saved items, progress metrics, and community posts update state smoothly. In CI, Vite compiles `react-app/dist`, Capacitor wraps it into an Android project (`com.movira.react`), Gradle builds `app-release-unsigned.apk`, and `zipalign` + `apksigner` produce the signed `MOVIRA-v1.0.6-release.apk`.
+
+---
+
+## Android APK Release
 
 Signed Android builds are automatically generated and published via `.github/workflows/android-release.yml` on [GitHub Releases](https://github.com/mon0505sha/movira_app/releases):
-- **Direct APK Download:** `https://github.com/mon0505sha/movira_app/releases/latest/download/MOVIRA-v1.0.5-release.apk`
-- **Play Store AAB:** `MOVIRA-v1.0.5-release.aab` (attached to each release)
+- **Direct APK Download:** `https://github.com/mon0505sha/movira_app/releases/download/v1.0.6/MOVIRA-v1.0.6-release.apk`
 
 ---
 

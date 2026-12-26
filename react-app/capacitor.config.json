@@ -1,0 +1,8 @@
+{
+  "appId": "com.movira.react",
+  "appName": "MOVIRA",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
