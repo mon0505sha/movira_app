@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [v1.0.5] - 2026-12-26 10:42:00 IST
+
+### Progression Summary
+- Added `webview_flutter: ^4.10.0` and `MoviraEmbeddedYoutubePlayer` (`flutter-ui/widgets/movira_youtube_player.dart`) so folk dance videos stream directly inside `MoviraDetailScreen` and `MoviraVideoLearningScreen` instead of showing a static emblem or forcing an external YouTube launch.
+- Replaced broken Wikimedia `_defaultPhotos` in `flutter-ui/models/folk_dance.dart` with verified live YouTube `hqdefault.jpg` thumbnails for all 29 folk dances (`garba`, `bhangra`, `ghoomar`, `bihu`, `karagattam`, `thiruvathira`, `flamenco`, `kpanlogo`, `bonodori`, `folklorico`, `ceilidh`, `samba`, `lavani`, `dandiya_raas`, `kalbelia`, `theyyam`, `kummi`, `kolattam`, `chhau`, `rouf`, `dollu_kunitha`, `fugdi`, `irish_dance`, `hula`, `tango`, `dragon_dance`, `hopak`, `haka`, `dabke`).
+- Fixed invisible `0.75x` / `1.25x` speed pills in `_InAppVideoPlayerSheet` (`dance_detail_screen.dart`), bumped to `1.0.5+5` (`com.movira.folk`), and updated `.github/workflows/android-release.yml` for `v1.0.5`.
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked; raw keylog contents omitted per security policy and all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [v1.0.4] - 2026-12-26 10:12:00 IST
 
 ### Progression Summary
