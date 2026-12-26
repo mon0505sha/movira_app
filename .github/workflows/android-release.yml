@@ -32,7 +32,7 @@ jobs:
 
       - name: Assemble clean Flutter Android project & release keystore
         run: |
-          flutter create movira_build --org com.movira --project-name heritage --platforms android
+          flutter create movira_build --org com.movira --project-name folk --platforms android
           rm -rf movira_build/lib/*
           cp -r flutter-ui/main.dart flutter-ui/models flutter-ui/screens flutter-ui/services flutter-ui/theme flutter-ui/widgets movira_build/lib/
           cp flutter-ui/pubspec.yaml movira_build/pubspec.yaml
@@ -47,8 +47,8 @@ jobs:
           cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           cp flutter-ui/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png movira_build/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
 
-          mkdir -p movira_build/android/app/src/main/kotlin/com/movira/heritage
-          cp flutter-ui/android/app/src/main/kotlin/com/movira/heritage/MainActivity.kt movira_build/android/app/src/main/kotlin/com/movira/heritage/MainActivity.kt
+          mkdir -p movira_build/android/app/src/main/kotlin/com/movira/folk
+          cp flutter-ui/android/app/src/main/kotlin/com/movira/folk/MainActivity.kt movira_build/android/app/src/main/kotlin/com/movira/folk/MainActivity.kt
 
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/' movira_build/android/app/build.gradle* || true
 
@@ -72,7 +72,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: build-debug-log-v1.0.4
+          name: build-debug-log-v1.0.5
           path: movira_build/build_output.log
 
       - name: Zipalign, Sign & Verify Release APK (v1+v2+v3)
@@ -84,7 +84,7 @@ jobs:
 
           "$ZIPALIGN" -f -p 4 \
             build/app/outputs/flutter-apk/app-release.apk \
-            MOVIRA-v1.0.4-aligned.apk
+            MOVIRA-v1.0.5-aligned.apk
 
           "$APKSIGNER" sign \
             --ks android/movira-release-key.jks \
@@ -94,39 +94,39 @@ jobs:
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
-            --out MOVIRA-v1.0.4-release.apk \
-            MOVIRA-v1.0.4-aligned.apk
+            --out MOVIRA-v1.0.5-release.apk \
+            MOVIRA-v1.0.5-aligned.apk
 
-          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.4-release.apk
-          "$AAPT" dump badging MOVIRA-v1.0.4-release.apk | head -n 10
+          "$APKSIGNER" verify --verbose --print-certs MOVIRA-v1.0.5-release.apk
+          "$AAPT" dump badging MOVIRA-v1.0.5-release.apk | head -n 10
 
       - name: Sign Release AAB
         working-directory: movira_build
         run: |
-          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.4-release.aab
+          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.5-release.aab
           jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore android/movira-release-key.jks \
             -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
             -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-            MOVIRA-v1.0.4-release.aab movira_release
+            MOVIRA-v1.0.5-release.aab movira_release
 
       - name: Upload APK & AAB Workflow Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: movira-android-release-v1.0.4
+          name: movira-android-release-v1.0.5
           path: |
-            movira_build/MOVIRA-v1.0.4-release.apk
-            movira_build/MOVIRA-v1.0.4-release.aab
+            movira_build/MOVIRA-v1.0.5-release.apk
+            movira_build/MOVIRA-v1.0.5-release.aab
 
       - name: Publish GitHub Release with Direct APK & AAB Links
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.4
-          name: MOVIRA v1.0.4 Signed Android Release
+          tag_name: v1.0.5
+          name: MOVIRA v1.0.5 Signed Android Release
           body: |
-            Clean-install signed release APK and Play Store AAB for **MOVIRA** (`com.movira.heritage`, version `1.0.4+4`).
-            - Tap **MOVIRA-v1.0.4-release.apk** below to download and install cleanly on Android without package conflicts.
-            - Use **MOVIRA-v1.0.4-release.aab** for Google Play Console publishing.
+            Clean-install signed release APK and Play Store AAB for **MOVIRA** (`com.movira.folk`, version `1.0.5+5`).
+            - Tap **MOVIRA-v1.0.5-release.apk** below to download and install cleanly on Android without package conflicts.
+            - Use **MOVIRA-v1.0.5-release.aab** for Google Play Console publishing.
           files: |
-            movira_build/MOVIRA-v1.0.4-release.apk
-            movira_build/MOVIRA-v1.0.4-release.aab
+            movira_build/MOVIRA-v1.0.5-release.apk
+            movira_build/MOVIRA-v1.0.5-release.aab

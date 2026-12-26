@@ -1,4 +1,4 @@
-package com.movira.heritage
+package com.movira.folk
 
 import io.flutter.embedding.android.FlutterActivity
 

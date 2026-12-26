@@ -1,7 +1,7 @@
 name: movira
 description: MOVIRA — Discover, Learn & Experience Traditional Folk Dances from India and Around the World.
 publish_to: 'none'
-version: 1.0.4+4
+version: 1.0.5+5
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   url_launcher: ^6.2.6
+  webview_flutter: ^4.10.0
 
 flutter:
   uses-material-design: true

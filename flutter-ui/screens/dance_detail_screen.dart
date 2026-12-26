@@ -5,6 +5,7 @@ import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
 import '../widgets/movira_share_sheet.dart';
+import '../widgets/movira_youtube_player.dart';
 
 /// Detailed Information Page for every folk dance:
 /// - Hero artwork gallery & quick stats
@@ -1001,61 +1002,41 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
               ),
             ],
           ),
-          // Animated Stage Viewport (Zero Embed Errors)
+          // Real Embedded YouTube Player (Plays directly inside MOVIRA)
+          MoviraEmbeddedYoutubePlayer(
+            videoId:
+                widget.video.youtubeVideoId ?? widget.dance.defaultYoutubeId,
+            fallbackImageUrl: widget.dance.imageUrl,
+            aspectRatio: 16 / 9,
+            borderRadius: BorderRadius.circular(18),
+            autoPlay: true,
+          ),
+          const SizedBox(height: 8),
           Container(
-            height: 200,
             width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: widget.dance.gradientColors,
-              ),
-              borderRadius: BorderRadius.circular(22),
+              color: Colors.white.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Stack(
-              alignment: Alignment.center,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AnimatedScale(
-                  scale: _playing ? (1.0 + ((_sec % 2) * 0.08)) : 1.0,
-                  duration: const Duration(milliseconds: 350),
-                  child: const MoviraEmblem(size: 98),
+                Text(
+                  'Step ${stepIdx + 1}: ${currentStep.title}',
+                  style: const TextStyle(
+                    color: Color(0xFFFDE68A),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                Positioned(
-                  left: 12,
-                  right: 12,
-                  bottom: 12,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.52),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Step ${stepIdx + 1}: ${currentStep.title}',
-                          style: const TextStyle(
-                            color: Color(0xFFFDE68A),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        Text(
-                          currentStep.description,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11.5,
-                          ),
-                        ),
-                      ],
-                    ),
+                Text(
+                  currentStep.description,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11.5,
                   ),
                 ),
               ],
@@ -1080,19 +1061,37 @@ class _InAppVideoPlayerSheetState extends State<_InAppVideoPlayerSheet> {
                 children: [0.75, 1.0, 1.25].map((sp) {
                   final active = sp == _speed;
                   return Padding(
-                    padding: const EdgeInsets.only(left: 5),
-                    child: ChoiceChip(
-                      label: Text('${sp}x'),
-                      selected: active,
-                      onSelected: (_) => setState(() => _speed = sp),
-                      selectedColor: MoviraColors.heritageGold,
-                      backgroundColor: Colors.white12,
-                      labelStyle: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: active ? MoviraColors.deepPurple : Colors.white,
+                    padding: const EdgeInsets.only(left: 6),
+                    child: InkWell(
+                      onTap: () => setState(() => _speed = sp),
+                      borderRadius: BorderRadius.circular(10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: active
+                              ? MoviraColors.heritageGold
+                              : Colors.white.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: active
+                                ? MoviraColors.heritageGold
+                                : Colors.white.withValues(alpha: 0.28),
+                          ),
+                        ),
+                        child: Text(
+                          '${sp}x',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: active
+                                ? MoviraColors.deepPurple
+                                : Colors.white,
+                          ),
+                        ),
                       ),
-                      side: BorderSide.none,
                     ),
                   );
                 }).toList(),

@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/folk_dance.dart';
 import '../theme/movira_theme.dart';
 import '../widgets/movira_widgets.dart';
+import '../widgets/movira_youtube_player.dart';
 
 /// Immutable catalog item combining a [FolkDance] with a legally sourced [DanceVideo]
 /// and synchronized cultural/instructional subtitles for the Video Learning Page.
@@ -762,72 +763,46 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
                 ),
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Stack(
-                  fit: StackFit.expand,
-                  alignment: Alignment.center,
-                  children: [
-                    Image.network(
-                      _active.dance.imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Center(
-                        child: MoviraDanceArtwork(
-                          artworkKey: _active.dance.artworkKey,
-                          size: fullScreen ? 150 : 105,
-                        ),
-                      ),
-                    ),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.28),
-                      ),
-                    ),
-                    Center(
-                      child: Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.55),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          _isPlaying
-                              ? Icons.pause_rounded
-                              : Icons.play_arrow_rounded,
-                          color: Colors.white,
-                          size: 34,
-                        ),
-                      ),
-                    ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  MoviraEmbeddedYoutubePlayer(
+                    videoId: _active.video.youtubeVideoId ??
+                        _active.dance.defaultYoutubeId,
+                    fallbackImageUrl: _active.dance.imageUrl,
+                    aspectRatio: fullScreen ? 16 / 9 : 16 / 9,
+                    borderRadius: BorderRadius.circular(18),
+                    autoPlay: true,
+                  ),
                   if (_subtitlesOn)
                     Positioned(
                       left: 12,
                       right: 12,
                       bottom: 10,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 7,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.72),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          _currentSubtitle(),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
+                      child: IgnorePointer(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.72),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            _currentSubtitle(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
                     ),
                 ],
               ),
-            ),
           ),
           ),
 
