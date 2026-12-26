@@ -128,7 +128,7 @@ class _MoviraEmbeddedYoutubePlayerState
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Container(
                         decoration: const BoxDecoration(
-                          gradient: MoviraColors.primaryGradient,
+                          gradient: MoviraColors.heroGradient,
                         ),
                       ),
                     ),

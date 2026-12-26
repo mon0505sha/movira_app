@@ -750,60 +750,57 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
           ),
 
           // Video Stage with Subtitles Overlay
-          GestureDetector(
-            onTap: _togglePlay,
-            child: Container(
-              height: fullScreen ? 340 : 185,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: _active.dance.gradientColors,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(18),
+          Container(
+            height: fullScreen ? 340 : 205,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: _active.dance.gradientColors,
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  MoviraEmbeddedYoutubePlayer(
-                    videoId: _active.video.youtubeVideoId ??
-                        _active.dance.defaultYoutubeId,
-                    fallbackImageUrl: _active.dance.imageUrl,
-                    aspectRatio: fullScreen ? 16 / 9 : 16 / 9,
-                    borderRadius: BorderRadius.circular(18),
-                    autoPlay: true,
-                  ),
-                  if (_subtitlesOn)
-                    Positioned(
-                      left: 12,
-                      right: 12,
-                      bottom: 10,
-                      child: IgnorePointer(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.72),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            _currentSubtitle(),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                            ),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                MoviraEmbeddedYoutubePlayer(
+                  videoId: _active.video.youtubeVideoId ??
+                      _active.dance.defaultYoutubeId,
+                  fallbackImageUrl: _active.dance.imageUrl,
+                  aspectRatio: 16 / 9,
+                  borderRadius: BorderRadius.circular(18),
+                  autoPlay: true,
+                ),
+                if (_subtitlesOn)
+                  Positioned(
+                    left: 12,
+                    right: 12,
+                    bottom: 10,
+                    child: IgnorePointer(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.72),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          _currentSubtitle(),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                     ),
-                ],
-              ),
-          ),
+                  ),
+              ],
+            ),
           ),
 
           const SizedBox(height: 10),
