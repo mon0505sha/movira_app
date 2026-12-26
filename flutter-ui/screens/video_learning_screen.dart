@@ -829,6 +829,7 @@ class _MoviraVideoLearningScreenState extends State<MoviraVideoLearningScreen> {
               ),
             ),
           ),
+          ),
 
           const SizedBox(height: 10),
           Text(
