@@ -33,7 +33,7 @@ jobs:
       - name: Assemble clean Flutter Android project & release keystore
         run: |
           flutter create movira_build --org com.movira --project-name folk --platforms android
-          rm -rf movira_build/lib/*
+          rm -rf movira_build/lib/* movira_build/test
           cp -r flutter-ui/main.dart flutter-ui/models flutter-ui/screens flutter-ui/services flutter-ui/theme flutter-ui/widgets movira_build/lib/
           cp flutter-ui/pubspec.yaml movira_build/pubspec.yaml
           mkdir -p movira_build/assets/branding
