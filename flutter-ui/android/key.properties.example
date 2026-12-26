@@ -1,4 +1,0 @@
-storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
-keyPassword=REPLACE_WITH_KEY_PASSWORD
-keyAlias=movira_release
-storeFile=../movira-release-key.jks
