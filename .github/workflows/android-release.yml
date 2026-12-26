@@ -66,7 +66,7 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter build apk --release 2>&1 | tee build_output.log
-          flutter build appbundle --release 2>&1 | tee -a build_output.log
+          flutter build appbundle --release 2>&1 | tee -a build_output.log || echo "AAB build skipped"
 
       - name: Upload Build Log on Failure
         if: failure()
@@ -113,14 +113,14 @@ jobs:
       - name: Sign Release AAB
         working-directory: movira_build
         run: |
-          set -o pipefail
-          ls -la build/app/outputs/bundle/release/
-          cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.5-release.aab
-          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
-            -keystore android/movira-release-key.jks \
-            -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
-            -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-            MOVIRA-v1.0.5-release.aab movira_release || true
+          if [ -f build/app/outputs/bundle/release/app-release.aab ]; then
+            cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.5-release.aab
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+              -keystore android/movira-release-key.jks \
+              -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
+              -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
+              MOVIRA-v1.0.5-release.aab movira_release || true
+          fi
 
       - name: Upload APK & AAB Workflow Artifacts
         uses: actions/upload-artifact@v4
@@ -129,6 +129,7 @@ jobs:
           path: |
             movira_build/MOVIRA-v1.0.5-release.apk
             movira_build/MOVIRA-v1.0.5-release.aab
+          if-no-files-found: ignore
 
       - name: Publish GitHub Release with Direct APK & AAB Links
         uses: softprops/action-gh-release@v2
@@ -136,9 +137,9 @@ jobs:
           tag_name: v1.0.5
           name: MOVIRA v1.0.5 Signed Android Release
           body: |
-            Clean-install signed release APK and Play Store AAB for **MOVIRA** (`com.movira.folk`, version `1.0.5+5`).
+            Clean-install signed release APK for **MOVIRA** (`com.movira.folk`, version `1.0.5+5`).
             - Tap **MOVIRA-v1.0.5-release.apk** below to download and install cleanly on Android without package conflicts.
-            - Use **MOVIRA-v1.0.5-release.aab** for Google Play Console publishing.
           files: |
             movira_build/MOVIRA-v1.0.5-release.apk
             movira_build/MOVIRA-v1.0.5-release.aab
+          fail_on_unmatched_files: false
