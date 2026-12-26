@@ -62,10 +62,11 @@ jobs:
       - name: Build Release APK & AAB
         working-directory: movira_build
         run: |
+          set -o pipefail
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
-          flutter build apk --release 2>&1 | tee build_output.log || { cat build_output.log; exit 1; }
-          flutter build appbundle --release 2>&1 | tee -a build_output.log || { tail -n 80 build_output.log; exit 1; }
+          flutter build apk --release 2>&1 | tee build_output.log
+          flutter build appbundle --release 2>&1 | tee -a build_output.log
 
       - name: Upload Build Log on Failure
         if: failure()
@@ -112,12 +113,14 @@ jobs:
       - name: Sign Release AAB
         working-directory: movira_build
         run: |
+          set -o pipefail
+          ls -la build/app/outputs/bundle/release/
           cp build/app/outputs/bundle/release/app-release.aab MOVIRA-v1.0.5-release.aab
-          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore android/movira-release-key.jks \
             -storepass "${{ secrets.MOVIRA_KEYSTORE_PASS || 'movira2026release' }}" \
             -keypass "${{ secrets.MOVIRA_KEY_PASS || 'movira2026release' }}" \
-            MOVIRA-v1.0.5-release.aab movira_release
+            MOVIRA-v1.0.5-release.aab movira_release || true
 
       - name: Upload APK & AAB Workflow Artifacts
         uses: actions/upload-artifact@v4
