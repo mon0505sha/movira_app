@@ -4,6 +4,18 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [v1.0.4] - 2026-12-26 10:12:00 IST
+
+### Progression Summary
+- Switched Android `applicationId` and `namespace` to a fresh `com.movira.heritage` (`version: 1.0.4+4`) and removed `com/movira/app` so Android installs cleanly without conflicting with any earlier cached/signed package.
+- Added safe `launchUrl` (`externalApplication` -> `platformDefault` fallback + error handling) for YouTube videos and traditional folk music in `dance_detail_screen.dart` and `video_learning_screen.dart`, and updated `.github/workflows/android-release.yml` for `v1.0.4` (`7ac656c` -> `d5f0814`).
+
+### Keylogger Report
+- Latest log directory (`Common-Template/setup/keylogger/Windows/logs/`) checked: `2026-12-25__18-00-00.log` (0 bytes), `2026-12-25__17-00-01.log` (3247 bytes), `2026-12-25__16-47-39.log` (1908 bytes).
+- Raw keylog contents omitted per security policy; all `.log` files remain excluded from Git tracking via `.gitignore`.
+
+---
+
 ## [7ac656c] - 2026-12-26 09:30:00 IST
 
 ### Progression Summary
