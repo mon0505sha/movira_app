@@ -36,12 +36,58 @@
 4. **Practice, Quiz & AI Assistant:** Users step through interactive choreography in `Practice Studio`, test cultural knowledge in `Quiz` (with explanations and badges), and query the `AI Learning Assistant`.
 5. **Sync, Offline & Packaging:** Collections, offline saved items, progress metrics, and community posts update state smoothly. In CI, Vite compiles `react-app/dist`, Capacitor wraps it into an Android project (`com.movira.react`), Gradle builds `app-release-unsigned.apk`, and `zipalign` + `apksigner` produce the signed `MOVIRA-v1.0.6-release.apk`.
 
+```mermaid
+flowchart TD
+    A["App Launch: Animated Splash"] --> B["3-Slide Onboarding"]
+    B --> C["Auth: Login / Sign Up / OTP / Google / Guest"]
+    C --> D["Home Dashboard & Explore (29+ Folk Dances)"]
+    D --> E["Global Search (Dance, State, Country, Instrument)"]
+    D --> F["Dance Detail Page"]
+    F --> G["Direct In-App YouTube Iframe Player"]
+    F --> H["Practice Studio (Beginner / Intermediate / Advanced)"]
+    D --> I["Quiz, AI Learning Assistant & Community"]
+    D --> J["Collections, Offline Mode & Progress Dashboard"]
+    K["React.js + Vite Build (dist/)"] --> L["Capacitor Android Sync (com.movira.react)"]
+    L --> M["Gradle assembleRelease + zipalign + apksigner"]
+    M --> N["GitHub Release: MOVIRA-v1.0.6-release.apk"]
+```
+
 ---
 
-## Android APK Release
+## Setup & Release Method
 
-Signed Android builds are automatically generated and published via `.github/workflows/android-release.yml` on [GitHub Releases](https://github.com/mon0505sha/movira_app/releases):
-- **Direct APK Download:** `https://github.com/mon0505sha/movira_app/releases/download/v1.0.6/MOVIRA-v1.0.6-release.apk`
+### 1. Local Frontend Setup (React.js + Vite)
+```bash
+git clone https://github.com/mon0505sha/movira_app.git
+cd movira_app/react-app
+npm install
+npm run dev       # Starts local dev server
+npm run build     # Outputs production bundle to react-app/dist/
+```
+
+### 2. Local Backend Setup (Node.js + Express + MongoDB)
+```bash
+cd movira_app/backend
+npm install
+cp .env.example .env   # Configure MONGODB_URI and JWT_SECRET
+npm run seed           # Seed initial folk dances, tutorials, and quizzes
+npm start              # Starts API server
+```
+
+### 3. Android APK Build & Release Method
+- **Automated CI Release (Recommended):**
+  1. Push changes under `react-app/**` or `.github/workflows/android-release.yml` to `main`.
+  2. GitHub Actions (`Build Signed MOVIRA React Android APK`) automatically runs `npm install`, `npm run build`, `npx cap add android`, `npx cap sync android`, `./gradlew assembleRelease`, `zipalign`, and `apksigner` (v1+v2+v3).
+  3. The signed APK is published directly to [GitHub Releases](https://github.com/mon0505sha/movira_app/releases).
+- **Local Manual Capacitor Build:**
+```bash
+cd react-app
+npm run build
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleRelease
+```
+- **Direct APK Download (`v1.0.6`):** `https://github.com/mon0505sha/movira_app/releases/download/v1.0.6/MOVIRA-v1.0.6-release.apk`
 
 ---
 
